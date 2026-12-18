@@ -24,8 +24,8 @@ That fake DLL quietly unpacks a second program (the stealer) and runs it inside 
 memory. The stealer then collects passwords, cookies, tokens, crypto seed phrases,
 files and screenshots, zips them up in memory, and sends them to its control server.
 
-Nothing is saved as a stealer file on disk, and nothing stays behind after VLC closes
-— there is **no persistence** (no run keys, services or scheduled tasks).
+
+
 
 ## How it gets in
 
@@ -128,21 +128,6 @@ Defanged for safety — hunt/block these, but don't contact them:
 - Its real entry point is replaced with a decoy outside the image, its imports are
   wiped, and a maze of anti-debug traps fires before the real code initializes.
 
-## What it is not
-
-Not ransomware, not a keylogger, no webcam/mic theft, no UAC bypass,
-no password dumping from Windows itself, and no way found for the server to send
-it new tasks — the response channel it has only wipes what it receives.
-
-**Clipboard theft: not in this variant.** Checked three ways, all empty:
-no clipboard string or API call in the decoded string layers (361-string
-inventory + Dec-17 sweeps), no hit in a raw/XOR scan of payload and loader,
-and clipboard APIs (`OpenClipboard` etc.) appear only in a generic candidate
-name list that is never called. Clipboard strings that do exist in the bundle
-belong to genuine VLC's own code. (Clipboard *sharing* mentioned in the SOC
-hunt is a VM feature, not something this malware does.)
-(Detailed proven/not-proven audit: [`references.txt`](references.txt).)
-
 ## If you find it on a machine
 
 Isolate the machine, preserve logs/memory, and rebuild from clean media — this
@@ -157,9 +142,9 @@ Hashes, domains, detection rules (YARA/Sigma-style) and byte-level proof:
 
 | File / folder | What's in it |
 |---|---|
-| `README.md` | This friendly overview |
+| `README.md` |overview |
 | `references.txt` | The dense byte-level report — every address, hash, IOC and proof |
-| `TUTORIAL.txt` | How to use everything, what to upload to GitHub, what must stay local |
+| `TUTORIAL.txt` | How to use everything |
 | `docs/` | Original analysis reports (capabilities, facts audit, Ghidra Dec-17 log…) |
 | `detection/` | YARA rules + hash lists |
 | `evidence/` | Machine-readable proof files (JSON/txt) behind the reports |
