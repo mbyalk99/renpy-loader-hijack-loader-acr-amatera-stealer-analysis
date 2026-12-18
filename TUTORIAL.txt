@@ -70,7 +70,7 @@ docs\ ................ verbatim copies of the original reports (renamed
                        public images (Malwarebytes-family reporting),
                        NOT the analyst's/host's own, NOT from this sample
                        (zero image files exist in the workspace).
-  CAPABILITY_LOG_2026-12-17_GHIDRA.md
+  GHIDRA_CAPABILITY_ANALYSIS.md
                        ... Root capability-log.md. NEWEST evidence (Ghidra
                        decompilation, Dec 17). Supersedes parts of the older
                        reports - references.txt section 6 lists every correction.

@@ -221,9 +221,9 @@ Per-run session keys (`0x4ca924…`, seeded from `[0x7ffe0330]`), decoy PRNG see
 
 ---
 
-## 6. What changed on Dec 17 (Ghidra session) — read the older reports with these corrections
+## 6. What changed on Dec 17 (Ghidra analysis) — read the older reports with these corrections
 
-The Dec-17 static-decompilation pass (`docs/CAPABILITY_LOG_2026-12-17_GHIDRA.md`, the newest document) **strengthens and partly overturns** the Dec 13–15 synthesis. It has not yet been merged back into `CAPABILITY_REPORT.md`/`FACTS.md`:
+The Dec-17 static-decompilation pass (`docs/GHIDRA_CAPABILITY_ANALYSIS.md`, the newest document) **strengthens and partly overturns** the Dec 13–15 synthesis. It has not yet been merged back into `CAPABILITY_REPORT.md`/`FACTS.md`:
 
 | Older claim | Dec-17 evidence | Watch out |
 |---|---|---|
@@ -258,7 +258,7 @@ Live C2 URL/port/path and campaign ID · domain primary/fallback/exfil roles (wi
 | 2026-12-15 | `CAPABILITY_REPORT.md`, `MALWARE_BEHAVIOR_REPORT.md`, `DEFENSE.md` | Capability catalogue (49), behaviour inventory, detections D1–D4 |
 | 2026-12-16 | `AMATERA_CAPABILITY_TICKLIST.md`, `AMATERA_COVERAGE_CHECKLIST.txt`, `AMATERA_TRIAGE_LOG.txt` | Vendor cross-check; screenshot **resolved**; UAC **ruled out**; all-56 SSN naming; dllhost trigger/blob chain; domain wiring; `0x3f` interned dictionary; checklist re-audited 67/29/73/1 |
 | 2026-12-16 | `FACTS.md` + `CONSOLIDATION_STATUS.md` | Claim-by-claim audit (900+ ledger entries) — **incomplete, 162 units remain** |
-| 2026-12-17 | `CAPABILITY_LOG_2026-12-17_GHIDRA.md` + `AMATERA_COVERAGE_GHIDRA_ADDENDUM.md` | Newest: Ghidra decompilation corrections (§6 above) |
+| 2026-12-17 | `GHIDRA_CAPABILITY_ANALYSIS.md` + `AMATERA_COVERAGE_GHIDRA_ADDENDUM.md` | Newest: Ghidra decompilation corrections (§6 above) |
 
 Filesystem mtimes in the original workspace are unreliable (a Dec-16 clone stamped everything at once) — trust the internal dates.
 
