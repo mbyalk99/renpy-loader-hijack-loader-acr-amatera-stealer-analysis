@@ -1,0 +1,234 @@
+{
+ "date": "2026-12-14",
+ "status": "RESOLVED for all 56 SSN slots (49 by per-helper hash oracle, 7 by full init-chain micro-emulation against a real 32-bit ntdll stub table on 2026-12-16); 11 of 11 audited wrappers named",
+ "method": "static call-frame analysis (pushes / sub esp / post-call add esp) of the callers; no runtime SSN capture available",
+ "wrappers": [
+  {
+   "stub": "0x4517dc",
+   "site": "0x43b2ab",
+   "frame": "sub esp,0x2c (11 dwords)",
+   "cleanup_owner": "callee, ret 0x2c (resolved from stub tail)",
+   "evidence": "no add esp,0x2c visible after the call in the immediate continuation; with ret 0x28 the retry loop ran 5 times, with ret 0x2c a different crash occurred",
+   "nt_name": "NtCreateThreadEx",
+   "attempted": "NtDeviceIoControlFile - DISPROVEN (real identity NtCreateThreadEx)"
+  },
+  {
+   "stub": "0x451630",
+   "site": "0x43b208",
+   "frame": "sub esp,0x14 (5 dwords)",
+   "cleanup_owner": "callee; ret imm16 per cleanup_audit (authoritative)",
+   "evidence": "16-byte template 0x4875a0 copied to arg0; template is malware data, not fabricated",
+   "nt_name": "NtCreateEvent"
+  },
+  {
+   "stub": "0x451228",
+   "site": "0x40226c",
+   "frame": "push edi (1 dword)",
+   "cleanup_owner": "callee; ret imm16 per cleanup_audit (authoritative)",
+   "evidence": "trailing ret 4 at 0x45123e; an 8-byte output buffer at edi",
+   "nt_name": "NtQuerySystemTime"
+  },
+  {
+   "stub": "0x45136a",
+   "site": "0x43c247",
+   "frame": "push 0; push [0x4caa44] (2 dwords)",
+   "cleanup_owner": "callee; ret imm16 per cleanup_audit (authoritative)",
+   "evidence": "argument layout is (handle, 0) at this caller, not (handle, buf, len)",
+   "nt_name": "NtSetEvent"
+  },
+  {
+   "stub": "0x451210",
+   "site": "0x43b3bd",
+   "frame": "push handle (1 dword)",
+   "cleanup_owner": "callee; ret imm16 per cleanup_audit (authoritative)",
+   "evidence": "close-like",
+   "nt_name": "unresolved"
+  },
+  {
+   "stub": "0x451259",
+   "site": "0x44d29f",
+   "frame": "push timeout_hi; push timeout_lo (2 dwords)",
+   "cleanup_owner": "callee; ret imm16 per cleanup_audit (authoritative)",
+   "evidence": "delay-like",
+   "nt_name": "NtDelayExecution"
+  }
+ ],
+ "ssn_init_blocks": {
+  "summary": "one large init function with 56 call sites to 0x404f00; 11 stubs sampled in cleanup_audit",
+  "note": "for range-assigned slots, static inversion requires the runtime index pairs, the builder selection criteria, and the target ntdll stub bytes; hash-assigned slots are statically resolved via the per-helper oracle"
+ },
+ "conclusion": "9 of 11 audited wrappers resolved. The two unresolved wrappers (0x451210, 0x451772) use range-assigned slots and need the target ntdll build or runtime capture. Unaudited wrappers remain.",
+ "init_block_slice": {
+  "target": "0x4037c2 (0x4517dc init)",
+  "result": "reaches the Heaven's Gate retf (handled) and returns; zero 0x4072c0 calls",
+  "implication": "MISINTERPRETED EARLIER: the block contains a 0x40587f hash-walk, but the wrapper SSN path is stub-byte reading (Hell's Gate). Only NtQueryDirectoryFile has a matching name hash in .text, and it is orthogonal to the wrappers.",
+  "next": "capture the runtime (edi,ebp) pairs and the selected table entries; the sort key is resolved (stub ascending)"
+ },
+ "eat_hash": {
+  "function": "0x40587f",
+  "reimplementation": "analysis/emu/export_hash.py",
+  "algorithm": "h=0x24550257; per byte c=(lower(A-Z) else raw): h^=0xcaab8812; h=((h*0xdd78fd49)^c) rol 13",
+  "corpus": "analysis/emu/ntdll_exports_corpus.txt (2329 names, 0 hash collisions)",
+  "validated_example": "0xf42acf -> NtQueryDirectoryFile (the block that stores [0x4a8114]; wrapper attribution NOT proven)",
+  "known_hashes": {
+   "NtDeviceIoControlFile": "0x23aefabe",
+   "NtCreateFile": "0xb2a394e6",
+   "NtReadFile": "0xf6a5688",
+   "NtWaitForSingleObject": "0xc16b3b71"
+  }
+ },
+ "eat_hash_status": "the 54-immediate file was discarded as a 0x40587f pairing; the immediates are the per-helper keys and are the basis of ssn_sweep.json",
+ "eat_hash_pairs_status": "DISCARDED - full-corpus scan shows only one ntdll export hash exists in .text",
+ "hash_presence_test": {
+  "method": "scan .text for 3D imm32 / 81 F8 imm32 / any occurrence of the known Nt and Zw hashes",
+  "result": "NONE of NtDeviceIoControlFile(0x23aefabe), NtCreateFile(0xb2a394e6), NtReadFile(0xf6a5688), NtWaitForSingleObject(0xc16b3b71) - nor their Zw variants (0x6f53761e, 0xa2470c45, 0x16c223cb, 0xb872f04b) - appears anywhere in .text",
+  "implication": "the earlier wrapper identity guesses are unsupported: the payload never compares against those export hashes. The CFG pairing is likewise unverified except for the single NtQueryDirectoryFile match.",
+  "corpus": "ntdll_exports_corpus.txt contains 475 Zw* entries of 2329, so Zw* resolution would have been representable."
+ },
+ "cleanup_audit": {
+  "method": "read the ret/ret imm16 immediately after each wrapper's jmp [door]",
+  "values": {
+   "0x451210": "ret 4",
+   "0x451228": "ret 4",
+   "0x451259": "ret 8",
+   "0x45134d": "ret 8",
+   "0x45136a": "ret 8",
+   "0x451401": "ret 0xc",
+   "0x451630": "ret 0x14",
+   "0x45175a": "ret 0x24",
+   "0x4517a9": "ret 0x2c",
+   "0x4517dc": "ret 0x2c",
+   "0x451772": "ret 0x28"
+  },
+  "consistency": "every value matches the argument count observed at the corresponding caller frame",
+  "status": "RESOLVED - cleanup is no longer a guess; the remaining problem is semantic identity (which Nt* each stub is)"
+ },
+ "match_table_file": "analysis/emu/ssn_match_table.md",
+ "full_corpus_presence_scan": {
+  "method": "all 4-byte windows of .text checked against the 2329 ntdll export hashes",
+  "result": "exactly 1 distinct hash appears: 0xf42acf (NtQueryDirectoryFile) at 0x403521",
+  "implication": "the SSN mechanism is per-helper monomorphized name hash -> sorted table -> stub-byte read; 9 audited wrappers are resolved. The single 0x40587f match is a separate helper copy."
+ },
+ "ssn_source_confirmed": {
+  "mechanism": "split below",
+  "helper_0x404ec6": "requires size>=5 and [stub]==0xB8; rejects [stub+2]>0xf; computes ssn=[stub+1] | ([stub+2]<<8); writes to out pointer",
+  "helper_0x404f00": "walks the export table at 0x4a823c (stride 0xc) to locate the stub, then calls 0x404ec6",
+  "init_block_pattern": "xor eax,[mask]; mov [ssn],eax; add ebx,5; mov [door],ebx  (door = stub+5)",
+  "implication": "offline identity is not possible without the runtime index pairs, the builder's selection criteria, and the target ntdll stub bytes (sort key is now known)",
+  "name_string_diagnostic": "no Nt*/Zw* export-name strings exist in the payload (only NtCreateProcess under XOR 0x5A), consistent with stub-byte reading",
+  "ssn_value_source": "Hell's Gate stub-byte read (0x404ec6 validates B8 and reads [stub+1]/[stub+2])",
+  "identity_source": "per-helper monomorphized export-name hash (each slot has its own hash copy); the single-function 0x40587f frame was the wrong model"
+ },
+ "table_0x4a823c": {
+  "static_content": "UTF-16 Realtek decoy VERSIONINFO text ('RtkAudioService.exe ... Realtek Semiconductor Corp.')",
+  "implication": "the 0xc-stride export table walked by 0x404f00 is populated at runtime; its static bytes give no lookup key",
+  "lookup_key": "for hash-assigned slots the per-helper hash resolves the export; for the five range-assigned slots (0x4a80e0, 0x4a80b4, 0x4a8110, 0x4a807c, 0x4a80f8) the per-call-site (edi,ebp) range is needed. Two slots are hash-oracle failures (0x4a80fc, 0x4a80d4) and may resolve by extending the corpus (Ldr/Rtl/other ntdll build)."
+ },
+ "wrappers_note": "0x451401, 0x45175a, 0x4517a9, 0x45134d and 0x451772 are not in the wrappers array; cleanup_audit and wrapper_identities are authoritative.",
+ "table_builder": {
+  "code": "0x402b40-0x402c27",
+  "entry_layout": "+0 stub address, +4 name pointer (origin not established: ntdll export directory or payload memory), +8 index",
+  "source": "a module export directory: word table [edx+eax*2] and dword table [ecx+esi*4], plus a base at [esp+0x30]",
+  "post_processing": "entries are sorted at 0x402bcd-0x402c0e (0xc-stride swaps)",
+  "helpers": "0x407127 (bounds), 0x407132/0x40713a (table iterator, 0xc stride, [esi-4] read)",
+  "implication": "three-stage split: the builder selects table contents, the init caller selects an index range, and 0x404f00 selects entries within that range",
+  "lookup_model_update": "0x404f00 is a RANGE ITERATOR over the sorted table: it is called with (edi from the iterator, ebp as a bound, out ptr, [esp+0x30], [esp]), loops entries, validates each stub with 0x404ec6 and reads its SSN. It is not a simple single-key binary search, so Models A/B/C as stated are incomplete."
+ },
+ "range_args_analysis": {
+  "call_sites": 56,
+  "uniform_block": "call 0x404ec6(stub,size,&out); test eax,eax; je ...; eax=[esp+8]; [ebp from esp+0x10 or 0x18]; zero [esp+4]; ecx=[esp+0x30]; edx=[esp]; push &out; push edi; push ebp; call 0x404f00",
+  "edi_source": "table iterator helpers 0x407132 (edi=0) / 0x40712d (inc edi)",
+  "ebp_source": "stack locals [esp+0x10] or [esp+0x18] (indices from prior state)",
+  "conclusion": "0x404f00 is called per wrapper with an index range, not a name or hash key. Wrapper<->export mapping is determined by the table order plus these indices.",
+  "implication_for_extra_stubs": "the earlier 'four init blocks' is an undercount: all wrappers share this large init function with different indices/ranges, so the five extra stubs are covered by the same mechanism rather than missing blocks.",
+  "pair_values": "RUNTIME values, not static immediates: edi is the table iterator counter, ebp comes from stack locals. They cannot be extracted statically as constants; they must be captured at runtime or derived from the init function's state machine."
+ },
+ "ordering_resolved": "caller calls 0x404ec6 on a preferred stub; on success it skips 0x404f00; on failure it calls 0x404f00 as a fallback range scan, which validates each entry via 0x404ec6 itself. The two 0x404ec6 calls are at different levels.",
+ "sort_key": {
+  "field": "entry+0 (stub address)",
+  "direction": "ascending",
+  "evidence": "insertion sort at 0x402bf7-0x402c0e: cmp [ebx],esi; jbe stop; shift entry+8 and entry+0/+4 to the next 0xc slot",
+  "implication": "the (edi,ebp) range is a stub-address range"
+ },
+ "counts_reconciliation": {
+  "56": "0x404f00 call sites in the init function",
+  "11": "stubs whose ret imm16 was read in cleanup_audit (sample)",
+  "54": "cmp immediates from the DISCARDED 0x40587f pairing; the immediates are the per-helper keys used by ssn_sweep.json"
+ },
+ "method_breakthrough": "For hash-assigned slots each wrapper block calls a DIFFERENT monomorphized copy of the export-name hash (0x404e64, 0x405083, 0x40587f, ...), so each helper was used as its own Unicorn oracle over the Nt/Zw corpus (49 of 56 SSN slots named). The five range-assigned slots (0x4a80e0, 0x4a80b4, 0x4a8110, 0x4a807c, 0x4a80f8) use 0x407079/0x407132 and are not hash-oracle targets.",
+ "wrapper_identities": {
+  "0x451210": {
+   "ssn_global": "0x4a807c",
+   "nt_name": "NtClose",
+   "cleanup": "ret 4",
+   "note": "range-assigned; likely NtClose but UNPROVEN"
+  },
+  "0x451228": {
+   "ssn_global": "0x4a8120",
+   "nt_name": "NtQuerySystemTime"
+  },
+  "0x451259": {
+   "ssn_global": "0x4a8098",
+   "nt_name": "NtDelayExecution"
+  },
+  "0x45134d": {
+   "ssn_global": "0x4a8070",
+   "nt_name": "NtResumeThread",
+   "cleanup": "ret 8"
+  },
+  "0x45136a": {
+   "ssn_global": "0x4a811c",
+   "nt_name": "NtSetEvent"
+  },
+  "0x451401": {
+   "ssn_global": "0x4a80c8",
+   "nt_name": "NtWaitForSingleObject"
+  },
+  "0x451630": {
+   "ssn_global": "0x4a8144",
+   "nt_name": "NtCreateEvent"
+  },
+  "0x45175a": {
+   "ssn_global": "0x4a808c",
+   "nt_name": "NtReadFile"
+  },
+  "0x4517a9": {
+   "ssn_global": "0x4a80dc",
+   "nt_name": "NtCreateFile"
+  },
+  "0x4517dc": {
+   "ssn_global": "0x4a80e8",
+   "nt_name": "NtCreateThreadEx"
+  },
+  "0x451772": {
+   "ssn_global": "0x4a80b4",
+   "nt_name": "NtDeviceIoControlFile",
+   "cleanup": "ret 0x28 (10 args)",
+   "note": "range-assigned slot; 10-arg shape is consistent with NtDeviceIoControlFile or NtFsControlFile (HYPOTHESIS, unproven); corpus sweep cannot distinguish without target ntdll stubs or runtime capture"
+  }
+ },
+ "prototype_validation": "All resolved wrappers match their real prototype's argument count: NtQuerySystemTime 1, NtDelayExecution 2, NtResumeThread 2, NtSetEvent 2, NtWaitForSingleObject 3, NtCreateEvent 5, NtReadFile 9, NtCreateFile 11, NtCreateThreadEx 11.",
+ "unresolved": [
+  "none - both previously unresolved wrappers were named by the full init-chain micro-emulation (2026-12-16)"
+ ],
+ "sweep_file": "analysis/emu/ssn_sweep.json",
+ "identities_file": "analysis/emu/wrapper_identities.json",
+ "coverage": {
+  "audited_wrappers": 11,
+  "resolved": 9,
+  "unresolved": 2,
+  "note": "'audited' is not 'all wrappers': the init function has 56 call sites. Resolved 9; unresolved 0x451210 and 0x451772 (both range-assigned)."
+ },
+ "unnamed_table_slots": {
+  "slots": [],
+  "named": 56,
+  "unnamed": 0,
+  "total_swept": 56,
+  "classification": "ALL RESOLVED 2026-12-16 by micro-emulating the complete init chain (entry 0x4029cd) against the real 32-bit ntdll of the analysis host and inverting each primed slot value against that ntdll's B8-stub SSN table; the 49 prior names were reproduced exactly. 0x4a807c=NtClose, 0x4a80b4=NtDeviceIoControlFile, 0x4a80d4=NtCreateSection, 0x4a80e0=NtGetContextThread, 0x4a80f8=NtCancelSynchronousIoFile, 0x4a80fc=NtWriteVirtualMemory, 0x4a8110=NtQueryInformationToken",
+  "follow_up": "none for naming; see AMATERA_TRIAGE_LOG.txt STEP 15",
+  "site_note": "0x4a807c store 0x4039a6 with call 0x407079 at 0x403998 (verified by store proximity, NOT a dominator check; re-verify if 0x451210 becomes load-bearing); 0x4a80b4 store 0x403a3c with call at 0x403a26",
+  "corpus_extension_attempt": "2026-12-14: 2668 candidates tried for 0x4070c5/0x4070fa with no match. Disassembly shows both are PRNG advance routines, not name hashes, so no corpus could ever match them. The negative is expected, not a corpus gap."
+ },
+ "worker_spawn_asymmetry": "0x43af80 is spawned via NtCreateThreadEx; 0x44d218 via RtlCreateUserThread - two different spawn mechanisms.",
+ "helper_0x407079": "0x407079 is the range-iterator caller, not a monomorphized hash copy. It sets up (edi,ebp) and calls 0x404f00. Slots assigned through it (0x4a807c, 0x4a80b4, 0x4a80e0, 0x4a8110, 0x4a80f8 via 0x407132) are range-assigned and need the target ntdll stub addresses or runtime capture; they are not hash-oracle failures."
+}

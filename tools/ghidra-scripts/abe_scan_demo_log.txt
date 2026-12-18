@@ -1,0 +1,18 @@
+fake chrome.dll: region 0x50000000 size 0x100000
+planted lea at 0x5003a2b1  disp=0x12340
+expected vftable: 0x5004c5f8
+instance at 0x50077812 holds vftable pointer
+v20 key entry at 0x50077852
+
+== executing the planted lea (x64) ==
+RAX after lea = 0x5004c5f8  (match: True)
+
+== first scan (pattern + mask 0xeff87) ==
+candidates: ['0x5003a2b1']
+
+== second scan (instances holding vftable 0x5004c5f8) ==
+instances: ['0x50077812']
+instance 0x50077812 entry tag = b'v20'
+  -> v20 master key-ish value: 0xdeadbeefcafebabe
+
+NOTE: reconstruction of the documented algorithm on fake data, not the malware's own code path.

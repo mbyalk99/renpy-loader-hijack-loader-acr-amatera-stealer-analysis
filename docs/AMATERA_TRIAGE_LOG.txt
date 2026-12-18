@@ -1,0 +1,579 @@
+AMATERA CAPABILITY TRIAGE + DEEP-DIVE LOG
+=========================================
+Analyst: OpenCode agent
+Start: 2026-12-16
+Policy: ZERO EXECUTION. No sample is ever launched as a process. Only static reads,
+        hex-dump parsing, disassembly in memory, and (if needed) Unicorn emulation
+        with black-holed I/O. Every step is logged here.
+
+[STEP 1] 2026-12-16
+  Action : Inventoryed repo and read top-level reports.
+  Files  : README.md (Parts I-V, 633 lines), CAPABILITY_REPORT.md,
+           analysis/emu/capability_inventory.json, capability_negative_scan.md,
+           browser_theft_findings.md (screenshot + APP_BOUND sections).
+  Findings:
+    - Repo describes FM 27.1.1 Ren'Py lure -> trojanized VLC 3.0.21 ->
+      707,072-byte PE32 payload (SHA-256 df9a5f17...9204992).
+    - Repo's own verdicts: UAC bypass = not evidenced; screenshot = partial
+      (staging names only, GDI API unresolved); ABE decryption = not evidenced.
+    - Payload manifest in body_strings.txt shows:
+        <requestedExecutionLevel level="asInvoker"/>
+    - Live binaries are NOT committed. Only genuine VLC trio + hex dumps exist.
+  No files were executed.
+
+[STEP 2] 2026-12-16
+  Action : Internet research on Amatera (vendor reports).
+  Sources: Proofpoint 2025-06-16, eSentire 2025-11-13 (EVALUSION),
+           eSentire 2026-05-14 (v4.0.2 beta), Malpedia win.amatera / win.acr_stealer.
+  Note   : Web search API returned HTTP 402; fetched vendor URLs directly.
+  No sample downloaded or opened.
+
+[STEP 3] 2026-12-16 - screenshot deep-dive
+  Action : Reimplemented 0x407f70 hash (analysis/emu/slot_hash.py) and resolved
+           the screenshot descriptor tables against system DLL exports.
+  Files  : analysis/emu/slot_hash.py, screenshot_calls.txt, screenshot_full.txt,
+           screen_prologue_full.txt, screen_ole32_full.txt,
+           screen_capture_prologue.txt.
+  Findings:
+    - GDI prologue at 0x413993 resolves 10 APIs: GetDC (0x471a10), ReleaseDC
+      (0x471a20), CreateCompatibleDC (0x471a30), CreateCompatibleBitmap
+      (0x471a40), SelectObject (0x471a50), BitBlt (0x471a60), GetDIBits
+      (0x471a70), DeleteObject (0x471a80), DeleteDC (0x471a90), GdiFlush
+      (0x471aa0). All matched unique user32/gdi32 exports.
+    - Capture: GetDC(NULL) 0x413bd8; win32u!NtGdiGetDeviceCaps(HORZRES=8,
+      VERTRES=10) 0x413c51/0x413c5b; ReleaseDC 0x413c68; second GetDC
+      0x413ca1; CreateCompatibleDC 0x413cae; CreateCompatibleBitmap 0x413cc1;
+      SelectObject 0x413ccd; BitBlt 0x413cf9 with 0x40cc0020
+      (SRCCOPY|CAPTUREBLT), fallback 0x413d2b with 0xcc0020; GdiFlush
+      0x413d3e; restore SelectObject 0x413d4b; DeleteDC 0x413d53;
+      DeleteObject 0x413d58.
+    - BMP path 0x413d62 builds BM header + BITMAPINFOHEADER + GetDIBits.
+      JPEG path 0x413f1e uses GdiplusStartup, GdipCreateBitmapFromGdiDib,
+      GdipSaveImageToStream, encoder CLSID 557cf401-1a04-11d3-9a73-
+      0000f81ef32e; CreateStreamOnHGlobal at 0x471b70; kernel32
+      GlobalAlloc/Free/Lock/Unlock/Size at 0x471ba0-0x471be0.
+    - 0x40eff0 is a string decryptor, not an RNG. It decrypts fixed names:
+      g/screen/screen.bmp (blob 0x47454c, seed 0xd41b8a93, variant 5,
+      len 0x14) and g/screen/screen.jpg (blob 0x47450c, seed 0x668e319f,
+      variant 5). 0x14 = 19 chars + NUL. Correction: no random 20-char
+      screenshot filenames.
+    - Both paths ZIP-add 0x454d50, finalize 0x4550b8, upload 0x43bd6f.
+    - 0x413993 has no direct call/jmp/immediate xref; external task trigger
+      remains unresolved (likely runtime dispatch/VM table).
+  No execution.
+
+[STEP 4] 2026-12-16 - privilege escalation / UAC review
+  Action : Reviewed manifest, elevation strings, SSN slots/stubs, wrapper
+           table, launcher modes, and eSentire's token routine.
+  Findings:
+    - Manifest: <requestedExecutionLevel level="asInvoker"/> at 0xa6c56.
+    - No runas/fodhelper/sdclt/cmstp/ShellExecute/WinExec/
+      AdjustTokenPrivileges strings in payload or loader.
+    - NtOpenProcessToken slot 0x4a8140 initialized at 0x403f29/0x403f95;
+      unreferenced syscall stub 0x451439 (mask 0x48f610, door [0x4a8220]);
+      no caller and no immediate xref.
+    - NtAdjustPrivilegesToken absent from ssn_sweep.json; NtQueryInformationToken
+      absent. 10 wrappers, none token-privilege.
+    - Launcher modes 1,2,3,4,6; mode 5 unhandled; no runas mode.
+    - ShellExecuteExW/A, ShellExecuteW/A, WinExec are inventory-only in
+      apiname_map.json.
+    - eSentire 4.0.2 mw_check_token_lacks_user_privileges (0x12B84) is an
+      anti-sandbox gate (NtOpenProcessToken + NtQueryInformationToken; exits
+      if no SeShutdown/SeUndock), not UAC bypass, and is from a different
+      C++ build.
+  Verdict: privilege escalation / UAC bypass NOT EVIDENCED.
+  No execution.
+
+[STEP 5] 2026-12-16 - research reference capture
+  Action : Saved vendor research to .txt references under analysis/.
+  Files  : reference_ESENTIRE_Amatera_4.0.2_2026-05-14.txt,
+           reference_PROOFPOINT_Amatera_2025-06-16.txt,
+           reference_GENDIGITAL_Amatera_4.3.3-alpha1_2026-08-18.txt,
+           reference_AVIATRIX_Amatera_2026.txt.
+  Notes  : eSentire 4.0.2 is a C++ x86 build with XTEA, RecycledGate/
+           FreshyCalls 44 SSNs, ECDH P-256 + ChaCha20-Poly1305, Kaspersky/
+           Ukraine geofences, 65 browsers, 165 extensions, 137 wallets,
+           Discord/Signal and a Downloads grabber. Gen Digital 4.3.3-alpha1
+           adds control-flow flattening, splitmix64 strings, WoW64 hardening,
+           Heaven's Gate trampolines, ABE bypass and WordlistLoader. These
+           are different builds from the Rust 4.6.7-alpha1 payload and are
+           marked out-of-variant unless locally matched.
+  No sample downloaded or executed.
+
+[STEP 6] 2026-12-16 - capability tick-list
+  Action : Created analysis/AMATERA_CAPABILITY_TICKLIST.md from the 49-entry
+           inventory plus the vendor feature list.
+  Findings:
+    - 42 confirmed, 4 partial, 2 unknown, 1 confirmed-none.
+    - P-screens upgraded partial -> confirmed (capture chain resolved).
+    - Remaining partials: P-files, P-upload, P-taskexec, C-seeds.
+    - Unknowns: P-inbound, M-inject. M-persist confirmed-none.
+    - Out-of-variant highlights: XTEA, RecycledGate/FreshyCalls djb2-XOR,
+      ECDH/ChaCha20, Kaspersky/Ukraine geofences, 65 browsers/165
+      extensions/137 wallets, Discord/Signal, Downloads grabber,
+      password-manager globs, control-flow flattening, ABE bypass,
+      WordlistLoader, ClickFix/HTA chain.
+    - Analogous highlights: direct syscalls/Heaven's Gate, raw AFD/NTSockets,
+      multiply-rotate-XOR API hashing, anti-debug (NtQueryInformationProcess,
+      thread hide, Dr registers), manual map/header wipe.
+  No execution.
+
+[STEP 7] 2026-12-16 - documentation updates
+  Action : Updated the human-readable analysis docs and inventory.
+  Files  : analysis/emu/capability_inventory.json (P-screens confirmed),
+           analysis/emu/browser_theft_findings.md (resolved screenshot chain),
+           analysis/emu/capability_negative_scan.md (final UAC verdict),
+           CAPABILITY_REPORT.md (counts, P-22, collection rows, UAC row,
+           screenshot gap row).
+  No execution.
+
+[STEP 8] 2026-12-16 - consistency check
+  Action : Verified inventory counts, tick-list links, screenshot descriptor
+           resolutions, and negative UAC evidence.
+  Result : 49 entries total = 42 confirmed + 4 partial + 2 unknown + 1
+           confirmed-none. No sample execution. No live network.
+
+[STEP 9] 2026-12-16 - reference index and final validation
+  Action : Created analysis/AMATERA_RESEARCH_REFERENCES.txt as the source
+           index / scope note; linked it from the tick-list; tightened the
+           P-screens inventory evidence to the full 0x413993-0x4153c1 range.
+  Checks : JSON parses; inventory status counts remain 42/4/2/1; all 49
+           inventory IDs appear in the tick-list; references exist; no stale
+           "41 confirmed / 5 partial" text remains in the capability report or
+           tick-list; screenshot and UAC sections agree across docs.
+  Result : Deliverables consistent. No execution; no live network.
+
+[STEP 10] 2026-12-16 - negative-finding register
+  Action : Added a separate not_evidenced[] array (15 entries) to
+           analysis/emu/capability_inventory.json and documented it in the
+           tick-list, capability report, and negative-scan note.
+  Scope  : capabilities[] remains the 49-entry baseline (42 confirmed /
+           4 partial / 2 unknown / 1 confirmed-none). The new register covers
+           ABE decryption, clipboard, wallet apps, Discord/Telegram dedicated
+           theft, keylogger, webcam/mic, UAC/privesc, reverse shell,
+           ransomware, LSASS/SAM/minidump dumping, process hollowing, the
+           64-bit browser module, share discovery, BIP39 checksum, and
+           headless Chrome/Edge. It is not counted in the 49.
+           Persistence remains M-persist=confirmed-none; inbound tasking,
+           cross-process injection, live C2, and family name remain
+           unknown/readme_unknowns.
+  No execution.
+
+[STEP 11] 2026-12-16 - 170-item coverage checklist
+  Action : Created analysis/AMATERA_COVERAGE_CHECKLIST.txt from the supplied
+           browser/credential/persistence investigation list (11 sections,
+           170 items). Each item is marked [x] evidenced, [~] partial, [ ]
+           not evidenced, or [?] unknown, with a short evidence note.
+  Result : 67 evidenced, 26 partial, 75 not evidenced, 2 unknown. All 20
+           persistence items are unticked (M-persist confirmed-none). The
+           49-entry capabilities backbone is unchanged. No execution; no live
+           network.
+
+[STEP 12] 2026-12-16 - coverage checklist re-audit
+  Action : Re-checked all 170 checklist items against the committed artifacts.
+           One tick added: 5.18 Running application information collection is
+           now [~] because csrss.exe / services.exe / smss.exe are decoded
+           process-name strings (no process-enumeration call site evidenced).
+  Checks : Nothing removed or downgraded. Zero artifact hits re-confirmed for
+           bookmarks, GPU, installed software/security products, language,
+           IP address, Desktop/Downloads/Documents folders, SSH/Git/cloud-sync
+           configs, email clients, messaging apps, wallet apps, Docker/K8s,
+           RDP/VPN and password managers.
+  Result : 67 evidenced / 27 partial / 74 not evidenced / 2 unknown. No
+           execution; no live network.
+
+[STEP 13] 2026-12-16 - deep-dive 11.01 (process injection) and 11.06 (password-manager files)
+  Action : Re-checked both checklist items against the committed artifacts:
+           apiname_map.json, ssn_sweep.json, native_slots.json,
+           wrapper_identities.json, payload_functions.md,
+           capability_negative_scan.md, activity_inventory.md,
+           browser_theft_findings.md, config_findings.md,
+           payload_strings_expanded.txt and the recorded emu30 apilog
+           (offline Unicorn run, 10,463 lines). No new emulation run was
+           needed: both questions are about code presence and call sites,
+           and the recorded offline run already shows what executes.
+           Caveat carried from the XOR/string-encryption protection layer:
+           a negative string finding is bounded by decode coverage (361
+           strings from the known decryptors), not proof of absence.
+  11.01 Process injection:
+    - Injection evidenced, but only in-process/self: the loader manual-maps
+      the stealer PE32 into vlc.exe (L-manualmap confirmed, 0x4032e160)
+      using VirtualAlloc/VirtualProtect/NtAllocateVirtualMemory via the
+      loader resolver 0x10088bcd.
+    - Thread creation is local: NtCreateThreadEx wrapper 0x4517dc (single
+      caller 0x43b2ab; spawns local AFD I/O worker 0x43af80),
+      RtlCreateUserThread 0x43ca3d/0x44d1c3 -> 0x44d1fc (channel-B send
+      loop 0x44d218), CreateThread slot 0x4cf030 (start routine 0x46cdec,
+      PowerShell stdin feeder).
+    - No cross-process path: NtOpenProcess (wrapper 0x4063c0, UNEXPLAINED
+      in payload_functions.md), NtReadVirtualMemory, NtMapViewOfSection and
+      NtQueueApcThread exist only as resolved SSN stubs (ssn_sweep.json)
+      with no evidenced callers; WriteProcessMemory, VirtualAllocEx,
+      CreateRemoteThread(Ex), QueueUserAPC, SetThreadContext,
+      OpenProcess/OpenThread, Process32*/Thread32*/Toolhelp32* are
+      inventory-only (apiname_map.json evidenced=false; 94 of 1,285 names
+      evidenced); NtOpenProcessToken stub 0x451439 is unreferenced; the
+      emu30 apilog has zero matches for any process-access or injection
+      API; no svchost/explorer/dllhost target string is decoded
+      (touch_manifest.md: family/incident context only); notepad.exe and
+      segoeui.ttf are read-only entropy sources (no hollowing).
+    - Verdict: injection = self-injection/manual map plus local thread
+      creation. Cross-process injection into svchost/explorer remains
+      incident-account only and unknown (M-inject); 11.01 stays [?].
+  11.06 Password-manager files:
+    - No third-party password-manager product string, extension ID or file
+      path is decoded (no KeePass/.kdbx, 1Password, Bitwarden, LastPass,
+      Dashlane, NordPass, Keeper) in the 361-string expanded inventory.
+    - The only password-related strings are the browser credential schema
+      (config_findings.md section 3): "password":" / "passwordValue":" /
+      password / passwords, used to scrape passwords from browser DB rows
+      and JSON panel formats; g/extension/passwords is a line-delimited
+      password-candidate bucket in the type-4 archive builder 0x415843.
+    - Opportunistic surface only: Firefox moz-extension IndexedDB and
+      Chromium extension LevelDB/IndexedDB/SyncExtSettings are copied
+      wholesale, so a password-manager extension's local data would be
+      captured without being targeted by name. Same surface as 3.01 [~].
+    - Verdict: no unusual access to password-manager files; 11.06 stays [ ].
+  Checks : Zero artifact hits re-confirmed for both items; no marks changed.
+  Result : 11.01 = [?] (cross-process unknown), 11.06 = [ ] (not evidenced).
+           No execution; no live network.
+
+[STEP 14] 2026-12-16 - blob-level static pass on 11.01 (process injection)
+  Action : Rebuilt the decoded stealer PE32 in a temp directory from the
+           committed hex dump analysis/emu/pool_decoded_bytes.txt (707,072
+           bytes; header region zeroed, section map from pe_parse.json) and
+           disassembled .text with Capstone (133,815 instructions; image base
+           0x400000). One contained Unicorn run was used for a pure string
+           decryptor only (no sample process, no API calls, no network).
+  Files  : analysis/emu/pool_decoded_bytes.txt, pe_parse.json, ssn_sweep.json,
+           native_slots.json, wrapper_identities.json, apiname_map.json,
+           payload_functions.md, browser_theft_findings.md, activity_inventory.md,
+           touch_manifest.md
+  Findings:
+    1. SSN stub map (0x451200-0x451820 block): every primed slot is consumed
+       by exactly one stub. Callers of the injection-relevant stubs:
+       - NtOpenProcess (stub 0x4514e6): 5 callers - 0x429ec6, 0x432baf,
+         0x43e285, 0x43eb51, 0x43f476.
+       - NtCreateThreadEx: 1 caller (0x43b2ab) - local AFD I/O worker.
+       - NtResumeThread: 3 callers (0x4208a5, 0x42113a, 0x429df8).
+       - NtSetContextThread: 1 caller (0x42046f) - self thread (-2),
+         CONTEXT_DEBUG_REGISTERS (0x10010), Dr3/Dr7 edit plus
+         RtlAddVectoredExceptionHandler(1, 0x42058b). Anti-debug, not remote.
+       - NtReadVirtualMemory stub: 0 callers. NtProtectVirtualMemory: 0.
+       - NtMapViewOfSection: 3 callers (0x4207fd, 0x420841, 0x43f7fc).
+       - NtQueueApcThread: 1 caller (0x42088f).
+       NtWriteVirtualMemory is absent from the sweep.
+    2. Function 0x420630 (UNEXPLAINED in payload_functions.md) - create
+       suspended + APC injection, caller 0x421c4a passing (buffer, size):
+       - Resolves GetSystemWow64DirectoryA (descriptor 0x4799e0, seed
+         0x26a25c52, variant 4) and CreateProcessA (0x4799f0, seed
+         0xd3e0b637, variant 0) with the 0x407f70 hash. Unique matches
+         against 2,661 kernel32+kernelbase export names (host DLL, read-only).
+       - CreateProcessA(path under SysWOW64, NULL, ..., CREATE_SUSPENDED=4,
+         STARTUPINFO cb=0x44, STARTF_USESHOWWINDOW).
+       - Creates an anonymous section (7-arg stub 0x45171a, slot 0x4a80d4,
+         name unresolved: access 0xe, NULL objattr, MaximumSize = arg2,
+         PAGE_EXECUTE_READWRITE 0x40, SEC_COMMIT 0x8000000, FileHandle 0),
+         maps it RW into self (-1), copies arg1/arg2 (size gate
+         0x1000001-0x10000000), unmaps self, maps into the created process
+         with PAGE_EXECUTE_READ (0x20), NtQueueApcThread(child thread,
+         mapped base, 0, 0, 0), NtResumeThread, NtTerminateProcess on
+         failure.
+       - Target name decrypted by contained Unicorn emulation of the pure
+         decryptor 0x4227ce (389 instructions, no API): "\dllhost.exe".
+         This matches the family-context note that Amatera injects into
+         dllhost.exe.
+    3. NtOpenProcess sites:
+       - 0x429e8d: NtOpenProcess(&h, 0x1004f8, &oa, &{pid,0}); 7 callers.
+       - 0x4326da: NtOpenProcess(&h, 0x80 PROCESS_CREATE_PROCESS, &oa,
+         &{pid,0}); 2 callers (0x427cf8, 0x431008); region is control-flow
+         flattened.
+       - 0x43e0b5 / 0x43e792 / 0x43f11f: NtOpenProcess(&h, 0x40
+         PROCESS_DUP_HANDLE, &oa, &{pid,0}) into a {pid,handle} cache; then
+         NtDuplicateObject(SourceProcessHandle=eax, SourceHandle=[...],
+         TargetProcessHandle=-1, &out, 0, 0, 0) - handle duplication between
+         the opened process and self at operand level; the source handle
+         value and its origin are not traced.
+    4. No process-name string for these handle paths is decoded; svchost.exe
+       / explorer.exe appear only as family/incident context (touch_manifest.md).
+       No remote-thread hijack (NtSuspendThread/NtSetContextThread on another
+       process) is evidenced.
+  Verdict: 11.01 - cross-process injection IS present: a suspended
+           SysWOW64\dllhost.exe child is created and a payload section is
+           mapped into it and started via APC. Process-handle acquisition also
+           includes PROCESS_DUP_HANDLE + NtDuplicateObject. Injection into
+           pre-existing victim processes (svchost/explorer) remains unproven;
+           M-inject stays unknown for the incident claim. The checklist
+           11.01 [?] could be upgraded to [~] (not applied here; no marks
+           changed).
+  Addendum: the other 0x4227ce decryptor sites yield '/i ' (0x420cc5), 'w'
+           (0x42174c) and '.cmd' (0x421f18) - no further process names.
+  No execution; no live network.
+
+[STEP 15] 2026-12-16 - full SSN stub naming + process-handle tracing
+  Action : (a) Traced the five NtOpenProcess call sites and their handle uses
+           in the rebuilt payload. (b) Micro-emulated the complete SSN init
+           chain (entry 0x4029cd: static slot priming, export-table build from
+           a module's Nt* names, address-sorted table, 56 per-slot resolution
+           blocks) in Unicorn against the host's real 32-bit ntdll
+           (C:\Windows\SysWOW64\ntdll.dll, read-only file, no network), then
+           inverted every primed slot value against that ntdll's B8-stub SSN
+           table. Run: 3,749,892 instructions, clean return. No sample
+           process was executed.
+  Files  : analysis/emu/pool_decoded_bytes.txt (rebuilt blob),
+           ssn_sweep.json, ssn_map.json, wrapper_identities.json,
+           browser_theft_findings.md, capability_negative_scan.md
+  Findings:
+    1. All 56 SSN slots are now named. The 49 previously named slots were
+       reproduced EXACTLY (independent validation of the method). The 7
+       previously unnamed slots:
+       0x4a807c = NtClose                (stub 0x451210, 201 callers)
+       0x4a80b4 = NtDeviceIoControlFile  (stub 0x451772, 2 AFD-path callers)
+       0x4a80d4 = NtCreateSection       (stub 0x45171a, 2 callers)
+       0x4a80e0 = NtGetContextThread    (stub 0x451294, 2 callers)
+       0x4a80f8 = NtCancelSynchronousIoFile (stub 0x451460, 0 callers)
+       0x4a80fc = NtWriteVirtualMemory  (stub 0x451536, 0 callers)
+       0x4a8110 = NtQueryInformationToken (stub 0x45156d, 5 callers)
+    2. CORRECTION to STEP 14: NtWriteVirtualMemory is NOT absent from the
+       stub set - it is resolved as slot 0x4a80fc but has zero callers, so it
+       is still not an evidenced capability.
+    3. CORRECTION to capability_negative_scan.md (uac_bypass table):
+       NtQueryInformationToken IS present (slot 0x4a8110, 5 call sites). It is
+       a read-only token query; NtAdjustPrivilegesToken is still absent and the
+       no-UAC-bypass verdict is unchanged.
+    4. 0x4a80d4 = NtCreateSection confirms the dllhost injector's section
+       creation (STEP 14 had it as "name unresolved").
+    5. Handle tracing:
+       - 0x43e0b5/0x43e792/0x43f11f open the target PID with PROCESS_DUP_HANDLE
+         (0x40) into a {pid,handle} cache, then call
+         NtDuplicateObject(SourceProcessHandle=opened process,
+         SourceHandle=[...], TargetProcessHandle=-1 (self), &out, 0, 0,
+         Options=2 DUPLICATE_CLOSE_SOURCE) and NtQueryObject(&out, 0x38
+         type-info). Static operands show handle duplication from the opened
+         process into self with source-close; the source handle value's origin
+         is a flattened-VM computation and is not traced.
+       - 0x43f7fc (same family) maps a section into self (-1, PAGE_READONLY),
+         checks the view, copies it out and unmaps - a section-read helper,
+         not remote injection.
+       - 0x429e8d opens a PID with access 0x1004f8 and returns the handle into
+         a flattened VM dispatcher at 0x429ef9; 7 callers.
+       - 0x4326da opens a PID with PROCESS_CREATE_PROCESS (0x80); 2 callers;
+         the region is control-flow flattened.
+       - 0x466476 (blob source for the dllhost injector) is itself a
+         flattened VM dispatcher; the buffer origin is not traced.
+  Verdict: the injection chain is dllhost.exe-targeted and section/APC-based.
+           The NtOpenProcess uses are handle open/duplicate/read operations,
+           not remote thread injection. svchost/explorer injection remains
+           unproven. No checklist marks changed.
+  Result : 56/56 SSN slots named; docs corrected as listed. No execution;
+           no live network.
+
+[STEP 16] 2026-12-16 - dllhost injector: trigger chain and blob source
+  Action : Walked the caller tree of 0x421c4a and identified the string cached
+           at [0x4c48f0] by contained Unicorn emulation of the pure decryptor
+           0x423b1d (no API calls, no network).
+  Findings:
+    - Trigger chain: 0x4487a3 (task-path region; no direct caller - indirect
+      dispatch) -> 0x44ac11 -> 0x421516 -> 0x420630 at 0x421c4a. Same
+      runtime-dispatch pattern as the screenshot trigger.
+    - [0x4c48f0] decrypts to "typekit.net" (blob 0x47a260, count 3, seed
+      0x64d127ad, max 0xc). The same domain appears in the C2 endpoint table
+      (0x4c4b30).
+    - The caller parses a host (0x4016fc), reads NtQuerySystemTime, then calls
+      the flattened-VM dispatcher 0x466476 with typekit.net among its args;
+      0x466476 returns the dwords at [esp+0x70]/[esp+0x74], which are checked
+      non-zero and passed as (buffer, size) to the dllhost injector.
+    - Implication: the injected blob is produced at runtime by the network
+      layer (not read from disk), consistent with a C2-delivered final stage.
+  Limit : 0x466476 is a control-flow-flattened VM (tables 0x48e0a0/0x48e0f0);
+          the exact network operation and its internal data path are not
+          reversed, so the injected blob's content is unproven.
+  No execution; no live network.
+
+[STEP 17] 2026-12-16 - network VM 0x466476: bounded trace (stopped at network boundary)
+  Action : Traced 0x466476 in a contained Unicorn run that executes only the
+           payload's own code (no host code, no syscalls, no network). The run
+           was stopped at the first AFD socket creation per operator
+           instruction "dont do network on vm" - no connection setup was
+           completed and nothing was sent.
+  Findings:
+    - Argument gate: args 1, 2, 4 and 7 must be non-zero (compared as four
+      dwords at [esp+0x1140..0x114c] against {arg7, arg4} duplicates).
+    - Port selection: arg3 == 2 selects port 0x1bb (443), otherwise port
+      0x50 (80).
+    - First internal dispatch: 0x4665d0 -> 0x40ad36(host=arg1, port, 0), the
+      connection-context initializer, followed by the native AFD create path
+      (NtCreateFile on \Device\Afd\Endpoint via the primed SSN slot).
+    - Together with STEP 16 ([0x4c48f0] = typekit.net, output passed to the
+      dllhost injector): the VM is an HTTP(S) fetch dispatcher whose result
+      is the injected blob.
+  Limit : Handler graph not reversed - the VM is control-flow flattened and
+          the network path was intentionally not executed. No new capability
+          class beyond the already-recorded injection + C2 delivery.
+  No execution; no live network.
+
+[STEP 18] 2026-12-16 - inner config semantics (data-only) + token query check
+  Action : Parsed the four authenticated AES-GCM plaintexts with the documented
+           type-stream decoder (varint_probe.py) and checked the
+           NtQueryInformationToken call sites. Pure data/file analysis - no
+           code emulation in this step.
+  Findings:
+    - End alignment reproduced 4/4: A 5300 B / 1863 fields, B 84 B / 39,
+      C 458 B / 158, D 380 B / 143.
+    - Tag space is large: A uses ~230 distinct decoded tags of 256, B 23,
+      C 59, D 56. No contiguous tag-sequence nesting exists between B/C/D and
+      A, so the short blobs are not simple prefixes/subsets of A.
+    - No string, path, domain or process name appears in any plaintext; the
+      stream is a custom serialized object graph.
+    - Mapping tags to meaning requires reversing the loader's per-type handler
+      table (0x100823c4 onward in recon4/libvlc) - a separate, larger project.
+    - NtQueryInformationToken (slot 0x4a8110) has 5 call sites, all read-only:
+      0x457f83/0x457fb1 query TokenUser (class 1: size probe, then SID query);
+      0x448eef queries TokenStatistics (class 0xa, 0x40 buffer);
+      0x4522c7/0x4522f7 use a dynamic class (size probe, then allocated
+      buffer). No privilege adjustment (NtAdjustPrivilegesToken remains absent).
+  Result : No new capability class; config semantics remain unestablished.
+           No execution; no live network.
+
+[STEP 19] 2026-12-16 - config schema reversal (item 1), progress
+  Action : Rebuilt the loader libvlc.dll from the committed hex dump
+           (sha256 verified 5073d174...fa7af) and disassembled the config
+           deserializer (entry 0x10081ee5, image base 0x10000000).
+  Findings:
+    - The type stream is arithmetic-decoded: per-byte decoder
+      0x10082218-0x100822c8 (already transcribed in varint_probe.py), length
+      classification 0x100822ce-0x10082301, dispatch at 0x100823b7.
+    - 0x3f is an interned-reference primitive: an 8-byte {identifier, length}
+      dictionary at [esp+0x10] (count [esp+0x1c], capacity [esp+0x38]) is
+      linearly searched at 0x1008237b and extended at 0x100823a3 when a new
+      identifier appears; the 0x3f handler (0x100823c4) then reads the 4-byte
+      identifier and folds it into a rolling hash (0x10082445-0x1008250b,
+      helper 0x10083447, multiplier 0xc541c061).
+    - Non-0x3f types dispatch to 0x10082510, a large value handler built on
+      the input primitive 0x100846f5 (bounds-checked source reads).
+  Limit : Full schema mapping needs 0x100846f5 and the 0x10082510 handler
+          reversed - multi-session work; no target list or string has been
+          recovered from the config. Documented in type_stream_0x3f.md.
+  No execution; no live network.
+
+[STEP 20] 2026-12-16 - config deserializer architecture (item 1, continued)
+  Action : Continued static reversal of the loader deserializer and probed it
+           in a contained Unicorn run (loader code only, IAT stubbed, no host
+           code, no network).
+  Findings:
+    - Entry 0x10081ee5 ABI: ecx = out ctx, edx = source {ptr, field, size},
+      stack args a1..a5 (caller cleans 0x14). Callers: 0x1001f60b,
+      0x10035e44, 0x100512d1, 0x10076332.
+    - 0x100846f5 is a generic heap-backed vector allocator (ctx, count, x,
+      elemsize) -> {status, count, ptr}; heap via IAT [0x100a7080]/
+      [0x100a708c]; ~250 call sites, not config-specific.
+    - Interned-identifier dictionary capacity = min(source_size, [ctx+0x20])+1
+      entries of 8 bytes.
+    - Dispatch 0x100823b7: 0x3f -> 0x100823c4; all other types -> 0x10082510,
+      which sets up a ~0x1b0-byte range-decoder-like state machine.
+    - Function extent ~0x10081ee5-0x100833c3 (~21.7 KB).
+    - Unicorn probe on blob A with synthetic context reaches the value handler,
+      then needs loader-runtime function pointers that only exist after full
+      loader init; one IAT stub also needed a ret 4 cleanup, showing the probe
+      needs per-call ABI data.
+  Result : Architecture documented in type_stream_0x3f.md. Next step: finish
+           the probe (per-IAT cleanup + runtime init) or capture the
+           deserialized graph from the emu37 harness. No new capability.
+           No execution; no live network.
+
+[STEP 21] 2026-12-16 - TODO item P1.2: C2 domain wiring (static only)
+  Action : Static xref/scan of the three C2 domain globals and their accessors
+           in the rebuilt payload. No emulation.
+  Findings:
+    - typekit.net ([0x4c4b30]): consumed only by the host parser 0x433c7a
+      (read at 0x433cd6/0x433d0e), called from 0x448f81 - parser fallback.
+    - audit.zenlinkrtu.cc ([0x4c4b34/38/4c]): lazy-init thunk 0x434498 is
+      called from 0x449246; on success the decoded host becomes the active
+      host [0x4c4b20] unless a caller-supplied host passes validation
+      (0x44b098). Session-key hashing follows (0x446717 over [0x4ca924]).
+    - llm.irongatepfs.cc ([0x4ca958]): referenced in the SSPI bootstrap
+      (0x448f1c/0x448f4b).
+    - All three converge in function 0x4487a3-0x44adba (same function that
+      calls the dllhost injector at 0x44ac11). It has no direct caller
+      (indirect dispatch) and no direct reference to either AFD socket
+      handle ([0x4c4c90]/[0x4caa44]), so attributing a domain to channel A
+      or B is unproven statically.
+  Result : TODO P1.2 domain-wiring item updated to [~]. No new capability.
+           No execution; no live network.
+
+[STEP 22] 2026-12-16 - TODO item P1.2: Schannel + HTTP/1.1 layer (static only)
+  Action : Disassembled the TLS wrapper (0x40ae54/0x40aed4, 9 callers), the
+           per-run key schedule 0x447c20, and the HTTP header parser around
+           0x40bdea in the rebuilt payload. No emulation.
+  Findings:
+    - Lazy-inited SSPI surface (module resolved by hash 0x5160b643):
+      AcquireCredentialsHandleA 0x4706f0, InitializeSecurityContextA 0x470700,
+      FreeCredentialsHandle 0x470710, DeleteSecurityContext 0x470720,
+      FreeContextBuffer 0x470730, DecryptMessage 0x470740,
+      EncryptMessage 0x470750, QueryContextAttributesA 0x470760. Atomic
+      once-init lock at 0x4ab2dc.
+    - Key schedule 0x447c20: stores volatile KUSER_SHARED_DATA [0x7ffe0330]
+      at 0x4ca92c, then 8 rounds of hash 0x446717 with counters 0..7 and
+      constants 0x8116a55c/0x7387bc8f, mixed (xor/add/shld/imul) into
+      0x4ca924-0x4ca9ac. Per-run keys - no static key material exists.
+    - HTTP/1.1 header handling: header names are lazily decrypted
+      (0x40eff0, e.g. blob 0x4708d4 at 0x40bdea) and compared
+      case-insensitively (0x46afc5); chunked-response handling follows in
+      0x40bcf9-0x40c2da.
+  Result : TODO P1.2 Schannel/HTTP item updated to [~]. No new capability.
+           No execution; no live network.
+
+[STEP 23] 2026-12-16 - 170-item checklist re-verified item by item (static only)
+  Action : Went through AMATERA_COVERAGE_CHECKLIST.txt item by item against
+           the committed artifacts and this session's results (full 56-slot SSN
+           table, loader config map, dllhost injection chain). Static only; no
+           emulation.
+  Sections and verdicts:
+    1.01-1.22: all keep (browser stores; 1.19/1.20/1.22 generic Chromium only;
+       no Bookmarks artifact for 1.07).
+    2.01-2.11: all keep (BIP39 theft 2.06; wallet-app paths absent).
+    3.01-3.15: all keep (browser stores + Cursor/Steam; no PM/email/SSH/VPN/RDP).
+    4.01-4.11: all keep (no messaging/email-client strings).
+    5.01-5.18: 5.13 CHANGED [ ] -> [~] (NtQueryInstallUILanguage 0x4251ee and
+       NtQueryDefaultLocale 0x425220 are called; values passed to a resolved
+       API); all others keep (5.18 already [~]).
+    6.01-6.16: all keep (recursive grabber; no Desktop/Downloads/Documents,
+       SSH/Git/cloud-sync paths).
+    7.01-7.11: all keep (Cursor dev data; no Git/cloud/container/enterprise).
+    8.01-8.13: all keep (launchers, C2, packaging; no campaign id).
+    9.01-9.13: all keep (anti-debug/VM/syscalls; Dr-register self-context now
+       named NtGet/SetContextThread).
+    10.01-10.20: all keep (persistence confirmed none).
+    11.01-11.20: all keep (11.01 [~] injection chain; 11.11 [?] upload volume).
+  Result : 1 mark upgraded, 0 removed. Totals 67 / 29 / 73 / 1 = 170.
+           No execution; no live network.
+
+[STEP 24] 2026-12-16 - attempt to prove the unresolved checklist items (static only)
+  Action : Mega keyword sweep over all decoded string layers
+           (strings_decoded_static, strings_decoded_rorsites, config_decoded_heap,
+           payload_strings_expanded, payload_strings, gap_strings,
+           gap_fragments_all, body_strings) plus a raw-binary sweep of the rebuilt
+           payload and loader under plain ASCII, UTF-16LE and XOR 0x5A/0x4D/0xA7/0x20
+           for the vocabulary of every unresolved family. No emulation, no execution.
+  Families searched: password managers (17 terms), wallets (19), messaging (14),
+           email (13), SSH/FTP/VPN/RDP (18), cloud/dev (21), financial (10),
+           system info (13), browser products (7), process names (7).
+  Findings:
+    - Zero real hits for password managers, wallets, messaging apps, email
+      clients, SSH/FTP/VPN/RDP, cloud/dev, financial apps and system-info
+      targets. The only matches are false positives: "chrome-extension_"
+      (extension storage path), decoy audio vocabulary ("Promiscuous Mode
+      Operation", "Signal Attenuation Report", "Format Support Matrix"), and
+      the already-recorded process-name strings csrss/services/smss.
+    - Raw binary sweep: zero hits in both the payload and the loader.
+    - Decode-coverage bound: 176 call sites of the 7 known string-decryptor
+      helpers exist; the expanded inventory covers the accessor-based ones and
+      the 0x4227ce family (4 sites) was fully swept this session. Residual
+      risk is limited to sites with non-accessor argument setups and strings
+      assembled at runtime from fragments.
+  Result : No unresolved item can be upgraded: 67 [x] / 29 [~] / 73 [ ] / 1 [?]
+           stands. The unresolved items are negative findings in this variant,
+           bounded by the decode coverage above - not proof of absence in
+           other builds or in the per-run configuration layer.
+           No execution; no live network.
+

@@ -1,0 +1,59 @@
+============================================================================
+NtWriteVirtualMemory: imm=0x677a6ddc mask=0xa78fc0d3 -> SSN=0xc0f5ad0f (low byte 0xf)
+stub: 4c8bd1b80fadf5c0ff25000000000001001000000000
+-- x64 trace --
+0x10000000  mov r10, rcx         rax=0x00000000 r10=0x00000000 rcx=0x11111111 rsp=0x20001000
+0x10000003  mov eax, 0xc0f5ad0f  rax=0x00000000 r10=0x11111111 rcx=0x11111111 rsp=0x20001000
+0x10000008  jmp qword ptr [rip]  rax=0xc0f5ad0f r10=0x11111111 rcx=0x11111111 rsp=0x20001000
+0x10000100  syscall              rax=0xc0f5ad0f r10=0x11111111 rcx=0x11111111 rsp=0x20001000
+  [SYSCALL] ssn=0xc0f5ad0f (low byte 0xf) arg1(r10)=0x11111111 ret_after=0x10000102
+0x10000102  ret                  rax=0x00000000 r10=0x11111111 rcx=0x10000102 rsp=0x20001000
+reached MARK cleanly (RIP=0x10000200)
+
+============================================================================
+NtReadVirtualMemory: imm=0x38ee6eac mask=0xd9c351c3 -> SSN=0xe12d3f6f (low byte 0x6f)
+stub: 4c8bd1b86f3f2de1ff25000000000001001000000000
+-- x64 trace --
+0x10000000  mov r10, rcx         rax=0x00000000 r10=0x00000000 rcx=0x11111111 rsp=0x20001000
+0x10000003  mov eax, 0xe12d3f6f  rax=0x00000000 r10=0x11111111 rcx=0x11111111 rsp=0x20001000
+0x10000008  jmp qword ptr [rip]  rax=0xe12d3f6f r10=0x11111111 rcx=0x11111111 rsp=0x20001000
+0x10000100  syscall              rax=0xe12d3f6f r10=0x11111111 rcx=0x11111111 rsp=0x20001000
+  [SYSCALL] ssn=0xe12d3f6f (low byte 0x6f) arg1(r10)=0x11111111 ret_after=0x10000102
+0x10000102  ret                  rax=0x00000000 r10=0x11111111 rcx=0x10000102 rsp=0x20001000
+reached MARK cleanly (RIP=0x10000200)
+
+============================================================================
+NtAllocateVirtualMemory: imm=0x4c6c648 mask=0x9e1c3be5 -> SSN=0x9adafdad (low byte 0xad)
+stub: 4c8bd1b8adfdda9aff25000000000001001000000000
+-- x64 trace --
+0x10000000  mov r10, rcx         rax=0x00000000 r10=0x00000000 rcx=0x11111111 rsp=0x20001000
+0x10000003  mov eax, 0x9adafdad  rax=0x00000000 r10=0x11111111 rcx=0x11111111 rsp=0x20001000
+0x10000008  jmp qword ptr [rip]  rax=0x9adafdad r10=0x11111111 rcx=0x11111111 rsp=0x20001000
+0x10000100  syscall              rax=0x9adafdad r10=0x11111111 rcx=0x11111111 rsp=0x20001000
+  [SYSCALL] ssn=0x9adafdad (low byte 0xad) arg1(r10)=0x11111111 ret_after=0x10000102
+0x10000102  ret                  rax=0x00000000 r10=0x11111111 rcx=0x10000102 rsp=0x20001000
+reached MARK cleanly (RIP=0x10000200)
+
+============================================================================
+NtMapViewOfSection: imm=0x554d5936 mask=0xf0d92c73 -> SSN=0xa5947545 (low byte 0x45)
+stub: 4c8bd1b8457594a5ff25000000000001001000000000
+-- x64 trace --
+0x10000000  mov r10, rcx         rax=0x00000000 r10=0x00000000 rcx=0x11111111 rsp=0x20001000
+0x10000003  mov eax, 0xa5947545  rax=0x00000000 r10=0x11111111 rcx=0x11111111 rsp=0x20001000
+0x10000008  jmp qword ptr [rip]  rax=0xa5947545 r10=0x11111111 rcx=0x11111111 rsp=0x20001000
+0x10000100  syscall              rax=0xa5947545 r10=0x11111111 rcx=0x11111111 rsp=0x20001000
+  [SYSCALL] ssn=0xa5947545 (low byte 0x45) arg1(r10)=0x11111111 ret_after=0x10000102
+0x10000102  ret                  rax=0x00000000 r10=0x11111111 rcx=0x10000102 rsp=0x20001000
+reached MARK cleanly (RIP=0x10000200)
+
+============================================================================
+NtSetIoCompletion: imm=0x5fc39961 mask=0xc9aff24d -> SSN=0x966c6b2c (low byte 0x2c)
+stub: 4c8bd1b82c6b6c96ff25000000000001001000000000
+-- x64 trace --
+0x10000000  mov r10, rcx         rax=0x00000000 r10=0x00000000 rcx=0x11111111 rsp=0x20001000
+0x10000003  mov eax, 0x966c6b2c  rax=0x00000000 r10=0x11111111 rcx=0x11111111 rsp=0x20001000
+0x10000008  jmp qword ptr [rip]  rax=0x966c6b2c r10=0x11111111 rcx=0x11111111 rsp=0x20001000
+0x10000100  syscall              rax=0x966c6b2c r10=0x11111111 rcx=0x11111111 rsp=0x20001000
+  [SYSCALL] ssn=0x966c6b2c (low byte 0x2c) arg1(r10)=0x11111111 ret_after=0x10000102
+0x10000102  ret                  rax=0x00000000 r10=0x11111111 rcx=0x10000102 rsp=0x20001000
+reached MARK cleanly (RIP=0x10000200)

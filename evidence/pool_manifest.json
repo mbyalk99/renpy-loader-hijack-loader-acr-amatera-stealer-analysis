@@ -1,0 +1,499 @@
+{
+ "base_va": "0x100ae888",
+ "expected_total": "0xaca00",
+ "bound": "0x1b3db1",
+ "pipeline": {
+  "stage2_fixed_transform": {
+   "k1": "0x60",
+   "k2": "0xf3",
+   "ror": 5
+  },
+  "stage3_hash_gate": {
+   "hashA": "0x93b5f134",
+   "hashB": "0x67af4957",
+   "note": "captured verdict words; hash covers pool + genuine-libvlc descriptors (anti-replacement binding); algorithm not reimplemented, not required"
+  },
+  "stage4_keystream_prng": {
+   "A": "0x65132393",
+   "B": "0x6eca096b",
+   "C": "0x6f936943",
+   "D": "0xd28f49bc",
+   "E": "0x8367dc5b",
+   "F": "0x2f88e121",
+   "hashA": "0x93b5f134",
+   "hashB": "0x67af4957",
+   "block": "8 bytes/block, counter from 0; K0=LE first, K1=LE second",
+   "validated": "byte-exact vs keystream_real.bin (0xaca00 bytes)"
+  },
+  "stage5_rounds": [
+   {
+    "cl": 6,
+    "ebx": "0xf8790903"
+   },
+   {
+    "cl": 4,
+    "ebx": "0x504f37e9"
+   },
+   {
+    "cl": 3,
+    "ebx": "0x9a1b1beb"
+   }
+  ]
+ },
+ "gates": {
+  "chunk_total_0xaca00": true,
+  "assemble_size": true,
+  "size": true,
+  "mz_signature": true,
+  "pe_signature": true,
+  "entropy_drop": true,
+  "sha256_expected": true,
+  "matches_emulation_ground_truth": true
+ },
+ "entropy": {
+  "assembled": 7.9997,
+  "decoded": 6.1028
+ },
+ "sha256_decoded": "df9a5f17615a39dedfc4d596f7ac18e5ee100c94d71d8391e1e20c9ed9204992",
+ "decoded_pe_header": {
+  "mz": true,
+  "pe_sig": true,
+  "e_lfanew": 192,
+  "machine": "0x14c",
+  "num_sections": 5
+ },
+ "chunks": [
+  {
+   "slot": 1,
+   "raw_offset": 1589604,
+   "raw_va": 270739948,
+   "length": 8688,
+   "out_offset": 0,
+   "entropy_raw": 7.9779,
+   "entropy_stage2": 7.9779
+  },
+  {
+   "slot": 2,
+   "raw_offset": 796215,
+   "raw_va": 269946559,
+   "length": 351,
+   "out_offset": 8688,
+   "entropy_raw": 7.4529,
+   "entropy_stage2": 7.4529
+  },
+  {
+   "slot": 3,
+   "raw_offset": 715837,
+   "raw_va": 269866181,
+   "length": 2071,
+   "out_offset": 9039,
+   "entropy_raw": 7.9204,
+   "entropy_stage2": 7.9204
+  },
+  {
+   "slot": 4,
+   "raw_offset": 587684,
+   "raw_va": 269738028,
+   "length": 7431,
+   "out_offset": 11110,
+   "entropy_raw": 7.9723,
+   "entropy_stage2": 7.9723
+  },
+  {
+   "slot": 5,
+   "raw_offset": 1711626,
+   "raw_va": 270861970,
+   "length": 410,
+   "out_offset": 18541,
+   "entropy_raw": 7.5147,
+   "entropy_stage2": 7.5147
+  },
+  {
+   "slot": 6,
+   "raw_offset": 167120,
+   "raw_va": 269317464,
+   "length": 20267,
+   "out_offset": 18951,
+   "entropy_raw": 7.9898,
+   "entropy_stage2": 7.9898
+  },
+  {
+   "slot": 7,
+   "raw_offset": 1495930,
+   "raw_va": 270646274,
+   "length": 4758,
+   "out_offset": 39218,
+   "entropy_raw": 7.9644,
+   "entropy_stage2": 7.9644
+  },
+  {
+   "slot": 8,
+   "raw_offset": 1743260,
+   "raw_va": 270893604,
+   "length": 34870,
+   "out_offset": 43976,
+   "entropy_raw": 7.9957,
+   "entropy_stage2": 7.9957
+  },
+  {
+   "slot": 9,
+   "raw_offset": 1140887,
+   "raw_va": 270291231,
+   "length": 55084,
+   "out_offset": 78846,
+   "entropy_raw": 7.9967,
+   "entropy_stage2": 7.9967
+  },
+  {
+   "slot": 10,
+   "raw_offset": 223132,
+   "raw_va": 269373476,
+   "length": 1602,
+   "out_offset": 133930,
+   "entropy_raw": 7.8762,
+   "entropy_stage2": 7.8762
+  },
+  {
+   "slot": 11,
+   "raw_offset": 1369245,
+   "raw_va": 270519589,
+   "length": 4856,
+   "out_offset": 135532,
+   "entropy_raw": 7.9631,
+   "entropy_stage2": 7.9631
+  },
+  {
+   "slot": 12,
+   "raw_offset": 1639693,
+   "raw_va": 270790037,
+   "length": 29604,
+   "out_offset": 140388,
+   "entropy_raw": 7.9936,
+   "entropy_stage2": 7.9936
+  },
+  {
+   "slot": 13,
+   "raw_offset": 93565,
+   "raw_va": 269243909,
+   "length": 20746,
+   "out_offset": 169992,
+   "entropy_raw": 7.9912,
+   "entropy_stage2": 7.9912
+  },
+  {
+   "slot": 14,
+   "raw_offset": 235554,
+   "raw_va": 269385898,
+   "length": 17254,
+   "out_offset": 190738,
+   "entropy_raw": 7.9875,
+   "entropy_stage2": 7.9875
+  },
+  {
+   "slot": 15,
+   "raw_offset": 761007,
+   "raw_va": 269911351,
+   "length": 14900,
+   "out_offset": 207992,
+   "entropy_raw": 7.9898,
+   "entropy_stage2": 7.9898
+  },
+  {
+   "slot": 16,
+   "raw_offset": 1380344,
+   "raw_va": 270530688,
+   "length": 25300,
+   "out_offset": 222892,
+   "entropy_raw": 7.9932,
+   "entropy_stage2": 7.9932
+  },
+  {
+   "slot": 17,
+   "raw_offset": 1316959,
+   "raw_va": 270467303,
+   "length": 18706,
+   "out_offset": 248192,
+   "entropy_raw": 7.9888,
+   "entropy_stage2": 7.9888
+  },
+  {
+   "slot": 18,
+   "raw_offset": 1438469,
+   "raw_va": 270588813,
+   "length": 16652,
+   "out_offset": 266898,
+   "entropy_raw": 7.9902,
+   "entropy_stage2": 7.9902
+  },
+  {
+   "slot": 19,
+   "raw_offset": 432680,
+   "raw_va": 269583024,
+   "length": 8367,
+   "out_offset": 283550,
+   "entropy_raw": 7.9792,
+   "entropy_stage2": 7.9792
+  },
+  {
+   "slot": 20,
+   "raw_offset": 1560501,
+   "raw_va": 270710845,
+   "length": 8638,
+   "out_offset": 291917,
+   "entropy_raw": 7.979,
+   "entropy_stage2": 7.979
+  },
+  {
+   "slot": 21,
+   "raw_offset": 575862,
+   "raw_va": 269726206,
+   "length": 1495,
+   "out_offset": 300555,
+   "entropy_raw": 7.8754,
+   "entropy_stage2": 7.8754
+  },
+  {
+   "slot": 22,
+   "raw_offset": 1288529,
+   "raw_va": 270438873,
+   "length": 4261,
+   "out_offset": 302050,
+   "entropy_raw": 7.9556,
+   "entropy_stage2": 7.9556
+  },
+  {
+   "slot": 23,
+   "raw_offset": 727281,
+   "raw_va": 269877625,
+   "length": 5101,
+   "out_offset": 306311,
+   "entropy_raw": 7.9613,
+   "entropy_stage2": 7.9613
+  },
+  {
+   "slot": 24,
+   "raw_offset": 1309227,
+   "raw_va": 270459571,
+   "length": 3453,
+   "out_offset": 311412,
+   "entropy_raw": 7.9454,
+   "entropy_stage2": 7.9454
+  },
+  {
+   "slot": 25,
+   "raw_offset": 1041418,
+   "raw_va": 270191762,
+   "length": 584,
+   "out_offset": 314865,
+   "entropy_raw": 7.6062,
+   "entropy_stage2": 7.6062
+  },
+  {
+   "slot": 26,
+   "raw_offset": 684989,
+   "raw_va": 269835333,
+   "length": 9900,
+   "out_offset": 315449,
+   "entropy_raw": 7.9792,
+   "entropy_stage2": 7.9792
+  },
+  {
+   "slot": 27,
+   "raw_offset": 1579480,
+   "raw_va": 270729824,
+   "length": 434,
+   "out_offset": 325349,
+   "entropy_raw": 7.4652,
+   "entropy_stage2": 7.4652
+  },
+  {
+   "slot": 28,
+   "raw_offset": 342301,
+   "raw_va": 269492645,
+   "length": 1218,
+   "out_offset": 325783,
+   "entropy_raw": 7.8532,
+   "entropy_stage2": 7.8532
+  },
+  {
+   "slot": 29,
+   "raw_offset": 270834,
+   "raw_va": 269421178,
+   "length": 33169,
+   "out_offset": 327001,
+   "entropy_raw": 7.9949,
+   "entropy_stage2": 7.9949
+  },
+  {
+   "slot": 30,
+   "raw_offset": 142706,
+   "raw_va": 269293050,
+   "length": 4705,
+   "out_offset": 360170,
+   "entropy_raw": 7.9616,
+   "entropy_stage2": 7.9616
+  },
+  {
+   "slot": 31,
+   "raw_offset": 87340,
+   "raw_va": 269237684,
+   "length": 1042,
+   "out_offset": 364875,
+   "entropy_raw": 7.8221,
+   "entropy_stage2": 7.8221
+  },
+  {
+   "slot": 32,
+   "raw_offset": 1475078,
+   "raw_va": 270625422,
+   "length": 3362,
+   "out_offset": 365917,
+   "entropy_raw": 7.9456,
+   "entropy_stage2": 7.9456
+  },
+  {
+   "slot": 33,
+   "raw_offset": 347473,
+   "raw_va": 269497817,
+   "length": 29090,
+   "out_offset": 369279,
+   "entropy_raw": 7.9938,
+   "entropy_stage2": 7.9938
+  },
+  {
+   "slot": 34,
+   "raw_offset": 1610762,
+   "raw_va": 270761106,
+   "length": 10340,
+   "out_offset": 398369,
+   "entropy_raw": 7.9795,
+   "entropy_stage2": 7.9795
+  },
+  {
+   "slot": 35,
+   "raw_offset": 987462,
+   "raw_va": 270137806,
+   "length": 23210,
+   "out_offset": 408709,
+   "entropy_raw": 7.9925,
+   "entropy_stage2": 7.9925
+  },
+  {
+   "slot": 36,
+   "raw_offset": 1724600,
+   "raw_va": 270874944,
+   "length": 7895,
+   "out_offset": 431919,
+   "entropy_raw": 7.9755,
+   "entropy_stage2": 7.9755
+  },
+  {
+   "slot": 37,
+   "raw_offset": 1254807,
+   "raw_va": 270405151,
+   "length": 13357,
+   "out_offset": 439814,
+   "entropy_raw": 7.9871,
+   "entropy_stage2": 7.9871
+  },
+  {
+   "slot": 38,
+   "raw_offset": 810681,
+   "raw_va": 269961025,
+   "length": 34052,
+   "out_offset": 453171,
+   "entropy_raw": 7.9946,
+   "entropy_stage2": 7.9946
+  },
+  {
+   "slot": 39,
+   "raw_offset": 513303,
+   "raw_va": 269663647,
+   "length": 24451,
+   "out_offset": 487223,
+   "entropy_raw": 7.9921,
+   "entropy_stage2": 7.9921
+  },
+  {
+   "slot": 40,
+   "raw_offset": 1512177,
+   "raw_va": 270662521,
+   "length": 977,
+   "out_offset": 511674,
+   "entropy_raw": 7.8258,
+   "entropy_stage2": 7.8258
+  },
+  {
+   "slot": 41,
+   "raw_offset": 411904,
+   "raw_va": 269562248,
+   "length": 5583,
+   "out_offset": 512651,
+   "entropy_raw": 7.9659,
+   "entropy_stage2": 7.9659
+  },
+  {
+   "slot": 42,
+   "raw_offset": 11037,
+   "raw_va": 269161381,
+   "length": 34784,
+   "out_offset": 518234,
+   "entropy_raw": 7.9954,
+   "entropy_stage2": 7.9954
+  },
+  {
+   "slot": 43,
+   "raw_offset": 884063,
+   "raw_va": 270034407,
+   "length": 43602,
+   "out_offset": 553018,
+   "entropy_raw": 7.9957,
+   "entropy_stage2": 7.9957
+  },
+  {
+   "slot": 44,
+   "raw_offset": 1053897,
+   "raw_va": 270204241,
+   "length": 37720,
+   "out_offset": 596620,
+   "entropy_raw": 7.995,
+   "entropy_stage2": 7.995
+  },
+  {
+   "slot": 45,
+   "raw_offset": 462008,
+   "raw_va": 269612352,
+   "length": 18798,
+   "out_offset": 634340,
+   "entropy_raw": 7.9901,
+   "entropy_stage2": 7.9901
+  },
+  {
+   "slot": 46,
+   "raw_offset": 602980,
+   "raw_va": 269753324,
+   "length": 34971,
+   "out_offset": 653138,
+   "entropy_raw": 7.9947,
+   "entropy_stage2": 7.9947
+  },
+  {
+   "slot": 47,
+   "raw_offset": 1527066,
+   "raw_va": 270677410,
+   "length": 14998,
+   "out_offset": 688109,
+   "entropy_raw": 7.988,
+   "entropy_stage2": 7.988
+  },
+  {
+   "slot": 48,
+   "raw_offset": 751756,
+   "raw_va": 269902100,
+   "length": 3965,
+   "out_offset": 703107,
+   "entropy_raw": 7.9465,
+   "entropy_stage2": 7.9465
+  }
+ ]
+}

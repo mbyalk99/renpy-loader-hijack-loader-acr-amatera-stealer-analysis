@@ -1,0 +1,157 @@
+{
+ "date": "2026-12-15",
+ "method": "static disassembly of pool_decoded.bin (link base 0x400000); evidence grades [S] static, [E] emulator-observed, [F] disclosed fiction",
+ "dispatcher_0x40d800": {
+  "evidence": "[S]",
+  "mode_source": "first byte of arg1 (struct at [esp+0x28]); in 0x40d416 this is stack arg 1 ([esp+0x90]), never written locally",
+  "mode_call_sites": {
+   "2": "0x401afe (URL parser 0x4016fc)",
+   "0": "0x43426a (URL builder 0x433dfb)"
+  },
+  "modes": {
+   "0": {
+    "target": "0x40d869"
+   },
+   "1": {
+    "target": "0x40ded4"
+   },
+   "2": {
+    "target": "0x40ddfe"
+   },
+   "3": {
+    "target": "0x40d943"
+   },
+   "4": {
+    "target": "0x40daed"
+   },
+   "5": {
+    "target": "0x40dd2a"
+   },
+   "6": {
+    "target": "0x40dc54"
+   },
+   "7": {
+    "target": "0x40da1a"
+   },
+   "8": {
+    "target": "0x40dbc7"
+   }
+  },
+  "out_contract": "arg2 ([esp+8] at 0x40d800) is an out slot zeroed by callers 0x40d4f1/0x40e9a6 before the call; the 0x18-byte struct fields are caller-supplied (see 0x40d4c0-0x40d4fc)",
+  "common_shape": "each mode m: read once-cache [0x4ab31c+4*m] -> call 0x40f4bd (VM) -> jmp eax",
+  "mode_once_caches": {
+   "0": "0x4ab31c",
+   "1": "0x4ab320",
+   "2": "0x4ab324",
+   "3": "0x4ab328",
+   "4": "0x4ab32c",
+   "5": "0x4ab330",
+   "6": "0x4ab334",
+   "7": "0x4ab338",
+   "8": "0x4ab33c"
+  },
+  "mode_byte_writes": "exactly one: 0x40d4cb from arg1; no other write to [esp+0x64] in 0x40d416",
+  "reachability": "callers pass only 0 (0x43426a) or 2 (0x401afe) -> modes 1,3-8 unreachable statically"
+ },
+ "vm_0x40f4bd": {
+  "evidence": "[S] partial",
+  "mechanism": "returns a handler address in eax; caller does 'jmp eax' (0x40d889) or 'jmp ebx' (0x40d8d4)",
+  "handler_table": "[0x470f20] indexed by decoded operands; state constants at 0x4710bc/0x4710dc/0x471110/0x471130/0x471164",
+  "operand_encoding": "UNKNOWN",
+  "register_usage": "UNKNOWN",
+  "container_format": "UNKNOWN",
+  "handler_table_0x470f20": "32 dwords, all encoded indices 0x560cxxxx (not VAs)",
+  "transform": "entry -> xor hi/lo words, mask 0x3fff0000, not, shl 2 -> index",
+  "second_table": "[0xe593688 + idx*4] + 0x9523394 = handler; 0xe593688 is outside the image -> runtime-populated",
+  "handler_identities": "UNKNOWN (runtime table)"
+ },
+ "launcher_0x4209a0": {
+  "evidence": "[S]",
+  "args": "arg1 record ptr ([esp+0x2c]), arg2 command string ([esp+0x30]), arg3 byte ([esp+0x34])",
+  "modes": {
+   "1": {
+    "handler": "0x420ad3",
+    "first_action": "call 0x420f90(0, byte, -1) - process executor"
+   },
+   "2": {
+    "handler": "0x4209ff",
+    "first_action": "lazy string 0x4c4890 <- 0x417e73(0x479c60, seed 0xe9bcbce7, 2, 8); conhost/headless path per README"
+   },
+   "3": {
+    "handler": "0x420a91",
+    "first_action": "lazy 0xd-byte string 0x4c48b0 <- blob 0x479e60, seed 0x151c8673, 4"
+   },
+   "4": {
+    "handler": "0x4209ed",
+    "first_action": "call 0x46c307(record, byte) - PowerShell -File builder"
+   },
+   "5": {
+    "handler": null,
+    "detail": "no case in the switch (finding: mode '5' unhandled here)"
+   },
+   "6": {
+    "handler": "0x420a52",
+    "first_action": "lazy 0xc-byte string 0x4c48bc <- blob 0x479f20, seed 0xa16f1053, 3"
+   }
+  },
+  "other": "0x420e65"
+ },
+ "executor_0x421fde": {
+  "evidence": "[S] partial",
+  "entry": "common tail; jmp from 0x421ee2/0x421f26/0x421f6a/0x421fa3/0x421fda",
+  "actions": "formats a name (0x423f7c), path-joins (0x46a97a), compares first bytes against '2' (0x32) and '4' (0x34), then prepares a native call",
+  "extension_strings": {
+   "0x4c4918": "0x47a4e0 .exe",
+   "0x4c491c": "0x47a520",
+   "0x4c4924": "0x47a5a0 .ps1",
+   "0x4c4920": "0x47a560",
+   "0x4c4928": "0x47a5e0"
+  },
+  "first_byte_route_table": "UNKNOWN (routing table not enumerated in this pass)"
+ },
+ "short_blob_channel": {
+  "evidence": "[S]",
+  "framing": "r.]<base64>)0(; decoded len >= 0x10 -> 0x4639bb wipe-and-free; only < 0x10 continues",
+  "consumers": {
+   "0x46a763": "strlen (null -> 0, else 0x46a6f7)",
+   "0x4344c7": "IPv4 dotted-quad syntax validator (max 3 digits/octet, 4 octets, <=0xff; returns boolean)"
+  },
+  "after_validate": "0x43442d: valid IP -> esi = string; jmp 0x43431c (context teardown 0x40ae10). No direct connection re-point or delay write observed.",
+  "classification": "candidate IP-rotation input (kept in esi), not poll interval; no live consumer shown statically"
+ },
+ "gates": {
+  "evidence": "[S]",
+  "0x4ab31c": "mode-0 once-cache: read 0x40d869, written 0x40d905 = edi",
+  "0x4cafcc": "init-once marker: lock cmpxchg 0->1 at 0x46a282/0x46a2e8/0x46a35a/0x46a390; fast path expects 2 at 0x46a4ba (1=initializing, 2=initialized)",
+  "0x4c483c": "lock/state for the runtime function-table init (0x41fbe9..0x41ffd4)",
+  "0x4c4838": "resolved function pointer (read 0x41fc04/0x41fd8f/0x41ffff; written 0x41ffcf)",
+  "0x4c4834": "resolved pointer (written 0x41fdba/0x41feb5, read 0x41fc09/0x41fd94/0x41ffec)",
+  "0x4a81c0": "dispatch thunk target: written 0x402e03, used by 'jmp [0x4a81c0]' at 0x4512ae"
+ },
+ "client_state_machine": {
+  "evidence": "[S]",
+  "0x4016fc_callers": [
+   "0x421bab",
+   "0x4220f8",
+   "0x433d58",
+   "0x434112"
+  ],
+  "0x433dfb_callers": [
+   "0x434498"
+  ],
+  "0x434498_callers": [
+   "0x449246 (TLS/Host setup window 0x449000-0x449600)"
+  ],
+  "0x4209a0_callers": [
+   "0x42230f",
+   "0x422483",
+   "0x422596",
+   "0x4225ef"
+  ],
+  "sequence_if_tasking": "DoH resolve -> connect (0x43b46e) -> audit GET (0x433dfb via 0x449246) -> response parse (0x40d416) -> 0x40d800 -> executor 0x422xxx -> launcher 0x4209a0",
+  "tasking_source": "UNKNOWN - no response-derived input reaches the executor in static analysis",
+  "q1_struct_provenance": "fields +0..+0x14 are incoming args of 0x40d416: +0=arg1 (mode, from [esp+0x90]), +4=arg2, +8=arg3, +0xc=arg4, +0x10=arg5, +0x14=arg6; mode byte written once at 0x40d4cb",
+  "q3_executor_compares": "0x422030 cmp byte [eax],0x32 ('2'); 0x42203b cmp byte [eax],0x34 ('4') with eax=[esp+0xc]"
+ },
+ "verdict": "Inbound tasking protocol is statically mapped at the dispatch/launcher level; the VM record grammar and the executor's first-byte route table remain UNKNOWN. Dynamic confirmation is unreachable in the emulator (decoy maze fires before runtime init; c2sim7 dump shows all runtime slots zero)."
+}

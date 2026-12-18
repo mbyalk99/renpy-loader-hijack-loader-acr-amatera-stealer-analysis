@@ -1,0 +1,264 @@
+{
+ "file": "/workspace/github__mbyalk99__exe-bytes/analysis/emu/pool_decoded.bin",
+ "size": 707072,
+ "sha256": "df9a5f17615a39dedfc4d596f7ac18e5ee100c94d71d8391e1e20c9ed9204992",
+ "dos_header": {
+  "e_magic": "MZ",
+  "e_cblp": 144,
+  "e_cp": 3,
+  "e_crlc": 0,
+  "e_minalloc": 0,
+  "e_maxalloc": 65535,
+  "e_ss": 0,
+  "e_sp": 184,
+  "e_lfanew": 192
+ },
+ "rich_header": {
+  "present": false
+ },
+ "coff_header": {
+  "signature": "PE\u0000\u0000",
+  "machine": "0x14c",
+  "machine_name": "i386",
+  "num_sections": 5,
+  "time_date_stamp": 0,
+  "time_date_stamp_utc": null,
+  "ptr_symtab": 0,
+  "num_syms": 0,
+  "size_optional": 224,
+  "characteristics": "0x102",
+  "characteristics_flags": [
+   "executable_image",
+   "32bit_machine"
+  ],
+  "is_dll": false
+ },
+ "optional_header": {
+  "magic": "0x10b",
+  "format": "PE32",
+  "size_of_code": "0x6dc00",
+  "size_of_initialized_data": "0x3ea00",
+  "size_of_uninitialized_data": "0x0",
+  "address_of_entry_point": "0xce4e261d",
+  "base_of_code": "0x1000",
+  "base_of_data": "0x6f000",
+  "image_base": "0x400000",
+  "section_alignment": "0x1000",
+  "file_alignment": "0x200",
+  "os_version": "6.0",
+  "image_version": "15.70",
+  "subsystem_version": "6.0",
+  "win32_version": 0,
+  "size_of_image": "0xd7000",
+  "size_of_headers": "0x400",
+  "checksum": "0xb536d",
+  "subsystem": 2,
+  "dll_characteristics": "0x8140",
+  "dll_characteristics_flags": [
+   "DYNAMIC_BASE",
+   "NX_COMPAT",
+   "TERMINAL_SERVER_AWARE"
+  ],
+  "size_of_stack_reserve": "0x100000",
+  "size_of_stack_commit": "0x1000",
+  "size_of_heap_reserve": "0x100000",
+  "size_of_heap_commit": "0x1000",
+  "loader_flags": "0x0",
+  "ep_file_offset": "0xe8"
+ },
+ "data_directories": [
+  {
+   "index": 0,
+   "name": "Export",
+   "rva": "0x0",
+   "size": "0x0",
+   "present": false
+  },
+  {
+   "index": 1,
+   "name": "Import",
+   "rva": "0x0",
+   "size": "0x0",
+   "present": false
+  },
+  {
+   "index": 2,
+   "name": "Resource",
+   "rva": "0xd0000",
+   "size": "0x840",
+   "present": true
+  },
+  {
+   "index": 3,
+   "name": "Exception",
+   "rva": "0x0",
+   "size": "0x0",
+   "present": false
+  },
+  {
+   "index": 4,
+   "name": "Security",
+   "rva": "0x0",
+   "size": "0x0",
+   "present": false
+  },
+  {
+   "index": 5,
+   "name": "BaseReloc",
+   "rva": "0xd1000",
+   "size": "0x54f4",
+   "present": true
+  },
+  {
+   "index": 6,
+   "name": "Debug",
+   "rva": "0x0",
+   "size": "0x0",
+   "present": false
+  },
+  {
+   "index": 7,
+   "name": "Architecture",
+   "rva": "0x0",
+   "size": "0x0",
+   "present": false
+  },
+  {
+   "index": 8,
+   "name": "GlobalPtr",
+   "rva": "0x0",
+   "size": "0x0",
+   "present": false
+  },
+  {
+   "index": 9,
+   "name": "TLS",
+   "rva": "0x0",
+   "size": "0x0",
+   "present": false
+  },
+  {
+   "index": 10,
+   "name": "LoadConfig",
+   "rva": "0x0",
+   "size": "0x0",
+   "present": false
+  },
+  {
+   "index": 11,
+   "name": "BoundImport",
+   "rva": "0x0",
+   "size": "0x0",
+   "present": false
+  },
+  {
+   "index": 12,
+   "name": "IAT",
+   "rva": "0x0",
+   "size": "0x0",
+   "present": false
+  },
+  {
+   "index": 13,
+   "name": "DelayImport",
+   "rva": "0x0",
+   "size": "0x0",
+   "present": false
+  },
+  {
+   "index": 14,
+   "name": "CLR",
+   "rva": "0x0",
+   "size": "0x0",
+   "present": false
+  },
+  {
+   "index": 15,
+   "name": "Reserved",
+   "rva": "0x0",
+   "size": "0x0",
+   "present": false
+  }
+ ],
+ "sections": [
+  {
+   "name": ".text",
+   "virtual_size": "0x6daea",
+   "virtual_address": "0x1000",
+   "size_of_raw_data": "0x6dc00",
+   "pointer_to_raw_data": "0x400",
+   "characteristics": "0x60000020",
+   "flags": [
+    "CODE",
+    "EXECUTE",
+    "READ"
+   ],
+   "raw_entropy": 6.6859
+  },
+  {
+   "name": ".rdata",
+   "virtual_size": "0x1fcb4",
+   "virtual_address": "0x6f000",
+   "size_of_raw_data": "0x1fe00",
+   "pointer_to_raw_data": "0x6e000",
+   "characteristics": "0x40000040",
+   "flags": [
+    "INITIALIZED_DATA",
+    "READ"
+   ],
+   "raw_entropy": 5.9149
+  },
+  {
+   "name": ".data",
+   "virtual_size": "0x40054",
+   "virtual_address": "0x8f000",
+   "size_of_raw_data": "0x18c00",
+   "pointer_to_raw_data": "0x8de00",
+   "characteristics": "0xc0000040",
+   "flags": [
+    "INITIALIZED_DATA",
+    "READ",
+    "WRITE"
+   ],
+   "raw_entropy": 0.2938
+  },
+  {
+   "name": ".rsrc",
+   "virtual_size": "0x840",
+   "virtual_address": "0xd0000",
+   "size_of_raw_data": "0xa00",
+   "pointer_to_raw_data": "0xa6a00",
+   "characteristics": "0x40000040",
+   "flags": [
+    "INITIALIZED_DATA",
+    "READ"
+   ],
+   "raw_entropy": 4.2063
+  },
+  {
+   "name": ".reloc",
+   "virtual_size": "0x54f4",
+   "virtual_address": "0xd1000",
+   "size_of_raw_data": "0x5600",
+   "pointer_to_raw_data": "0xa7400",
+   "characteristics": "0x42000040",
+   "flags": [
+    "INITIALIZED_DATA",
+    "DISCARDABLE",
+    "READ"
+   ],
+   "raw_entropy": 6.7749
+  }
+ ],
+ "headers_end": "0x280",
+ "max_raw_end": "0xaca00",
+ "overlay_offset": null,
+ "overlay_size": 0,
+ "ep_resolution": {
+  "ep_rva": "0xce4e261d",
+  "in_section": null,
+  "inside_image": false
+ },
+ "debug_directory": null,
+ "tls": null
+}

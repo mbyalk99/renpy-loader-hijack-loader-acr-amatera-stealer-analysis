@@ -1,0 +1,1309 @@
+{
+ "trojan_base": "0x10000000",
+ "genuine_base": "0x6a500000",
+ "trojan_export_count": 317,
+ "genuine_export_count": 316,
+ "added": [
+  "DllMain"
+ ],
+ "removed": [],
+ "non_forwarder_exports": [
+  {
+   "name": "DllMain",
+   "ordinal": 316,
+   "rva": "0x5422d"
+  },
+  {
+   "name": "libvlc_audio_output_device_list_release",
+   "ordinal": 25,
+   "rva": "0xa4e10"
+  },
+  {
+   "name": "libvlc_new",
+   "ordinal": 219,
+   "rva": "0x1090"
+  }
+ ],
+ "ordinals": [
+  {
+   "index": 0,
+   "rva": "0x2da24d"
+  },
+  {
+   "index": 1,
+   "rva": "0x2da294"
+  },
+  {
+   "index": 2,
+   "rva": "0x2da2f1"
+  },
+  {
+   "index": 3,
+   "rva": "0x2da350"
+  },
+  {
+   "index": 4,
+   "rva": "0x2da3ab"
+  },
+  {
+   "index": 5,
+   "rva": "0x2da404"
+  },
+  {
+   "index": 6,
+   "rva": "0x2da462"
+  },
+  {
+   "index": 7,
+   "rva": "0x2da4b3"
+  },
+  {
+   "index": 8,
+   "rva": "0x2da504"
+  },
+  {
+   "index": 9,
+   "rva": "0x2da559"
+  },
+  {
+   "index": 10,
+   "rva": "0x2da5af"
+  },
+  {
+   "index": 11,
+   "rva": "0x2da608"
+  },
+  {
+   "index": 12,
+   "rva": "0x2da656"
+  },
+  {
+   "index": 13,
+   "rva": "0x2da69b"
+  },
+  {
+   "index": 14,
+   "rva": "0x2da6da"
+  },
+  {
+   "index": 15,
+   "rva": "0x2da716"
+  },
+  {
+   "index": 16,
+   "rva": "0x2da752"
+  },
+  {
+   "index": 17,
+   "rva": "0x2da795"
+  },
+  {
+   "index": 18,
+   "rva": "0x2da7e4"
+  },
+  {
+   "index": 19,
+   "rva": "0x2da82e"
+  },
+  {
+   "index": 20,
+   "rva": "0x2da876"
+  },
+  {
+   "index": 21,
+   "rva": "0x2da8c6"
+  },
+  {
+   "index": 22,
+   "rva": "0x2da914"
+  },
+  {
+   "index": 23,
+   "rva": "0x2da960"
+  },
+  {
+   "index": 24,
+   "rva": "0x2da9b1"
+  },
+  {
+   "index": 25,
+   "rva": "0xa4e10"
+  },
+  {
+   "index": 26,
+   "rva": "0x2daa30"
+  },
+  {
+   "index": 27,
+   "rva": "0x2daa82"
+  },
+  {
+   "index": 28,
+   "rva": "0x2daad4"
+  },
+  {
+   "index": 29,
+   "rva": "0x2dab24"
+  },
+  {
+   "index": 30,
+   "rva": "0x2dab71"
+  },
+  {
+   "index": 31,
+   "rva": "0x2dabb9"
+  },
+  {
+   "index": 32,
+   "rva": "0x2dac04"
+  },
+  {
+   "index": 33,
+   "rva": "0x2dac52"
+  },
+  {
+   "index": 34,
+   "rva": "0x2dac95"
+  },
+  {
+   "index": 35,
+   "rva": "0x2dacd4"
+  },
+  {
+   "index": 36,
+   "rva": "0x2dad12"
+  },
+  {
+   "index": 37,
+   "rva": "0x2dad5b"
+  },
+  {
+   "index": 38,
+   "rva": "0x2dada2"
+  },
+  {
+   "index": 39,
+   "rva": "0x2dadde"
+  },
+  {
+   "index": 40,
+   "rva": "0x2dae1c"
+  },
+  {
+   "index": 41,
+   "rva": "0x2dae64"
+  },
+  {
+   "index": 42,
+   "rva": "0x2daead"
+  },
+  {
+   "index": 43,
+   "rva": "0x2daef9"
+  },
+  {
+   "index": 44,
+   "rva": "0x2daf3c"
+  },
+  {
+   "index": 45,
+   "rva": "0x2daf68"
+  },
+  {
+   "index": 46,
+   "rva": "0x2daf9a"
+  },
+  {
+   "index": 47,
+   "rva": "0x2dafd9"
+  },
+  {
+   "index": 48,
+   "rva": "0x2db01c"
+  },
+  {
+   "index": 49,
+   "rva": "0x2db05e"
+  },
+  {
+   "index": 50,
+   "rva": "0x2db0a2"
+  },
+  {
+   "index": 51,
+   "rva": "0x2db0e7"
+  },
+  {
+   "index": 52,
+   "rva": "0x2db11e"
+  },
+  {
+   "index": 53,
+   "rva": "0x2db14f"
+  },
+  {
+   "index": 54,
+   "rva": "0x2db186"
+  },
+  {
+   "index": 55,
+   "rva": "0x2db1c0"
+  },
+  {
+   "index": 56,
+   "rva": "0x2db1f2"
+  },
+  {
+   "index": 57,
+   "rva": "0x2db222"
+  },
+  {
+   "index": 58,
+   "rva": "0x2db25a"
+  },
+  {
+   "index": 59,
+   "rva": "0x2db293"
+  },
+  {
+   "index": 60,
+   "rva": "0x2db2d0"
+  },
+  {
+   "index": 61,
+   "rva": "0x2db310"
+  },
+  {
+   "index": 62,
+   "rva": "0x2db34b"
+  },
+  {
+   "index": 63,
+   "rva": "0x2db37e"
+  },
+  {
+   "index": 64,
+   "rva": "0x2db3af"
+  },
+  {
+   "index": 65,
+   "rva": "0x2db3e0"
+  },
+  {
+   "index": 66,
+   "rva": "0x2db417"
+  },
+  {
+   "index": 67,
+   "rva": "0x2db455"
+  },
+  {
+   "index": 68,
+   "rva": "0x2db492"
+  },
+  {
+   "index": 69,
+   "rva": "0x2db4d0"
+  },
+  {
+   "index": 70,
+   "rva": "0x2db515"
+  },
+  {
+   "index": 71,
+   "rva": "0x2db55a"
+  },
+  {
+   "index": 72,
+   "rva": "0x2db592"
+  },
+  {
+   "index": 73,
+   "rva": "0x2db5c0"
+  },
+  {
+   "index": 74,
+   "rva": "0x2db5f2"
+  },
+  {
+   "index": 75,
+   "rva": "0x2db626"
+  },
+  {
+   "index": 76,
+   "rva": "0x2db65e"
+  },
+  {
+   "index": 77,
+   "rva": "0x2db6a2"
+  },
+  {
+   "index": 78,
+   "rva": "0x2db6f4"
+  },
+  {
+   "index": 79,
+   "rva": "0x2db74c"
+  },
+  {
+   "index": 80,
+   "rva": "0x2db79f"
+  },
+  {
+   "index": 81,
+   "rva": "0x2db7f4"
+  },
+  {
+   "index": 82,
+   "rva": "0x2db84f"
+  },
+  {
+   "index": 83,
+   "rva": "0x2db8a8"
+  },
+  {
+   "index": 84,
+   "rva": "0x2db8f6"
+  },
+  {
+   "index": 85,
+   "rva": "0x2db947"
+  },
+  {
+   "index": 86,
+   "rva": "0x2db99c"
+  },
+  {
+   "index": 87,
+   "rva": "0x2db9e9"
+  },
+  {
+   "index": 88,
+   "rva": "0x2dba33"
+  },
+  {
+   "index": 89,
+   "rva": "0x2dba76"
+  },
+  {
+   "index": 90,
+   "rva": "0x2dbab7"
+  },
+  {
+   "index": 91,
+   "rva": "0x2dbb04"
+  },
+  {
+   "index": 92,
+   "rva": "0x2dbb50"
+  },
+  {
+   "index": 93,
+   "rva": "0x2dbb8f"
+  },
+  {
+   "index": 94,
+   "rva": "0x2dbbc9"
+  },
+  {
+   "index": 95,
+   "rva": "0x2dbc0c"
+  },
+  {
+   "index": 96,
+   "rva": "0x2dbc51"
+  },
+  {
+   "index": 97,
+   "rva": "0x2dbc8e"
+  },
+  {
+   "index": 98,
+   "rva": "0x2dbcd1"
+  },
+  {
+   "index": 99,
+   "rva": "0x2dbd13"
+  },
+  {
+   "index": 100,
+   "rva": "0x2dbd53"
+  },
+  {
+   "index": 101,
+   "rva": "0x2dbd94"
+  },
+  {
+   "index": 102,
+   "rva": "0x2dbdd4"
+  },
+  {
+   "index": 103,
+   "rva": "0x2dbe1d"
+  },
+  {
+   "index": 104,
+   "rva": "0x2dbe65"
+  },
+  {
+   "index": 105,
+   "rva": "0x2dbeaa"
+  },
+  {
+   "index": 106,
+   "rva": "0x2dbef2"
+  },
+  {
+   "index": 107,
+   "rva": "0x2dbf40"
+  },
+  {
+   "index": 108,
+   "rva": "0x2dbf8e"
+  },
+  {
+   "index": 109,
+   "rva": "0x2dbfd1"
+  },
+  {
+   "index": 110,
+   "rva": "0x2dc018"
+  },
+  {
+   "index": 111,
+   "rva": "0x2dc067"
+  },
+  {
+   "index": 112,
+   "rva": "0x2dc0b5"
+  },
+  {
+   "index": 113,
+   "rva": "0x2dc101"
+  },
+  {
+   "index": 114,
+   "rva": "0x2dc14e"
+  },
+  {
+   "index": 115,
+   "rva": "0x2dc194"
+  },
+  {
+   "index": 116,
+   "rva": "0x2dc1d2"
+  },
+  {
+   "index": 117,
+   "rva": "0x2dc20f"
+  },
+  {
+   "index": 118,
+   "rva": "0x2dc25b"
+  },
+  {
+   "index": 119,
+   "rva": "0x2dc2bb"
+  },
+  {
+   "index": 120,
+   "rva": "0x2dc317"
+  },
+  {
+   "index": 121,
+   "rva": "0x2dc36d"
+  },
+  {
+   "index": 122,
+   "rva": "0x2dc3bd"
+  },
+  {
+   "index": 123,
+   "rva": "0x2dc407"
+  },
+  {
+   "index": 124,
+   "rva": "0x2dc453"
+  },
+  {
+   "index": 125,
+   "rva": "0x2dc49f"
+  },
+  {
+   "index": 126,
+   "rva": "0x2dc4ef"
+  },
+  {
+   "index": 127,
+   "rva": "0x2dc54d"
+  },
+  {
+   "index": 128,
+   "rva": "0x2dc5aa"
+  },
+  {
+   "index": 129,
+   "rva": "0x2dc5fc"
+  },
+  {
+   "index": 130,
+   "rva": "0x2dc64c"
+  },
+  {
+   "index": 131,
+   "rva": "0x2dc6a3"
+  },
+  {
+   "index": 132,
+   "rva": "0x2dc704"
+  },
+  {
+   "index": 133,
+   "rva": "0x2dc760"
+  },
+  {
+   "index": 134,
+   "rva": "0x2dc7bd"
+  },
+  {
+   "index": 135,
+   "rva": "0x2dc815"
+  },
+  {
+   "index": 136,
+   "rva": "0x2dc85c"
+  },
+  {
+   "index": 137,
+   "rva": "0x2dc8a4"
+  },
+  {
+   "index": 138,
+   "rva": "0x2dc8eb"
+  },
+  {
+   "index": 139,
+   "rva": "0x2dc92f"
+  },
+  {
+   "index": 140,
+   "rva": "0x2dc973"
+  },
+  {
+   "index": 141,
+   "rva": "0x2dc9b4"
+  },
+  {
+   "index": 142,
+   "rva": "0x2dc9f7"
+  },
+  {
+   "index": 143,
+   "rva": "0x2dca35"
+  },
+  {
+   "index": 144,
+   "rva": "0x2dca79"
+  },
+  {
+   "index": 145,
+   "rva": "0x2dcac3"
+  },
+  {
+   "index": 146,
+   "rva": "0x2dcb02"
+  },
+  {
+   "index": 147,
+   "rva": "0x2dcb3a"
+  },
+  {
+   "index": 148,
+   "rva": "0x2dcb75"
+  },
+  {
+   "index": 149,
+   "rva": "0x2dcbb5"
+  },
+  {
+   "index": 150,
+   "rva": "0x2dcbfc"
+  },
+  {
+   "index": 151,
+   "rva": "0x2dcc49"
+  },
+  {
+   "index": 152,
+   "rva": "0x2dcc94"
+  },
+  {
+   "index": 153,
+   "rva": "0x2dcce3"
+  },
+  {
+   "index": 154,
+   "rva": "0x2dcd30"
+  },
+  {
+   "index": 155,
+   "rva": "0x2dcd7b"
+  },
+  {
+   "index": 156,
+   "rva": "0x2dcdd0"
+  },
+  {
+   "index": 157,
+   "rva": "0x2dce35"
+  },
+  {
+   "index": 158,
+   "rva": "0x2dce90"
+  },
+  {
+   "index": 159,
+   "rva": "0x2dceed"
+  },
+  {
+   "index": 160,
+   "rva": "0x2dcf5e"
+  },
+  {
+   "index": 161,
+   "rva": "0x2dcfba"
+  },
+  {
+   "index": 162,
+   "rva": "0x2dd005"
+  },
+  {
+   "index": 163,
+   "rva": "0x2dd051"
+  },
+  {
+   "index": 164,
+   "rva": "0x2dd09f"
+  },
+  {
+   "index": 165,
+   "rva": "0x2dd0f0"
+  },
+  {
+   "index": 166,
+   "rva": "0x2dd13d"
+  },
+  {
+   "index": 167,
+   "rva": "0x2dd186"
+  },
+  {
+   "index": 168,
+   "rva": "0x2dd1d0"
+  },
+  {
+   "index": 169,
+   "rva": "0x2dd21a"
+  },
+  {
+   "index": 170,
+   "rva": "0x2dd264"
+  },
+  {
+   "index": 171,
+   "rva": "0x2dd2b5"
+  },
+  {
+   "index": 172,
+   "rva": "0x2dd308"
+  },
+  {
+   "index": 173,
+   "rva": "0x2dd354"
+  },
+  {
+   "index": 174,
+   "rva": "0x2dd39f"
+  },
+  {
+   "index": 175,
+   "rva": "0x2dd3ed"
+  },
+  {
+   "index": 176,
+   "rva": "0x2dd439"
+  },
+  {
+   "index": 177,
+   "rva": "0x2dd47d"
+  },
+  {
+   "index": 178,
+   "rva": "0x2dd4c7"
+  },
+  {
+   "index": 179,
+   "rva": "0x2dd51a"
+  },
+  {
+   "index": 180,
+   "rva": "0x2dd569"
+  },
+  {
+   "index": 181,
+   "rva": "0x2dd5b1"
+  },
+  {
+   "index": 182,
+   "rva": "0x2dd5f3"
+  },
+  {
+   "index": 183,
+   "rva": "0x2dd640"
+  },
+  {
+   "index": 184,
+   "rva": "0x2dd69a"
+  },
+  {
+   "index": 185,
+   "rva": "0x2dd6eb"
+  },
+  {
+   "index": 186,
+   "rva": "0x2dd731"
+  },
+  {
+   "index": 187,
+   "rva": "0x2dd777"
+  },
+  {
+   "index": 188,
+   "rva": "0x2dd7ca"
+  },
+  {
+   "index": 189,
+   "rva": "0x2dd821"
+  },
+  {
+   "index": 190,
+   "rva": "0x2dd872"
+  },
+  {
+   "index": 191,
+   "rva": "0x2dd8c0"
+  },
+  {
+   "index": 192,
+   "rva": "0x2dd90a"
+  },
+  {
+   "index": 193,
+   "rva": "0x2dd958"
+  },
+  {
+   "index": 194,
+   "rva": "0x2dd9a6"
+  },
+  {
+   "index": 195,
+   "rva": "0x2dd9f4"
+  },
+  {
+   "index": 196,
+   "rva": "0x2dda41"
+  },
+  {
+   "index": 197,
+   "rva": "0x2dda8e"
+  },
+  {
+   "index": 198,
+   "rva": "0x2ddadb"
+  },
+  {
+   "index": 199,
+   "rva": "0x2ddb24"
+  },
+  {
+   "index": 200,
+   "rva": "0x2ddb6e"
+  },
+  {
+   "index": 201,
+   "rva": "0x2ddbc7"
+  },
+  {
+   "index": 202,
+   "rva": "0x2ddc22"
+  },
+  {
+   "index": 203,
+   "rva": "0x2ddc6a"
+  },
+  {
+   "index": 204,
+   "rva": "0x2ddcb0"
+  },
+  {
+   "index": 205,
+   "rva": "0x2ddcf2"
+  },
+  {
+   "index": 206,
+   "rva": "0x2ddd2a"
+  },
+  {
+   "index": 207,
+   "rva": "0x2ddd64"
+  },
+  {
+   "index": 208,
+   "rva": "0x2ddda0"
+  },
+  {
+   "index": 209,
+   "rva": "0x2ddddc"
+  },
+  {
+   "index": 210,
+   "rva": "0x2dde1d"
+  },
+  {
+   "index": 211,
+   "rva": "0x2dde5f"
+  },
+  {
+   "index": 212,
+   "rva": "0x2ddea0"
+  },
+  {
+   "index": 213,
+   "rva": "0x2ddee1"
+  },
+  {
+   "index": 214,
+   "rva": "0x2ddf24"
+  },
+  {
+   "index": 215,
+   "rva": "0x2ddf65"
+  },
+  {
+   "index": 216,
+   "rva": "0x2ddfa2"
+  },
+  {
+   "index": 217,
+   "rva": "0x2ddfe5"
+  },
+  {
+   "index": 218,
+   "rva": "0x2de037"
+  },
+  {
+   "index": 219,
+   "rva": "0x1090"
+  },
+  {
+   "index": 220,
+   "rva": "0x2de08d"
+  },
+  {
+   "index": 221,
+   "rva": "0x2de0c1"
+  },
+  {
+   "index": 222,
+   "rva": "0x2de0ef"
+  },
+  {
+   "index": 223,
+   "rva": "0x2de136"
+  },
+  {
+   "index": 224,
+   "rva": "0x2de192"
+  },
+  {
+   "index": 225,
+   "rva": "0x2de1ed"
+  },
+  {
+   "index": 226,
+   "rva": "0x2de243"
+  },
+  {
+   "index": 227,
+   "rva": "0x2de294"
+  },
+  {
+   "index": 228,
+   "rva": "0x2de2e7"
+  },
+  {
+   "index": 229,
+   "rva": "0x2de337"
+  },
+  {
+   "index": 230,
+   "rva": "0x2de381"
+  },
+  {
+   "index": 231,
+   "rva": "0x2de3c5"
+  },
+  {
+   "index": 232,
+   "rva": "0x2de40c"
+  },
+  {
+   "index": 233,
+   "rva": "0x2de453"
+  },
+  {
+   "index": 234,
+   "rva": "0x2de499"
+  },
+  {
+   "index": 235,
+   "rva": "0x2de4df"
+  },
+  {
+   "index": 236,
+   "rva": "0x2de516"
+  },
+  {
+   "index": 237,
+   "rva": "0x2de545"
+  },
+  {
+   "index": 238,
+   "rva": "0x2de57e"
+  },
+  {
+   "index": 239,
+   "rva": "0x2de5bb"
+  },
+  {
+   "index": 240,
+   "rva": "0x2de5f9"
+  },
+  {
+   "index": 241,
+   "rva": "0x2de637"
+  },
+  {
+   "index": 242,
+   "rva": "0x2de67e"
+  },
+  {
+   "index": 243,
+   "rva": "0x2de6c8"
+  },
+  {
+   "index": 244,
+   "rva": "0x2de707"
+  },
+  {
+   "index": 245,
+   "rva": "0x2de753"
+  },
+  {
+   "index": 246,
+   "rva": "0x2de7a9"
+  },
+  {
+   "index": 247,
+   "rva": "0x2de7f6"
+  },
+  {
+   "index": 248,
+   "rva": "0x2de840"
+  },
+  {
+   "index": 249,
+   "rva": "0x2de889"
+  },
+  {
+   "index": 250,
+   "rva": "0x2de8d2"
+  },
+  {
+   "index": 251,
+   "rva": "0x2de924"
+  },
+  {
+   "index": 252,
+   "rva": "0x2de977"
+  },
+  {
+   "index": 253,
+   "rva": "0x2de9bd"
+  },
+  {
+   "index": 254,
+   "rva": "0x2de9fc"
+  },
+  {
+   "index": 255,
+   "rva": "0x2dea3d"
+  },
+  {
+   "index": 256,
+   "rva": "0x2dea83"
+  },
+  {
+   "index": 257,
+   "rva": "0x2deacf"
+  },
+  {
+   "index": 258,
+   "rva": "0x2deb15"
+  },
+  {
+   "index": 259,
+   "rva": "0x2deb51"
+  },
+  {
+   "index": 260,
+   "rva": "0x2deb8b"
+  },
+  {
+   "index": 261,
+   "rva": "0x2debca"
+  },
+  {
+   "index": 262,
+   "rva": "0x2dec0f"
+  },
+  {
+   "index": 263,
+   "rva": "0x2dec5a"
+  },
+  {
+   "index": 264,
+   "rva": "0x2deca4"
+  },
+  {
+   "index": 265,
+   "rva": "0x2decf0"
+  },
+  {
+   "index": 266,
+   "rva": "0x2ded39"
+  },
+  {
+   "index": 267,
+   "rva": "0x2ded7c"
+  },
+  {
+   "index": 268,
+   "rva": "0x2dedcb"
+  },
+  {
+   "index": 269,
+   "rva": "0x2dee14"
+  },
+  {
+   "index": 270,
+   "rva": "0x2dee55"
+  },
+  {
+   "index": 271,
+   "rva": "0x2dee9d"
+  },
+  {
+   "index": 272,
+   "rva": "0x2deee6"
+  },
+  {
+   "index": 273,
+   "rva": "0x2def2f"
+  },
+  {
+   "index": 274,
+   "rva": "0x2def77"
+  },
+  {
+   "index": 275,
+   "rva": "0x2defc0"
+  },
+  {
+   "index": 276,
+   "rva": "0x2df00b"
+  },
+  {
+   "index": 277,
+   "rva": "0x2df04f"
+  },
+  {
+   "index": 278,
+   "rva": "0x2df098"
+  },
+  {
+   "index": 279,
+   "rva": "0x2df0e4"
+  },
+  {
+   "index": 280,
+   "rva": "0x2df128"
+  },
+  {
+   "index": 281,
+   "rva": "0x2df16e"
+  },
+  {
+   "index": 282,
+   "rva": "0x2df1b7"
+  },
+  {
+   "index": 283,
+   "rva": "0x2df203"
+  },
+  {
+   "index": 284,
+   "rva": "0x2df24f"
+  },
+  {
+   "index": 285,
+   "rva": "0x2df292"
+  },
+  {
+   "index": 286,
+   "rva": "0x2df2cd"
+  },
+  {
+   "index": 287,
+   "rva": "0x2df30c"
+  },
+  {
+   "index": 288,
+   "rva": "0x2df355"
+  },
+  {
+   "index": 289,
+   "rva": "0x2df39d"
+  },
+  {
+   "index": 290,
+   "rva": "0x2df3dd"
+  },
+  {
+   "index": 291,
+   "rva": "0x2df41e"
+  },
+  {
+   "index": 292,
+   "rva": "0x2df466"
+  },
+  {
+   "index": 293,
+   "rva": "0x2df4ac"
+  },
+  {
+   "index": 294,
+   "rva": "0x2df4e9"
+  },
+  {
+   "index": 295,
+   "rva": "0x2df520"
+  },
+  {
+   "index": 296,
+   "rva": "0x2df55a"
+  },
+  {
+   "index": 297,
+   "rva": "0x2df596"
+  },
+  {
+   "index": 298,
+   "rva": "0x2df5d7"
+  },
+  {
+   "index": 299,
+   "rva": "0x2df628"
+  },
+  {
+   "index": 300,
+   "rva": "0x2df683"
+  },
+  {
+   "index": 301,
+   "rva": "0x2df6dc"
+  },
+  {
+   "index": 302,
+   "rva": "0x2df731"
+  },
+  {
+   "index": 303,
+   "rva": "0x2df77a"
+  },
+  {
+   "index": 304,
+   "rva": "0x2df7b6"
+  },
+  {
+   "index": 305,
+   "rva": "0x2df7ee"
+  },
+  {
+   "index": 306,
+   "rva": "0x2df826"
+  },
+  {
+   "index": 307,
+   "rva": "0x2df862"
+  },
+  {
+   "index": 308,
+   "rva": "0x2df89d"
+  },
+  {
+   "index": 309,
+   "rva": "0x2df8d5"
+  },
+  {
+   "index": 310,
+   "rva": "0x2df90b"
+  },
+  {
+   "index": 311,
+   "rva": "0x2df943"
+  },
+  {
+   "index": 312,
+   "rva": "0x2df97e"
+  },
+  {
+   "index": 313,
+   "rva": "0x2df9b9"
+  },
+  {
+   "index": 314,
+   "rva": "0x2df9ef"
+  },
+  {
+   "index": 315,
+   "rva": "0x2dfa1b"
+  },
+  {
+   "index": 316,
+   "rva": "0x5422d"
+  }
+ ],
+ "ordinal_base": 1,
+ "ordinal_1": {
+  "name": "libvlc_add_intf",
+  "trojan": "forwarded to libvlcdatutosi.libvlc_add_intf (RVA 0x2da24d)",
+  "genuine": "real function RVA 0x2b30",
+  "note": "rundll32 <dll>,#1 reaches the forwarded genuine function, not the malware trigger"
+ },
+ "trojan_non_forwarded_ordinals": {
+  "26": "libvlc_audio_output_device_list_release @0xa4e10",
+  "220": "libvlc_new @0x1090",
+  "317": "DllMain @0x5422d"
+ }
+}

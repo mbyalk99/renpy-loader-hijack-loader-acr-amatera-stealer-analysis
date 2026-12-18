@@ -1,0 +1,45 @@
+==============================================================================
+STUB 0x46e72a  bytes: 65488b0425300000004805002000008b4030e800000000c7442404230000008304240dcb
+==============================================================================
+setup: TEB64=0x70000000 TEB32=0x70002000 PEB=0x7ffde000 WOW32Reserved=0x7ffe0300 rsp=0x20002000
+
+-- instruction trace --
+0x10000000  mov rax, qword ptr gs:[0x30] rax=0x00000000 rsp=0x20002000
+  READ  0x70000030 size=8
+0x10000009  add rax, 0x2000        rax=0x70000000 rsp=0x20002000
+0x1000000f  mov eax, dword ptr [rax + 0x30] rax=0x70002000 rsp=0x20002000
+  READ  0x70002030 size=4
+0x10000012  call 0x10000017        rax=0x7ffde000 rsp=0x20002000
+  WRITE 0x20001ff8 size=8 value=0x10000017
+0x10000017  mov dword ptr [rsp + 4], 0x23 rax=0x7ffde000 rsp=0x20001ff8
+  WRITE 0x20001ffc size=4 value=0x23
+0x1000001f  add dword ptr [rsp], 0xd rax=0x7ffde000 rsp=0x20001ff8
+  READ  0x20001ff8 size=4
+  WRITE 0x20001ff8 size=4 value=0x10000024
+0x10000023  retf                   rax=0x7ffde000 rsp=0x20001ff8
+  [RETF-MODEL] frame eip=0x10000024 cs=0x23 -> resume 32-bit
+emu_start returned cleanly
+final RAX=0x7ffde000 RIP=0x10000024 RSP=0x20002000
+
+==============================================================================
+STUB 0x46e771  bytes: 65488b0425300000004805002000008b80c0000000e800000000c7442404230000008304240dcb
+==============================================================================
+setup: TEB64=0x70000000 TEB32=0x70002000 PEB=0x7ffde000 WOW32Reserved=0x7ffe0300 rsp=0x20002000
+
+-- instruction trace --
+0x10000000  mov rax, qword ptr gs:[0x30] rax=0x00000000 rsp=0x20002000
+  READ  0x70000030 size=8
+0x10000009  add rax, 0x2000        rax=0x70000000 rsp=0x20002000
+0x1000000f  mov eax, dword ptr [rax + 0xc0] rax=0x70002000 rsp=0x20002000
+  READ  0x700020c0 size=4
+0x10000015  call 0x1000001a        rax=0x7ffe0300 rsp=0x20002000
+  WRITE 0x20001ff8 size=8 value=0x1000001a
+0x1000001a  mov dword ptr [rsp + 4], 0x23 rax=0x7ffe0300 rsp=0x20001ff8
+  WRITE 0x20001ffc size=4 value=0x23
+0x10000022  add dword ptr [rsp], 0xd rax=0x7ffe0300 rsp=0x20001ff8
+  READ  0x20001ff8 size=4
+  WRITE 0x20001ff8 size=4 value=0x10000027
+0x10000026  retf                   rax=0x7ffe0300 rsp=0x20001ff8
+  [RETF-MODEL] frame eip=0x10000027 cs=0x23 -> resume 32-bit
+emu_start returned cleanly
+final RAX=0x7ffe0300 RIP=0x10000027 RSP=0x20002000

@@ -1,0 +1,7000 @@
+{
+ "date": "2026-12-15",
+ "method": "mapped against iat_map, strings_decoded_static, payload_strings_expanded, native_slots, wrapper_identities",
+ "total_names": 1285,
+ "evidenced": 94,
+ "inventory_only": 1191,
+ "apis": {
+  "ActivateActCtx": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "AddDllDirectory": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "AddVectoredExceptionHandler": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "AllocConsole": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "AreFileApisANSI": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "AssignProcessToJobClass": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "AttachConsole": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptCloseAlgorithmProvider": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptCreateHash": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptDecrypt": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptDestroyHash": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptDestroyKey": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptDuplicateHash": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptEncrypt": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptEnumAlgorithms": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptExportKey": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptExportKeyPair": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptFinishHash": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptGenRandom": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptGenerateSymmetricKey": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptGetProperty": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptHashData": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptImportKey": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptImportKeyPair": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptOpenAlgorithmProvider": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptSetProperty": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptSignHash": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "BCryptVerifySignature": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "Beep": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "BeginUpdateResource": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CallNamedPipeA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CallNamedPipeW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CancelIo": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CancelIoEx": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CancelWaitableTimer": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertAddCertificateContextToStore": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertAddEncodedCertificateToStore": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertAddSerializedElementToStore": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertCloseServerOcspResponse": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertCloseStore": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertControlStore": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertCreateCertificateContext": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertDeleteCertificateFromStore": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertDuplicateCertificateContext": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertEnumCertificatesInStore": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertFindCertificateInStore": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertFreeCRLContext": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertFreeCertificateChain": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertFreeCertificateContext": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertGetCertificateChain": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertGetCertificateContextProperty": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertGetNameStringA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertGetNameStringW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertOpenStore": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertOpenSystemStoreA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertOpenSystemStoreW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CertVerifyCertificateChainPolicy": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ChangeTimerQueueTimer": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CheckRemoteDebuggerPresent": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ClearCommError": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CloseClipboard": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CloseHandle": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7030",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "CloseThreadpool": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CommandLineToArgvW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CommitUrlCacheEntryW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CopyFileA": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "CopyFileExW": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "CopyFileW": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "CopyFile_": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateActCtxW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateDirectoryA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateDirectoryW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateDirectory_": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateEventA": {
+   "family": "sync",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateEventW": {
+   "family": "sync",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateFile2": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateFileA": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateFileMappingA": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateFileMappingW": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateFileW": {
+   "family": "file",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a707c",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "CreateHardLinkW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateIoCompletionPort": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateJobObject": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateJobObjectW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateMutexA": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7090",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "CreateMutexW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateNamedPipeW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreatePipe": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "payload native slot",
+     "addr": "0x4cf018"
+    }
+   ],
+   "evidenced": true
+  },
+  "CreateProcess": {
+   "family": "process/thread",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateProcessA": {
+   "family": "process/thread",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateProcessInternalW": {
+   "family": "process/thread",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateProcessW": {
+   "family": "process/thread",
+   "locations": [
+    {
+     "where": "payload native slot",
+     "addr": "0x4cf008"
+    }
+   ],
+   "evidenced": true
+  },
+  "CreateRemoteThread": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateRemoteThreadEx": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateSemaphoreW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateSymbolicLinkW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateThread": {
+   "family": "process/thread",
+   "locations": [
+    {
+     "where": "payload native slot",
+     "addr": "0x4cf030"
+    }
+   ],
+   "evidenced": true
+  },
+  "CreateTimerQueue": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateTimerQueueTimer": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateTimerQueueTimerEx": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateToolhelp32Snapshot": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateToolhelp32Snapshot_": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateUrlCacheEntryW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateWaitableTimer": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CreateWaitableTimerW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptAcquireContextA": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptAcquireContextW": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptBinaryToStringA": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptBinaryToStringW": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptContextAddRef": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptCreateHash": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptDecrypt": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptDeriveKey": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptDestroyHash": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptDestroyKey": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptDuplicateHash": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptDuplicateKey": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptEncrypt": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptEnumProvidersA": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptEnumProvidersW": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptExportKey": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptGenKey": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptGenKeyEx": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptGenRandom": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptGetHashParam": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptGetProvParam": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptGetUserKey": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptHashData": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptHashSessionKey": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptImportKey": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptMsgClose": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptMsgGetParam": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptMsgOpenToDecode": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptMsgOpenToEncode": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptMsgUpdate": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptProtectData": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptQueryObject": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptReleaseContext": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptSetHashParam": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptSetProvParam": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptSignHashA": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptSignHashW": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptStringToBinaryA": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptStringToBinaryW": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptUIDlgSelectCertificateFromStore": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptUnprotectData": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptVerifySignatureA": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "CryptVerifySignatureW": {
+   "family": "crypto",
+   "locations": [],
+   "evidenced": false
+  },
+  "DbgBreakPoint": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DbgPrint": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DbgUiConnectToDbg": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DbgUiDebugActiveProcess": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DbgUiRemoteBreakin": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DbgUserBreakPoint": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DeactivateActCtx": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DebugActiveProcess": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DebugBreak": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DebugBreakProcess": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DebugSetProcessKillOnExit": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DecodePointer": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7078",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "DeleteCriticalSection": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70f4",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "DeleteFileA": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "DeleteFileW": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "DeleteFile_": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "DeleteProcThreadAttributeList": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DeleteTimerQueue": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DeleteTimerQueueTimer": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DeleteUrlCacheEntryA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DeleteUrlCacheEntryW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DeviceIoControl": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DisableThreadLibraryCalls": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DisconnectNamedPipe": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DragAcceptFiles": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "DuplicateHandle": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "EmptyClipboard": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "EmptyWorkingSet": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "EncodePointer": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70fc",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "EndUpdateResourceW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "EnterCriticalSection": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70e8",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "EnumChildWindows": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "EnumDeviceDrivers": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "EnumPageFilesA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "EnumPageFilesW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "EnumProcessModules": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "EnumProcessModulesEx": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "EnumResourceNamesW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "EnumResourceTypesW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "EnumSystemLocalesA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "EnumSystemLocalesEx": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "EnumSystemLocalesW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "EnumThreadWindows": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "EnumWindows": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "EscapeCommFunction": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ExitProcess": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a700c",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "ExpandEnvironmentStringsA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ExpandEnvironmentStringsW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ExtractIconA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ExtractIconExA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ExtractIconExW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ExtractIconW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FatalAppExitW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FileTimeToLocalFileTime": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FileTimeToSystemTime": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindClose": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a710c",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "FindCloseChangeNotification": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindCloseUrlCache": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindExecutableA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindExecutableW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindFirstChangeNotificationA": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindFirstChangeNotificationW": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindFirstFileA": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindFirstFileExA": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindFirstFileExW": {
+   "family": "file",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7110",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "FindFirstFileW": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindFirstFile_": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindFirstUrlCacheEntryA": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindFirstUrlCacheEntryW": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindNextChangeNotification": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindNextFileA": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindNextFileW": {
+   "family": "file",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7114",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "FindNextUrlCacheEntryA": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindNextUrlCacheEntryW": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindResourceA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindResourceExA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindResourceExW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindResourceW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindWindowA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindWindowExA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindWindowExW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FindWindowW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FlsAlloc": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7010",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "FlsFree": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a701c",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "FlsGetValue": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70c8",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "FlsSetValue": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7020",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "FlushConsoleInputBuffer": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FlushFileBuffers": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7150",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "FlushInstructionCache": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FoldStringA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FoldStringW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FreeConsole": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FreeEnvironmentStringsA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FreeEnvironmentStringsW": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7134",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "FreeLibrary": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70d0",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "FreeLibraryAndExitThread": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FreeResource": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FtpCommandA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FtpCommandW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FtpCreateDirectoryA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FtpDeleteFileA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FtpFindFirstFileA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FtpFindFirstFileW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FtpGetCurrentDirectoryA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FtpGetCurrentDirectoryW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FtpGetFileA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FtpGetFileSize": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FtpGetFileW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FtpOpenFileA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FtpOpenFileW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FtpPutFileA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FtpPutFileW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FtpRemoveDirectoryA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FtpRenameFileA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "FtpSetCurrentDirectoryA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "GenerateConsoleCtrlEvent": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetACP": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a711c",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetActiveWindow": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetAsyncKeyState": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetCPInfo": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7124",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetCPInfoExA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetCPInfoExW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetClassNameA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetClassNameW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetClientRect": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetClipboardData": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetClipboardOwner": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetCommConfig": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetCommMask": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetCommModemStatus": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetCommProperties": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetCommState": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetCommTimeouts": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetCommandLineA": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7128",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetCommandLineW": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a712c",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetCompressedFileSizeA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetCompressedFileSizeW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetComputerNameA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetComputerNameExA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetComputerNameExW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetComputerNameW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetConsoleCP": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetConsoleMode": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70a8",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetConsoleWindow": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetCurrentDirectoryA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetCurrentDirectoryW": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a709c",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetCurrentProcess": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7048",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetCurrentProcessId": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7040",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetCurrentProcessorNumber": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetCurrentThread": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7058",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetCurrentThreadId": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a705c",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetDC": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetDefaultCommConfigW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetDeviceDriverBaseNameA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetDevicePowerState": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetDiskFreeSpaceA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetDiskFreeSpaceExA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetDiskFreeSpaceExA_": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetDiskFreeSpaceExW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetDiskFreeSpaceW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetDllDirectoryA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetDllDirectoryW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetDriveTypeA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetDriveTypeW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetEnabledXStateFeatures": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetEnvironmentStrings": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetEnvironmentStringsA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetEnvironmentStringsW": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7130",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetEnvironmentVariableA": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "payload native slot",
+     "addr": "0x4cf03c"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetEnvironmentVariableW": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70b8",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetExitCodeProcess": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "payload native slot",
+     "addr": "0x4cf038"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetExitCodeProcess_": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetFileAttributesA": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetFileAttributesExA": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetFileAttributesExW": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetFileAttributesTransactedA": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetFileAttributesTransactedW": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetFileAttributesW": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetFileInformationByHandle": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetFileInformationByHandleEx": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetFileSize": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetFileSizeEx": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetFileTime": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetFileType": {
+   "family": "file",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7140",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetForegroundWindow": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetFullPathNameA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetFullPathNameTransactedA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetFullPathNameTransactedW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetFullPathNameW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetHandleInformation": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetKeyState": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetKeyboardLayout": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetKeyboardState": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetLargestConsoleWindowSize": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetLastError": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7054",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetLocalTime": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetLocaleInfoA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetLocaleInfoEx": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetLocaleInfoW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetLogicalDriveStringsA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetLogicalDriveStringsW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetLogicalDrives": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetLogicalDrives_": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetLongPathNameA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetLongPathNameW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetMailslotInfo": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetMappedFileNameA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetMappedFileNameW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetModuleBaseNameA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetModuleBaseNameW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetModuleFileNameA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetModuleFileNameExA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetModuleFileNameExW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetModuleFileNameW": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7008",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetModuleHandleA": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a704c",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetModuleHandleExA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetModuleHandleExW": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7014",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetModuleHandleW": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7018",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetNamedPipeInfo": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetNumberFormatA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetNumberOfConsoleInputEvents": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetOEMCP": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7120",
+     "module": "kernel32.dll"
+    },
+    {
+     "where": "payload native slot",
+     "addr": "0x4cf014"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetOverlappedResult": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetPerformanceInfo": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetPriorityClass": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetPriorityClass_": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetPrivateProfileIntA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetPrivateProfileIntW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetPrivateProfileSectionA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetPrivateProfileSectionW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetPrivateProfileStringA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetPrivateProfileStringW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetProcAddress": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a703c",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetProcessAffinityMask": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetProcessDEPPolicy": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetProcessHeap": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7080",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetProcessHeaps": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetProcessId": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetProcessIdOfThread": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetProcessIoCounters": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetProcessMemoryInfo": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetProcessMitigationPolicy": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetProcessPriorityBoost": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetProcessTimes": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetProcessTimes_": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetProcessVersion": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetProcessWorkingSetSizeEx": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetProductInfo": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetProfileIntA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetProfileStringA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetProfileStringW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetQueuedCompletionStatus": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetQueuedCompletionStatusEx": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetShortPathNameA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetShortPathNameW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetStartupInfo": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetStartupInfoA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetStartupInfoW": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70c4",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetStdHandle": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70a4",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetStringTypeA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetStringTypeExA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetStringTypeExW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetStringTypeW": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7144",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetSystemDirectory": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetSystemDirectoryA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetSystemDirectoryW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetSystemDirectory_": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetSystemFirmwareTable": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetSystemInfo": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetSystemMetrics": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetSystemTime": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetSystemTimeAsFileTime": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70bc",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetSystemTimePreciseAsFileTime": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetSystemTimes": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetSystemWow64Directory2": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetSystemWow64DirectoryA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetSystemWow64DirectoryW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetTempFileNameA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetTempFileNameW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetTempFileNameW_w": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetTempFileName_": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetTempPath": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetTempPathA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetTempPathW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetThreadContext": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetThreadErrorMode": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetThreadErrorMode_": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetThreadLocale": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetThreadPriority": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetThreadSelectorEntry": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetThreadTimes": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetTickCount": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "payload native slot",
+     "addr": "0x4cf034"
+    }
+   ],
+   "evidenced": true
+  },
+  "GetTickCount64": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetTimeFormatA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetTimeFormatEx": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetTimeFormatW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetTimeZoneInformation": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetUserDefaultLangID": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetUserDefaultLocaleName": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetUserDefaultUILanguage": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetUserGeoID": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetUserNameA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetUserNameExA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetUserNameExW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetUserNameW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetVersion": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetVersionEx": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetVersionExA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetVersionExW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetVolumeInformationA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetVolumeInformationW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetVolumeNameForVolumeMountPointW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetVolumePathNameA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetVolumePathNameW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetVolumePathNamesForVolumeNameW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetWindowLongA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetWindowLongW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetWindowRect": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetWindowTextA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetWindowTextLengthA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetWindowTextLengthW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetWindowTextW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetWindowThreadProcessId": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetWindowsDirectoryA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetWindowsDirectoryW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetWindowsDirectory_": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetWriteWatch": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GetWsChanges": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "GlobalAddAtomA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "GlobalAddAtomW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "GlobalAlloc": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "GlobalDeleteAtom": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "GlobalFindAtomA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "GlobalFindAtomW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "GlobalFlags": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "GlobalFree": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "GlobalGetAtomNameA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "GlobalGetAtomNameW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "GlobalLock": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "GlobalMemoryStatus": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "GlobalMemoryStatusEx": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "GlobalReAlloc": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "GlobalSize": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "GlobalUnlock": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "GopherOpenFileA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "Heap32First": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "Heap32ListFirst": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "Heap32ListNext": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "Heap32Next": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "HeapAlloc": {
+   "family": "memory",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a708c",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "HeapCompact": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "HeapCreate": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "HeapDestroy": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "HeapFree": {
+   "family": "memory",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7084",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "HeapLock": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "HeapReAlloc": {
+   "family": "memory",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7088",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "HeapSetInformation": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "HeapSize": {
+   "family": "memory",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7148",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "HeapUnlock": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "HeapValidate": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "HeapWalk": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "HttpAddRequestHeadersA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "HttpAddRequestHeadersW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "HttpEndRequestA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "HttpEndRequestEx": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "HttpEndRequestW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "HttpInternalAuthPackage": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "HttpOpenRequestA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "HttpOpenRequestW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "HttpQueryInfoA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "HttpQueryInfoW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "HttpSendRequestA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "HttpSendRequestExA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "HttpSendRequestExW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "HttpSendRequestW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InitOnceBeginInitialize": {
+   "family": "sync",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7064",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "InitOnceComplete": {
+   "family": "sync",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a706c",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "InitializeConditionVariable": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "InitializeCriticalSection": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "InitializeCriticalSectionAndSpinCount": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "InitializeCriticalSectionEx": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70f0",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "InitializeProcThreadAttributeList": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "InitializeProcessForWsWatch": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "InitializeSListHead": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70e0",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "InterlockedCompareExchange": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "InterlockedDecrement": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "InterlockedExchange": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "InterlockedIncrement": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetAttemptConnect": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetCanonicalizeUrlA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetCanonicalizeUrlW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetCloseHandle": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetConfirmZoneCrossingA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetConfirmZoneCrossingW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetConnectA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetConnectW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetCrackUrlA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetCrackUrlW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetDial": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetFindNextFileA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetFindNextFileW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetGetConnectedState": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetGetConnectedStateExA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetGetConnectedStateExW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetGoOnline": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetHangUp": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetLockRequestFile": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetOpenA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetOpenFile": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetOpenUrlA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetOpenUrlW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetOpenW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetQueryDataAvailable": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetQueryOptionA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetQueryOptionW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetReadFile": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetReadFileEx": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetSetFilePointer": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetSetOptionA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetSetOptionW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetSetStatusCallback": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "InternetWriteFile": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "IsBadCodePtr": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "IsBadReadPtr": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "IsBadStringPtrA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "IsBadStringPtrW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "IsBadWritePtr": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "IsDebuggerPresent": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7104",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "IsIconic": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "IsProcessInJob": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "IsProcessorFeaturePresent": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70c0",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "IsTextUnicode": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "IsValidLocale": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "IsWindow": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "IsWindowVisible": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "IsWow64Process": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "IsWow64Process2": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "K32EnumProcessModules": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "K32EnumProcessModulesEx": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "K32EnumProcesses": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "K32GetModuleBaseNameA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "K32GetModuleBaseNameW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "K32GetModuleFileNameExA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "K32GetModuleFileNameExW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "K32GetModuleInformation": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "K32GetPerformanceInfo": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "K32GetProcessImageFileNameA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "K32GetProcessImageFileNameW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "K32GetProcessMemoryInfo": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "K32ReadProcessMemory": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "K32UnmapViewOfSection": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "K32WriteProcessMemory": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "LCMapStringA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "LCMapStringEx": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "LCMapStringW": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a713c",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "LdrAddRefDll": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "LdrDisableThreadCalloutsForDll": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "LdrGetDllHandle": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "LdrGetProcedureAddress": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "LdrGetProcedureAddressEx": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "LdrLoadDll": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "LdrLockLoaderLock": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "LdrQueryProcessModuleInformation": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "LdrRegisterDllNotification": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "LdrUnloadDll": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "LdrUnlockLoaderLock": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "LdrUnregisterDllNotification": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "LoadLibrary": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "LoadLibraryA": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7038",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "LoadLibraryEx": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "LoadLibraryExA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "LoadLibraryExW": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70d4",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "LoadLibraryW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "LoadModule": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "LocalAlloc": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "LocalFileTimeToFileTime": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "LocalFlags": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "LocalFree": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "LocalLock": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "LocalReAlloc": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "LocalSize": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "LocalUnlock": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "MapViewOfFile": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "MapViewOfFileEx": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "MapVirtualKeyA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "MapVirtualKeyW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "MessageBeep": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "MessageBoxA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "MessageBoxExA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "MessageBoxExW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "MessageBoxW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "Module32First": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "Module32FirstW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "Module32Next": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "Module32NextW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "MoveFileA": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "MoveFileExA": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "MoveFileExW": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "MoveFileW": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "MoveFile_": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "MulDiv": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "MultiByteToWideChar": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70ac",
+     "module": "kernel32.dll"
+    },
+    {
+     "where": "payload native slot",
+     "addr": "0x4cf010"
+    }
+   ],
+   "evidenced": true
+  },
+  "NCryptDecrypt": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NCryptEnumKeys": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NCryptExportKey": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NCryptFinalizeKey": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NCryptFreeObject": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NCryptGetProperty": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NCryptImportKey": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NCryptOpenKey": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NCryptOpenStorageProvider": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NCryptSetProperty": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NCryptSignHash": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NeedCurrentDirectoryForExePathA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NeedCurrentDirectoryForExePathW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NetApiBufferFree": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NetApiBufferReallocate": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NetGetAnyDCName": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NetGetDCName": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NetShareEnum": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NetUserEnum": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NetUserGetInfo": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NetWkstaGetInfo": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtAdjustPrivilegesToken": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtAllocateVirtualMemory": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtClose": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtCreateEvent": {
+   "family": "sync",
+   "locations": [
+    {
+     "where": "syscall wrapper",
+     "addr": "0x451630"
+    }
+   ],
+   "evidenced": true
+  },
+  "NtCreateFile": {
+   "family": "file",
+   "locations": [
+    {
+     "where": "syscall wrapper",
+     "addr": "0x4517a9"
+    }
+   ],
+   "evidenced": true
+  },
+  "NtCreateKey": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtCreateMutant": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtCreateSection": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtCreateThreadEx": {
+   "family": "process/thread",
+   "locations": [
+    {
+     "where": "syscall wrapper",
+     "addr": "0x4517dc"
+    }
+   ],
+   "evidenced": true
+  },
+  "NtDelayExecution": {
+   "family": "sync",
+   "locations": [
+    {
+     "where": "syscall wrapper",
+     "addr": "0x451259"
+    }
+   ],
+   "evidenced": true
+  },
+  "NtDeleteKey": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtDeleteValueKey": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtDeviceIoControlFile": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtEnumerateKey": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtEnumerateValueKey": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtFreeVirtualMemory": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtMapViewOfSection": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtOpenDirectoryObject": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtOpenEvent": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtOpenFile": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtOpenKey": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtOpenMutant": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtOpenProcess": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtOpenProcessToken": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtOpenSection": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtOpenSymbolicLinkObject": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtProtectVirtualMemory": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtQueryDirectoryFile": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtQueryEvent": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtQueryInformationFile": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtQueryInformationProcess": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtQueryKey": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtQueryObject": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtQuerySymbolicLinkObject": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtQuerySystemEnvironmentValueEx": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtQuerySystemInformation": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtQueryValueKey": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtQueryVirtualMemory": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtReadFile": {
+   "family": "file",
+   "locations": [
+    {
+     "where": "syscall wrapper",
+     "addr": "0x45175a"
+    }
+   ],
+   "evidenced": true
+  },
+  "NtResumeThread": {
+   "family": "nt-native",
+   "locations": [
+    {
+     "where": "syscall wrapper",
+     "addr": "0x45134d"
+    }
+   ],
+   "evidenced": true
+  },
+  "NtSetInformationFile": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtSetValueKey": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtSuspendThread": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtTerminateProcess": {
+   "family": "process/thread",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtUnmapViewOfSection": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "NtWaitForSingleObject": {
+   "family": "sync",
+   "locations": [
+    {
+     "where": "syscall wrapper",
+     "addr": "0x451401"
+    }
+   ],
+   "evidenced": true
+  },
+  "NtWriteFile": {
+   "family": "file",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7170",
+     "module": "ntdll.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "NtYieldExecution": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "OpenClipboard": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "OpenEventA": {
+   "family": "sync",
+   "locations": [],
+   "evidenced": false
+  },
+  "OpenEventW": {
+   "family": "sync",
+   "locations": [],
+   "evidenced": false
+  },
+  "OpenFile": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "OpenFileMappingA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "OpenFileMappingW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "OpenMutexA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "OpenMutexW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "OpenProcess": {
+   "family": "process/thread",
+   "locations": [],
+   "evidenced": false
+  },
+  "OpenSemaphoreA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "OpenSemaphoreW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "OpenThread": {
+   "family": "process/thread",
+   "locations": [],
+   "evidenced": false
+  },
+  "OutputDebugStringA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "OutputDebugStringW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "PeekConsoleInputA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "PeekConsoleInputW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "PeekNamedPipe": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "PostMessageA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "PostMessageW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "PostQueuedCompletionStatus": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "Process32First": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "Process32FirstW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "Process32Next": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "Process32NextW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ProcessIdToSessionId": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "PulseEvent": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "PurgeComm": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "QueryActCtxW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "QueryDepthSList": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "QueryDosDeviceA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "QueryDosDeviceW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "QueryFullProcessImageName": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "QueryFullProcessImageNameA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "QueryFullProcessImageNameW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "QueryInformationJobObject": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "QueryMemoryResourceNotification": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "QueryPerformanceCounter": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70dc",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "QueryPerformanceFrequency": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "QueryThreadCycleTime": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "QueryTimeZoneInformation": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "QueryUnbiasedInterruptTime": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "QueryWorkingSet": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "QueryWorkingSetEx": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "QueueUserAPC": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "QueueUserWorkItem": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "RaiseException": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7100",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "RaiseFailFastException": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ReOpenFile": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ReadConsoleA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ReadConsoleInputA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ReadConsoleInputW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ReadConsoleOutputA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ReadConsoleOutputAttribute": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ReadConsoleOutputCharacterA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ReadConsoleOutputCharacterW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ReadConsoleOutputW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ReadConsoleW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ReadFile": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "ReadFileEx": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "ReadFileScatter": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "ReadProcessMemory": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegCloseKey": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegConnectRegistryA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegConnectRegistryW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegCopyTreeA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegCopyTreeW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegCreateKeyA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegCreateKeyExA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegCreateKeyExW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegCreateKeyTransactedA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegCreateKeyTransactedW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegCreateKeyW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegDeleteKeyA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegDeleteKeyTransactedA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegDeleteKeyTransactedW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegDeleteKeyW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegDeleteTreeA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegDeleteTreeW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegDeleteValueA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegDeleteValueW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegDisablePredefinedCache": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegDisablePredefinedCacheEx": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegEnumKeyA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegEnumKeyExA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegEnumKeyExW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegEnumKeyW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegEnumValueA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegEnumValueW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegGetValueA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegGetValueW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegLoadKeyA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegLoadKeyW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegNotifyChangeKeyValue": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegOpenCurrentUser": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegOpenKeyA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegOpenKeyExA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegOpenKeyExW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegOpenKeyTransactedA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegOpenKeyTransactedW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegOpenKeyW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegOpenUserClassesRoot": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegOverridePredefKey": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegQueryInfoKeyA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegQueryInfoKeyW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegQueryMultipleValuesA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegQueryMultipleValuesW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegQueryReflection": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegQueryValueA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegQueryValueExA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegQueryValueExW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegQueryValueW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegRestoreKeyA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegRestoreKeyW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegSaveKeyA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegSaveKeyExA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegSaveKeyExW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegSaveKeyW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegSetKeyValueA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegSetKeyValueW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegSetValueA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegSetValueExA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegSetValueExW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegSetValueW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegUnLoadKeyA": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegUnLoadKeyW": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "RegisterWaitForSingleObject": {
+   "family": "registry",
+   "locations": [],
+   "evidenced": false
+  },
+  "ReleaseActCtx": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ReleaseDC": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ReleaseMutex": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7044",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "ReleaseSemaphore": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "RemoveDirectoryA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "RemoveDirectoryTransactedW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "RemoveDirectoryW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "RemoveDllDirectory": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ReplaceFileA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ReplaceFileW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "RequestDeviceWakeup": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ResetEvent": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ResolveLocaleName": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ResumeThread": {
+   "family": "process/thread",
+   "locations": [],
+   "evidenced": false
+  },
+  "RetrieveUrlCacheEntryFileA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "RetrieveUrlCacheEntryFileW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlAddFunctionTable": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlAddVectoredContinueHandler": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlAddVectoredExceptionHandler": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlAdjustPrivilege": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlAllocateHeap": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlAnsiStringToUnicodeString": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlAppendUnicodeStringToString": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlAppendUnicodeToString": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlCaptureContext": {
+   "family": "nt-native",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70a0",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "RtlCaptureStackBackTrace": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlCompareMemory": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlCompareString": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlCompareUnicodeString": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlCopyMemory": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlCopyUnicodeString": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlCreateHeap": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlCreateProcessParameters": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlDecodePointer": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlDeleteCriticalSection": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlDeleteFunctionTable": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlDestroyHeap": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlDestroyProcessParameters": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlDoesFileExists_U": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlDosPathNameToNtPathName": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlEncodePointer": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlEnterCriticalSection": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlEqualString": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlEqualUnicodeString": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlExpandEnvironmentStrings_U": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlFillMemory": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlFreeAnsiString": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlFreeHeap": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlFreeHeapQuick": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlFreeUnicodeString": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlGUIDFromString": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlGetElementGenericTable": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlGetFullPathName_U": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlGetNtVersionNumbers": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlGetVersion": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlGetVersion_": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlImageDirectoryEntryToData": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlImageNtHeader": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlImageRvaToVa": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlInitAnsiString": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlInitUnicodeString": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlInitializeCriticalSection": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlInsertElementGenericTable": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlIsDosDeviceName_U": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlIsTextUnicode": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlLeaveCriticalSection": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlLookupFunctionEntry": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlMoveMemory": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlMultiByteToUnicodeN": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlNormalizeProcessParams": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlNtStatusToDosError": {
+   "family": "nt-native",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a716c",
+     "module": "ntdll.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "RtlNtStatusToDosErrorNoTeb": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlPcToFileHeader": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlPrefixUnicodeString": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlProtectHeap": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlQueryEnvironmentVariable_U": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlQueryHeapInformation": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlQueryProcessDebugInformation": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlRaiseException": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlReAllocateHeap": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlRemoveVectoredContinueHandler": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlRemoveVectoredExceptionHandler": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlSecureZeroMemory": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlSetEnvironmentVariable": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlSetHeapInformation": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlSetProcessIsCritical": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlSetThreadIsCritical": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlSetUnhandledExceptionFilter": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlSizeHeap": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlStringFromGUID": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlTryEnterCriticalSection": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlUTF8ToUnicodeN": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlUlongByteSwap": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlUnicodeStringToAnsiString": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlUnicodeToMultiByteN": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlUnicodeToUTF8N": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlUnwind": {
+   "family": "nt-native",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70f8",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "RtlUnwindEx": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlUpcaseUnicodeString": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlUpperString": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlUshortByteSwap": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlValidateHeap": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlVerifyVersionInfo": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlVirtualUnwind": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlWalkFrameChain": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlWow64EnableFsRedirection": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlWow64EnableFsRedirectionEx": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "RtlZeroMemory": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHBrowseForFolderA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHBrowseForFolderW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHChangeNotify": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHCreateDirectoryExA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHCreateDirectoryExW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHDeleteKeyA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHDeleteKeyW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHEnumKeyExW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHFileOperationA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHFileOperationW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHGetDesktopFolder": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHGetFileInfoA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHGetFileInfoW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHGetFolderPathA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHGetFolderPathW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHGetKnownFolderPath": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHGetMalloc": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHGetSpecialFolderPathA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHGetSpecialFolderPathW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHGetTempPathW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHGetValueA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHGetValueW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHSetValueA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SHSetValueW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SendInput": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SendInputMouse": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SendMessageA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SendMessageW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetClipboardData": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetCommBreak": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetCommConfig": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetCommMask": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetCommState": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetCommTimeouts": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetConsoleCP": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetConsoleCtrlHandler": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetConsoleCursorInfo": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetConsoleCursorPosition": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetConsoleMode": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetConsoleOutputCP": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetConsoleTitleA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetConsoleTitleW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetConsoleWindowInfo": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetCurrentDirectoryA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetCurrentDirectoryW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetDefaultCommConfigW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetDefaultDllDirectories": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetDllDirectoryA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetDllDirectoryW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetEndOfFile": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetEnvironmentVariableA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetEnvironmentVariableW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetErrorMode": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetEvent": {
+   "family": "sync",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetFileAttributesA": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetFileAttributesTransactedW": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetFileAttributesW": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetFileAttributes_": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetFileBandwidthReservation": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetFileCompletionNotificationModes": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetFileInformationByHandle": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetFilePointer": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetFilePointerEx": {
+   "family": "file",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a715c",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "SetFileTime": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetFileValidData": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetForegroundWindow": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetHandleCount": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetHandleInformation": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "payload native slot",
+     "addr": "0x4cf01c"
+    }
+   ],
+   "evidenced": true
+  },
+  "SetInformationJobObject": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetLocalTime": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetLocaleInfoA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetLocaleInfoW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetMailslotInfo": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetNamedPipeHandleState": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetPriorityClass": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetPriorityClass_": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetProcessAffinityMask": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetProcessDEPPolicy": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetProcessMitigationPolicy": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetProcessPriorityBoost": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetProcessShutdownParameters": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetProcessWorkingSetSize": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetProcessWorkingSetSizeEx": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetSearchPathMode": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetStdHandle": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a714c",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "SetSystemFileCacheSize": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetSystemPowerState": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetThreadAffinityMask": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetThreadContext": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetThreadErrorMode": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetThreadErrorMode_": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetThreadExecutionState": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetThreadGroupAffinity": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetThreadIdealProcessor": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetThreadLocale": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetThreadPriority": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetThreadPriorityBoost": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetThreadStackGuarantee": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetThreadUILanguage": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetTimeZoneInformation": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetTimerQueueTimer": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetTimerQueueTimerEx": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetUnhandledExceptionFilter": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70d8",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "SetVolumeLabelA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetVolumeLabelW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetVolumeMountPointW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetWaitableTimer": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetWaitableTimerEx": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetWindowLongA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetWindowLongW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetWindowsHookExA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetWindowsHookExW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetWriteWatch": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "SetupComm": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "ShellExecute": {
+   "family": "process/thread",
+   "locations": [],
+   "evidenced": false
+  },
+  "ShellExecuteA": {
+   "family": "process/thread",
+   "locations": [],
+   "evidenced": false
+  },
+  "ShellExecuteExA": {
+   "family": "process/thread",
+   "locations": [],
+   "evidenced": false
+  },
+  "ShellExecuteExW": {
+   "family": "process/thread",
+   "locations": [],
+   "evidenced": false
+  },
+  "ShellExecuteW": {
+   "family": "process/thread",
+   "locations": [],
+   "evidenced": false
+  },
+  "ShowWindow": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SignalObjectAndWait": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SizeofResource": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "Sleep": {
+   "family": "sync",
+   "locations": [],
+   "evidenced": false
+  },
+  "SleepConditionVariableCS": {
+   "family": "sync",
+   "locations": [],
+   "evidenced": false
+  },
+  "SleepEx": {
+   "family": "sync",
+   "locations": [],
+   "evidenced": false
+  },
+  "SuspendThread": {
+   "family": "process/thread",
+   "locations": [],
+   "evidenced": false
+  },
+  "SwitchToThread": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SystemTimeToFileTime": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "SystemTimeToTzSpecificLocalTime": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "TerminateJobObject": {
+   "family": "process/thread",
+   "locations": [],
+   "evidenced": false
+  },
+  "TerminateProcess": {
+   "family": "process/thread",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70cc",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "TerminateThread": {
+   "family": "process/thread",
+   "locations": [],
+   "evidenced": false
+  },
+  "Thread32First": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "Thread32Next": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "TlsAlloc": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7068",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "TlsFree": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7070",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "TlsGetValue": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7028",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "TlsSetValue": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a702c",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "Toolhelp32ReadProcessMemory": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "TransactNamedPipe": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "TryAcquireSRWLockExclusive": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7060",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "TryAcquireSRWLockShared": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "TryEnterCriticalSection": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "TzSpecificLocalTimeToSystemTime": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "URLDownloadToFileA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "URLDownloadToFileW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "URLOpenBlockingStreamA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "URLOpenBlockingStreamW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "UnhookWindowsHookEx": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "UnlockFile": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "UnlockFileEx": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "UnmapViewOfFile": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "UnregisterWait": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "UnregisterWaitEx": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "UpdateProcThreadAttribute": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "UpdateResourceA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "UpdateResourceW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "VerifyVersionInfoA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "VerifyVersionInfoW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "VirtualAlloc": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "VirtualAllocEx": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "VirtualFree": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "VirtualFreeEx": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "VirtualLock": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "VirtualProtect": {
+   "family": "memory",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7138",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "VirtualProtectEx": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "VirtualQuery": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "VirtualQueryEx": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "VirtualUnlock": {
+   "family": "memory",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAAccept": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAAddressToStringA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAAddressToStringW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAAsyncGetHostByAddr": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAAsyncGetHostByName": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSACleanup": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSACloseEvent": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAConnect": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSACreateEvent": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSADuplicateSocket": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSADuplicateSocketA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSADuplicateSocketW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAEnumNetworkEvents": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAEnumProtocols": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAEnumProtocolsA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAEnumProtocolsW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAEventSelect": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAGetLastError": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAGetOverlappedResult": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAHtonl": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAHtons": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAIoctl": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAIoctl_socket": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAJoinLeaf": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSALookupServiceBeginA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSALookupServiceBeginW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSALookupServiceEnd": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSALookupServiceNextA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSALookupServiceNextW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSANSPIoctl": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSANtohl": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSANtohs": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAPoll": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSARecv": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSARecvDisconnect": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSARecvEx": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSARecvFrom": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSARemoveServiceClass": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAResetEvent": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSASend": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSASendDisconnect": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSASendTo": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSASetEvent": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSASetLastError": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSASetServiceA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSASetServiceW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSASocketA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSASocketW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAStartup": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAStringToAddressA": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAStringToAddressW": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSAWaitForMultipleEvents": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSApSetPostMessage": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSCDeinstallNSProvider": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSCEnableNSProvider": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSCEnumProtocols": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSCGetProviderInfo": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSCGetProviderPath": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSCInstallNSProvider": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSCInstallNameSpace": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSCInstallProvider": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSCSetProviderInfo": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSCUnInstallNameSpace": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WSCUpdateProvider": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WTHelperGetProvSignerFromChain": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WTHelperProvDataFromStateData": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WaitForDebugEvent": {
+   "family": "sync",
+   "locations": [],
+   "evidenced": false
+  },
+  "WaitForMultipleObjects": {
+   "family": "sync",
+   "locations": [],
+   "evidenced": false
+  },
+  "WaitForMultipleObjectsEx": {
+   "family": "sync",
+   "locations": [],
+   "evidenced": false
+  },
+  "WaitForSingleObject": {
+   "family": "sync",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7074",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "WaitForSingleObjectEx": {
+   "family": "sync",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7034",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "WaitNamedPipeA": {
+   "family": "sync",
+   "locations": [],
+   "evidenced": false
+  },
+  "WaitNamedPipeW": {
+   "family": "sync",
+   "locations": [],
+   "evidenced": false
+  },
+  "WakeAllConditionVariable": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WakeConditionVariable": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WideCharToMultiByte": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7098",
+     "module": "kernel32.dll"
+    },
+    {
+     "where": "payload native slot",
+     "addr": "0x4cf00c"
+    }
+   ],
+   "evidenced": true
+  },
+  "WinExec": {
+   "family": "process/thread",
+   "locations": [],
+   "evidenced": false
+  },
+  "WinVerifyTrust": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WinVerifyTrust_": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "Wow64DisableWow64FsRedirection": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "Wow64EnableWow64FsRedirection": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "Wow64GetThreadContext": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "Wow64RevertWow64FsRedirection": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "Wow64SuspendThread": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WriteConsoleA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WriteConsoleInputA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WriteConsoleInputW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WriteConsoleOutputA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WriteConsoleOutputAttribute": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WriteConsoleOutputCharacterA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WriteConsoleOutputCharacterW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WriteConsoleOutputW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WriteConsoleW": {
+   "family": "other",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a70b0",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "WriteFile": {
+   "family": "file",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7154",
+     "module": "kernel32.dll"
+    },
+    {
+     "where": "payload native slot",
+     "addr": "0x4cf020"
+    }
+   ],
+   "evidenced": true
+  },
+  "WriteFileEx": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "WriteFileGather": {
+   "family": "file",
+   "locations": [],
+   "evidenced": false
+  },
+  "WritePrivateProfileSectionA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WritePrivateProfileSectionW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WritePrivateProfileStringA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WritePrivateProfileStringW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WritePrivateProfileStructA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WritePrivateProfileStructW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WriteProcessMemory": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WriteProfileStringA": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "WriteProfileStringW": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "_time": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "accept": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "accept_": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "bind": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "bind_": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "closesocket": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "connect": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "freeaddrinfo": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "getaddrinfo": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "gethostbyaddr": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "gethostbyname": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "gethostname": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "getnameinfo": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "getpeername": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "getpid": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "getsockname": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "getsockopt": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "htonl": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "htons": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "inet_addr": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "inet_ntoa": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "inet_ntop": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "inet_pton": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ioctlsocket": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "keybd_event": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "listen": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "lstrcat": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "lstrcatA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "lstrcatW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "lstrcmpA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "lstrcmpW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "lstrcmpiA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "lstrcmpiW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "lstrcpy": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "lstrcpyA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "lstrcpyW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "lstrcpynA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "lstrcpynW": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "lstrlen": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "lstrlenA": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "lstrlenW": {
+   "family": "string/env",
+   "locations": [
+    {
+     "where": "loader IAT (libvlc.dll)",
+     "addr": "0x100a7094",
+     "module": "kernel32.dll"
+    }
+   ],
+   "evidenced": true
+  },
+  "mouse_event": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "ntohl": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "ntohl_": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "ntohs": {
+   "family": "nt-native",
+   "locations": [],
+   "evidenced": false
+  },
+  "other:": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "recv": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "recvfrom": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "select": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "send": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "sendto": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "setsockopt": {
+   "family": "string/env",
+   "locations": [],
+   "evidenced": false
+  },
+  "shutdown": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "sleep": {
+   "family": "sync",
+   "locations": [],
+   "evidenced": false
+  },
+  "socket": {
+   "family": "network",
+   "locations": [],
+   "evidenced": false
+  },
+  "time": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "timeGetTime": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  },
+  "user32": {
+   "family": "other",
+   "locations": [],
+   "evidenced": false
+  }
+ }
+}

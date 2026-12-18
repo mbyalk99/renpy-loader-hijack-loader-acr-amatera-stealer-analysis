@@ -1,0 +1,42 @@
+{
+ "0x451210": {
+  "ssn_global": "0x4a807c",
+  "nt_name": "NtClose"
+ },
+ "0x451228": {
+  "ssn_global": "0x4a8120",
+  "nt_name": "NtQuerySystemTime"
+ },
+ "0x451259": {
+  "ssn_global": "0x4a8098",
+  "nt_name": "NtDelayExecution"
+ },
+ "0x45134d": {
+  "ssn_global": "0x4a8070",
+  "nt_name": "NtResumeThread"
+ },
+ "0x45136a": {
+  "ssn_global": "0x4a811c",
+  "nt_name": "NtSetEvent"
+ },
+ "0x451401": {
+  "ssn_global": "0x4a80c8",
+  "nt_name": "NtWaitForSingleObject"
+ },
+ "0x451630": {
+  "ssn_global": "0x4a8144",
+  "nt_name": "NtCreateEvent"
+ },
+ "0x45175a": {
+  "ssn_global": "0x4a808c",
+  "nt_name": "NtReadFile"
+ },
+ "0x4517a9": {
+  "ssn_global": "0x4a80dc",
+  "nt_name": "NtCreateFile"
+ },
+ "0x4517dc": {
+  "ssn_global": "0x4a80e8",
+  "nt_name": "NtCreateThreadEx"
+ }
+}

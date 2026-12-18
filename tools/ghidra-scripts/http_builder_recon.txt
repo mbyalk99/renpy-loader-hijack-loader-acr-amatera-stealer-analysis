@@ -1,0 +1,124 @@
+==============================================================================
+REGION 0x435400 - 0x436400   seeds: 0x4355c8, 0x4359f3, 0x435e78
+==============================================================================
+  004355c8  and      al, 0x58                    
+  004355ca  dec      eax                         
+  004355cb  add      byte ptr [edx + 0xb], ch    
+  004355ce  push     0xe8122cc9                  
+  004355d3  push     3                           
+  004355d5  call     eax                         
+  004355d7  add      esp, 0xc                    
+  004355da  mov      dword ptr [0x4c4b7c], ebx   
+  004355e0  mov      eax, ebx                    
+  004355e2  mov      dword ptr [esp + 0x54], esi 
+  004355e6  mov      dword ptr [esp + 0x58], eax 
+  004355ea  mov      eax, dword ptr [0x4c4b80]   
+  004355ef  test     eax, eax                    
+  004355f1  lea      ecx, [0x486e3c]             
+  004355f7  lea      edx, [0x486e18]             
+  004355fd  cmove    edx, ecx                    
+  00435600  mov      edi, 0xed5b98d7             
+  00435605  mov      ecx, 0xed5b98d7             
+  0043560a  sub      ecx, dword ptr [edx]        
+  0043560c  bswap    ecx                         
+  0043560e  mov      esi, 0x90785cf1             
+  00435613  mov      ecx, dword ptr [ecx*4 + 0x486830]
+  0043561a  add      ecx, esi                    
+  0043561c  jmp      ecx                            [indirect jump - dispatcher]
+  004359f3  movsb    byte ptr es:[edi], byte ptr [esi]
+  004359f4  pop      ecx                         
+  004359f5  dec      eax                         
+  004359f6  add      byte ptr [edx + 0xb], ch    
+  004359f9  push     0xbc4a0ebd                  
+  004359fe  push     3                           
+  00435a00  call     dword ptr [esp + 0x10]      
+  00435a04  add      esp, 0xc                    
+  00435a07  mov      dword ptr [0x4c4b94], esi   
+  00435a0d  mov      eax, dword ptr [0x4c4b98]   
+  00435a12  test     eax, eax                    
+  00435a14  lea      ecx, [0x486d44]             
+  00435a1a  lea      edx, [0x487050]             
+  00435a20  cmove    edx, ecx                    
+  00435a23  sub      edi, dword ptr [edx]        
+  00435a25  bswap    edi                         
+  00435a27  add      ebx, dword ptr [edi*4 + 0x486830]
+  00435a2e  jmp      ebx                            [indirect jump - dispatcher]
+  00435e78  pushfd                               
+  00435e79  pop      ebx                         
+  00435e7a  dec      eax                         
+  00435e7b  add      byte ptr [edx + 0x12], ch   
+  00435e7e  push     0xd3980a7f                  
+  00435e83  push     5                           
+  00435e85  call     eax                         
+  00435e87  add      esp, 0xc                    
+  00435e8a  mov      dword ptr [0x4c4bb0], ebx   
+  00435e90  mov      eax, ebx                    
+  00435e92  mov      dword ptr [esp + 0x8c], esi 
+  00435e99  mov      dword ptr [esp + 0x90], eax 
+  00435ea0  mov      esi, dword ptr [0x4c4bb4]   
+  00435ea6  test     esi, esi                    
+  00435ea8  lea      eax, [0x486e1c]             
+  00435eae  lea      ecx, [0x487194]             
+  00435eb4  cmove    ecx, eax                    
+  00435eb7  mov      edi, 0xed5b98d7             
+  00435ebc  mov      eax, 0xed5b98d7             
+  00435ec1  sub      eax, dword ptr [ecx]        
+  00435ec3  bswap    eax                         
+  00435ec5  mov      ebx, 0x90785cf1             
+  00435eca  mov      eax, dword ptr [eax*4 + 0x486830]
+  00435ed1  add      eax, ebx                    
+  00435ed3  jmp      eax                            [indirect jump - dispatcher]
+
+==============================================================================
+REGION 0x437a00 - 0x438400   seeds: 0x437b72, 0x438224
+==============================================================================
+  00437b72  pushfd                               
+  00437b73  pop      edi                         
+  00437b74  dec      eax                         
+  00437b75  add      byte ptr [edx + 0xb], ch    
+  00437b78  push     0x5a867865                  
+  00437b7d  push     3                           
+  00437b7f  call     eax                         
+  00437b81  add      esp, 0xc                    
+  00437b84  mov      dword ptr [0x4c4bf0], edi   
+  00437b8a  mov      ebp, edi                    
+  00437b8c  mov      eax, dword ptr [0x4c4bf4]   
+  00437b91  test     eax, eax                    
+  00437b93  mov      ecx, 0x116                  
+  00437b98  mov      edx, 0x11c                  
+  00437b9d  cmove    edx, ecx                    
+  00437ba0  mov      ecx, dword ptr [edx*4 + 0x486d40]
+  00437ba7  neg      ecx                         
+  00437ba9  add      ecx, edx                    
+  00437bab  add      ecx, 0x3282e6a2             
+  00437bb1  bswap    ecx                         
+  00437bb3  mov      ebx, 0x90785cf1             
+  00437bb8  mov      ecx, dword ptr [ecx*4 + 0x486830]
+  00437bbf  add      ecx, ebx                    
+  00437bc1  jmp      ecx                            [indirect jump - dispatcher]
+  00438224  aam      0x62                        
+  00438226  dec      eax                         
+  00438227  add      byte ptr [edx + 0x40], ch   
+  0043822a  push     0xd8374cfd                  
+  0043822f  push     0x10                        
+  00438231  call     eax                         
+  00438233  add      esp, 0xc                    
+  00438236  mov      dword ptr [0x4c4c20], ebx   
+  0043823c  mov      eax, ebx                    
+  0043823e  lea      edi, [esi + 0x68]           
+  00438241  mov      dword ptr [esp + 0x88], ebp 
+  00438248  mov      ebp, dword ptr [0x4c4c24]   
+  0043824e  test     ebp, ebp                    
+  00438250  mov      ecx, 0xf6                   
+  00438255  mov      edx, 0xe9                   
+  0043825a  cmove    edx, ecx                    
+  0043825d  mov      dword ptr [esp + 0x8c], eax 
+  00438264  mov      eax, dword ptr [edx*4 + 0x486d40]
+  0043826b  neg      eax                         
+  0043826d  add      eax, edx                    
+  0043826f  add      eax, 0x3282e6a2             
+  00438274  bswap    eax                         
+  00438276  mov      ebx, 0x90785cf1             
+  0043827b  mov      eax, dword ptr [eax*4 + 0x486830]
+  00438282  add      eax, ebx                    
+  00438284  jmp      eax                            [indirect jump - dispatcher]

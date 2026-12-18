@@ -1,0 +1,368 @@
+================================================================================
+ TUTORIAL - Amatera/VLC stealer analysis folder: what every file is for,
+            what to upload to GitHub, and what must NEVER leave this machine
+================================================================================
+Compiled 2026-12-18 from a line-by-line review of the whole workspace
+(239 files, ~71 MB: project root + exe-bytes\ repo + ghidra-scripts\).
+Read README.md first. This file is the operating manual for the copies here
+and for the originals they came from.
+
+--------------------------------------------------------------------------------
+1. SAFETY RULES (non-negotiable)
+--------------------------------------------------------------------------------
+* NEVER execute, double-click, or "just test" any sample-derived file:
+  pool_decoded.bin, a rebuilt libvlc.dll, w83THiByz.exe from a rebuilt dump.
+  All original dynamic work was offline Unicorn emulation with stubbed APIs.
+* Treat hex dumps (*_exe_bytes.txt) and pool_decoded.bin as LIVE malware even
+  though they look inert - rebuilding them is one command (see section 6).
+* Work only in an isolated VM with no shared folders/clipboard and no real
+  credentials. The 2026-12-16 SOC hunt concluded the physical analysis host
+  was NOT compromised (execution/debugging happened in the VM), but a live
+  rebuilt loader sat on the host unscanned for 57 minutes - that is exactly
+  the mistake this folder is designed to prevent.
+* Domains in this folder: llm[.]irongatepfs[.]cc is a decoded seed only.
+  audit[.]zenlinkrtu[.]cc / typekit[.]net are primed inputs [F], and
+  emac-node10[.]inapi[.]click is incident-account only. Do NOT resolve,
+  ping, or HTTP-test them. No live contact was ever made in the research.
+
+--------------------------------------------------------------------------------
+2. WHAT IS IN THIS FOLDER (and why each piece is safe to publish)
+--------------------------------------------------------------------------------
+README.md ............ START HERE. Short, eye-friendly overview of what
+                       Amatera 4.6.7-alpha1 does (incl. the 1-sentence
+                       "what's upgraded" summary). No byte-level detail.
+references.txt ....... The dense byte-level report (moved here from the
+                       old README.md): behaviour, capabilities, IOCs,
+                       obfuscation bypass, Dec-17 corrections, retracted
+                       claims, unknowns - full of addresses/numbers.
+TUTORIAL.txt ......... This file.
+.gitignore ........... Protective ignore rules for a future repo here
+                       (blocks *.exe/*.dll/*.bin/*.zip, Ghidra dbs, pcaps,
+                       personal files). Do not remove these rules.
+
+docs\ ................ verbatim copies of the original reports (renamed
+                       only where the original name would collide):
+  FULL_TECHNICAL_REPORT.md ..... exe-bytes\README.md Parts I-V (Dec 13-15).
+                       The deepest single document: incident account
+                       (Part I, listing-tier) + artifact-verified loader/
+                       payload analysis (Parts II-V). Long; cite by section.
+  CAPABILITY_REPORT.md ......... Dec-15 capability catalogue: 42 confirmed /
+                       4 partial / 2 unknown / 1 confirmed-none (49 entries)
+                       + 15-entry not-evidenced register. IDs S1-/L-/P-.
+  MALWARE_BEHAVIOR_REPORT.md ... Structured behaviour inventory [S]/[E]/[F]/[U]
+                       with the 94-evidenced-API table. Good quick reference.
+  DEFENSE.md ................... Detections D1-D4, N1-N5, H1-H4, Sigma/YARA
+                       candidates, and "what does not work" (DoH name
+                       blocking, port 4096, User-Agent rules).
+  FACTS.md ..................... Claim-by-claim audit output: Confirmed /
+                       Reported-not-verified / Disproven / Open, with
+                       anchors (file+offset+hash) and ledger IDs CLM-xxxx.
+                       STRICTEST source - but INCOMPLETE (see section 7).
+  CONSOLIDATION_STATUS.md ...... The audit's work log: 393 units, Batch 49
+                       done, 162 todo, 4 open CONFLICT entries. Read its
+                       "CONFLICT queue" before citing worker-spawn claims.
+  LOADER_REPORT_2026-12-13.md .. exe-bytes\analysis\REPORT.md. Earliest deep
+                       loader report (AES chain, getter layer, hash resolver,
+                       pristine-file diff). Partly superseded by later docs;
+                       contains the second-dropper screenshot narrative
+                       (reported-not-verified, NOT confirmed IOCs).
+                       NOTE: those Ren'Py "screenshots" are DOWNLOADED
+                       public images (Malwarebytes-family reporting),
+                       NOT the analyst's/host's own, NOT from this sample
+                       (zero image files exist in the workspace).
+  CAPABILITY_LOG_2026-12-17_GHIDRA.md
+                       ... Root capability-log.md. NEWEST evidence (Ghidra
+                       decompilation, Dec 17). Supersedes parts of the older
+                       reports - references.txt section 6 lists every correction.
+  AMATERA_CAPABILITY_TICKLIST.md / AMATERA_COVERAGE_CHECKLIST.txt
+                       ... Dec-16 vendor-research cross-check (eSentire /
+                       Proofpoint / Gen Digital / Aviatrix vs this sample).
+                       Screenshot resolved here; UAC ruled out. The 170-item
+                       checklist = 67 evidenced / 29 partial / 73 not / 1 ?.
+  AMATERA_COVERAGE_GHIDRA_ADDENDUM.md
+                       ... Dec-17 deltas to that checklist (anchors only).
+  AMATERA_TRIAGE_LOG.txt ....... Chronological action log of the Dec-16
+                       deep-dive (how screenshot + injector were resolved).
+  AMATERA_RESEARCH_REFERENCES.txt
+                       ... Index of the 4 public vendor write-ups. The full
+                       vendor texts themselves were NOT copied (they are
+                       third-party copyrighted articles; keep them local in
+                       exe-bytes\analysis\reference_*.txt if you keep them
+                       at all - check licence before republishing).
+  script_rpyc_listing.py.txt ... Stage-1 Ren'Py listing, saved as .txt ON
+                       PURPOSE: it is malformed reconstruction text, never
+                       executed, must never be renamed back to .py and run.
+
+detection\ ........... vlc_stealer.yar (4 YARA rules: loader resolver
+                       constants, pool keystream mixers, embedded RtkAudio
+                       body + decoy EP, config-blob keys - validated clean
+                       on genuine VLC 3.0.21). hashes-*.txt = SHA-256 lists
+                       (trojan/payload/genuine). Run: yara -r vlc_stealer.yar .
+
+evidence\ ............ Machine-readable anchors (JSON/txt) behind the prose:
+                       capability_inventory.json (49+15 backbone),
+                       capability_negative_scan.json (per-claim negatives),
+                       payload_iocs.json (every string [blob;call;seed]),
+                       payload_strings_expanded.txt (361 decoded strings),
+                       strings_decoded_static.txt, config_decoded_heap.txt,
+                       pool_manifest.json (5-stage decode + gates),
+                       aes_key_verified.json + aes_calls.json (GCM proof),
+                       pe_parse.json, export_diff.json, native_slots.json,
+                       ssn_map.json, wrapper_identities.json, tasking_map.json,
+                       apiname_map.json (1,285 names; only 94 evidenced),
+                       claim_ledger.json (900+ audited claims behind FACTS).
+                       NOT copied (multi-MB, regenerable; stay in exe-bytes):
+                       census.json, file_map.json/FILE_MAP.md,
+                       activity_map.json, action_inventory.json,
+                       loader_functions.md, payload_functions.md diagrams.
+
+tools\ ............... sysmon-watch.ps1 (recent Sysmon 1/3/8/10/11/22/23/25
+                       triage view), net-baseline.ps1 (flags NEW process->
+                       destination pairs vs sysmon-net-baseline.txt).
+                       HOW TO USE: keep sysmon-net-baseline.txt LOCAL (it is
+                       your personal DNS/browser history - see section 5);
+                       run ".\net-baseline.ps1 -Update" to baseline, then
+                       ".\net-baseline.ps1" to spot new destinations.
+  ghidra-scripts\ ...... DecodeStringCalls.py (Ghidra Script Manager: walks
+                       pcode CALLs, decodes all 8 lazy-string transforms,
+                       annotates EOL comments), decode_from_file.py
+                       (file-bytes decoder; PATH FIXED - pass your local
+                       pool_decoded.bin path as argv[1], never commit it),
+                       and 4 evidence logs (abe_scan_demo = FAKED-data ABE
+                       algorithm demo, gate_stub/trampoline = WOW64 gate
+                       traces, http_builder_recon = raw disassembly dump).
+  emu-key-scripts\ ..... The small, pure-offline, reproducible core:
+                       pool_decoder.py (5-stage pool decode, CLI args),
+                       transform_offline.py (config 2nd-layer transform),
+                       crack_hash.py (resolver CRC hash + LoadLibraryA K),
+                       slot_hash.py + export_hash.py (payload hash/ssn),
+                       step3_hash_validate.py (custom SHA-256-like worker),
+                       fn50_py.py (hash 0x40338f50 reversal), hexdump_rebuild.py
+                       (hex dump -> file, hash-check it before ANY use),
+                       restore_local_inputs.py (WARNING: writes LIVE binaries
+                       to /tmp/opencode/rebuilt - isolated VM only).
+                       NOTE: originals hardcode /tmp/... Linux paths; on
+                       Windows pass your own --outdir/paths explicitly.
+
+--------------------------------------------------------------------------------
+3. THE ORIGINAL WORKSPACE MAP (where the copies came from)
+--------------------------------------------------------------------------------
+Project root (Default Project\):
+  capability-log.md ............ Dec-17 Ghidra log -> copied (above).
+  SOC-Report-2026-12-16.md ..... Host-vs-VM threat hunt. NOT copied: it
+                       contains personal data (username, hostname, email,
+                       LAN addresses, browsing/DNS detail). Its shareable
+                       conclusions ARE in references.txt section 7: physical host
+                       not confirmed compromised; VM = execution scope;
+                       Defender missed the rebuilt loader for 57 min then
+                       detected Trojan:Win32/Kepavll!rfn on targeted scan;
+                       AcrStealer.BB!MTB was NOT in the host log.
+  sysmon-watch.ps1 / net-baseline.ps1 -> copied (tools\).
+  sysmon-net-baseline.txt ...... 1,168-line personal process->DNS baseline.
+                       NEVER upload (section 5). Updated Dec 18 - newest
+                       file in the workspace; it is data, not documentation.
+  ghidra-scripts\ .............. -> copied (tools\ghidra-scripts\).
+
+exe-bytes\ (a git repo; remote github.com/mbyalk99/exe-bytes; branch
+renpy-loader/hijack-loader-acr/amatera-stealer-analysis; 178 tracked files;
+last commit e9483b4 "consolidation: batch 49"):
+  Top reports (README/CAPABILITY_REPORT/FACTS/MALWARE_BEHAVIOR/DEFENSE/
+  CONSOLIDATION_STATUS) -> copied to docs\.
+  analysis\REPORT.md, hashes.txt, vlc_stealer.yar, config_decoded_heap.txt,
+  strings_decoded_static.txt, strings_decoded_rorsites.txt (small ror-site
+  decode log), AMATERA_* docs -> copied selectively (above).
+  analysis\blobs\ .............. aes_key_verified.json, aes_calls.json ->
+                       copied (evidence\). blob_*_plain.bin (4 GCM
+                       plaintexts), config_before/after.bin: small, but
+                       NOT copied - they are decrypted malware config bytes;
+                       regenerate with the emu scripts if ever needed.
+                       config_P.bin = 48 B (32 B key block + zeros) - the
+                       transform's P parameter; not copied for same reason.
+  analysis\emu\ ................ THE WORKBENCH (~150 files). Key groups:
+                       * Emulators: emu21/22/24 (trigger+AES capture),
+                         emu30 (full libvlc_new run), emu35/emu37 (gate
+                         runs), emu38.py + emu38_lastcall.py (payload
+                         bootstrap; Dec-17 anti-tamper poisoning found here).
+                         patch21/22/24.py patch earlier harnesses. Each
+                         capture JSON self-identifies config/fictions_active.
+                       * Decoders: pool_decoder, config_decoder,
+                         decode_stealer_strings, decode_static_all2,
+                         decode_blobs/decode_final, payload_strings_decrypt/
+                         oracle, getter_runtime_resolve, chunk_attack,
+                         body_strings/body_carve_annotate, slot_hash,
+                         crack_hash/export_hash, fn50_py.
+                       * C2/tasking: capture_c2_requests.py + P1/P2_STATUS,
+                         SESSION_LOG, client_path_entry, crash_diagnosis,
+                         inbound_task_*.md, tasking_map.json, p2/p3/p4_*.json,
+                         c2_request_capture*.md/json, wow64_gate_notes.md.
+                       * Inventories/maps: function_census -> census.json +
+                         loader/payload_functions.md (4,978 / 5,387 fns),
+                         make_file_map -> file_map.json + FILE_MAP.md,
+                         activity_inventory/touch_manifest, action_inventory,
+                         coverage_summary, new_findings, TODO/P1/P2 backlog.
+                       * Step evidence: step3_hash_transcription/validate,
+                         step3_emu37_evidence*.txt, emu_run_findings,
+                         api_trace_findings, emu30_apilog.txt, hash407f70*.txt,
+                         parse416799.txt, screenshot_*.txt, screen_*.txt.
+                       * Misc small: stealer_getter_results.json (78 B stub),
+                         deser_xrefs.json, pool_chunks.json (1 line),
+                         nested_carve\carve_report.json (1-PE verdict),
+                         span_table/priming_map/worker_profile.json.
+                       NOT copied wholesale: the emu folder is the lab bench.
+                       Publish from THIS folder; keep emu\ local / in exe-bytes.
+  analysis\samples\ ............ drop_bytes\ = hex dumps of the 4 bundle
+                       files (~13 MB text; libvlc 6.1 MB). THE safe way the
+                       samples are stored. rebuild-verified, never executed.
+                       Stay in exe-bytes; do not duplicate here (size).
+                       genuine_vlc_3.0.21\ = genuine signed VLC binaries
+                       (vlc.exe/libvlc.dll/libvlccore.dll TRACKED in exe-bytes,
+                       ~3.7 MB). Benign but pointless to re-upload: download
+                       official vlc-3.0.21-win32 and verify hashes instead.
+                       renpy_loader\ = script listing + README -> copied (.txt).
+  .devcontainer\devcontainer.json  Python 3.11 + unicorn/cryptography setup
+                       for reproducible offline work. Optional; not copied.
+  .gitignore (ORIGINAL) ........ only "__pycache__/" - INADEQUATE, see sec. 5.
+
+ghidra-scripts\ae_scan etc. - see tools\ above. trampoline_log/gate_stub_log
+prove the WOW64 Heaven's-Gate stub shape (imm^mask SSN, retf to 32-bit);
+http_builder_recon.txt is raw flattened disassembly - evidence, not prose.
+
+Junk/empty files spotted (safe to delete locally, never upload):
+  exe-bytes\analysis\Photos code .... 2 bytes (CRLF only). Empty placeholder.
+  emu\__pycache__\*.pyc .............. bytecode caches (4 files).
+  emu\reverse engineering malware.lock / .lock~ / .rep\ ... Ghidra project
+                       database + locks (~15 MB). Local tooling state only.
+
+--------------------------------------------------------------------------------
+4. CHRONOLOGY - what was done out of order, and what is stale/missing
+--------------------------------------------------------------------------------
+You were right: several documents were finished BEFORE their milestones and
+the set does not agree with itself. Internal dates (ignore file mtimes -
+the Dec-16 clone stamped most files identically):
+
+  Dec 13  exe-bytes README Parts I-IV + analysis/REPORT.md
+          -> claims later retracted here: "317 forwarding", EP 0xce8e261d
+             (typo), "24 work items", "MachineGuid absent", YARA "2 rules".
+  Dec 14  README Part V; browser_theft expansion; P1 C2 capture; P2 tasking.
+          -> "--headless is not a browser" and "Profile 1-20" era claims.
+  Dec 15  CAPABILITY_REPORT / MALWARE_BEHAVIOR_REPORT / DEFENSE (D1-D4);
+          inbound-tasking static verdict ([F] primed domains flagged).
+  Dec 16  AMATERA ticklist+checklist+triage (screenshot OUT of partial ->
+          confirmed; UAC ruled out); SOC host hunt (VM vs host correction);
+          CONSOLIDATION audit Batches 1-49 running IN PARALLEL - Batch 2
+          was deliberately processed OUT OF PRIORITY ORDER (browser_theft
+          units before README units), so FACTS.md mixes adjudicated and
+          not-yet-adjudicated claims. 162/393 units (U0232-U0393) still todo.
+  Dec 17  Ghidra capability-log + coverage addendum + wow64 notes + emu38
+          -- the NEWEST layer. NOT yet merged into FACTS/CAPABILITY_REPORT.
+          Corrections: headless Firefox YES; Profile 19/20 + opera.exe YES;
+          ABE pattern machinery YES (execution unproven); splitmix64 YES;
+          MachineGuid value read YES; victim-ID generator; 0x451210 =
+          NtDeviceIoControlFile; exclude-list recovery only 43/99 tokens;
+          emu38 return-address poisoning (patch campaign stopped).
+  Dec 18  sysmon-net-baseline.txt refreshed (personal data, not research).
+
+Git warning: exe-bytes working tree != GitHub. 15 tracked files are MODIFIED
+uncommitted and ~45 paths untracked-among-them the live ones below. The last
+pushed commit is Batch 49. Do NOT "git add ." in exe-bytes (section 5).
+
+Still missing / unknown (do not let any doc imply otherwise):
+  live C2 URL+port+path; campaign ID; config target list (runtime-supplied);
+  VM grammar + handler identities; inbound-tasking existence; upload capture;
+  screenshot trigger; remaining 0x4cf000 slot identities beyond the 11 resolved
+                       (0x451xxx SSN slots are fully named since Dec 16);
+  64-bit browser module (absent here, claimed in external GTA-VI report);
+  family name proof; Stage-1 raw artifacts (.ega/libwin.rpa/beacon traffic);
+  CONFLICT CLM-0573/0582/0624/0873 (NtCreateThreadEx worker spawn - disputed,
+  cite neither side); FACTS signed/unsigned + loader data-directory entries
+  still prose-only (README/REPORT assert unsigned - audit stricter).
+
+--------------------------------------------------------------------------------
+5. GITHUB: WHAT TO UPLOAD, WHAT TO KEEP LOCAL, WHAT TO NEVER UPLOAD
+--------------------------------------------------------------------------------
+RECOMMENDED: publish THIS folder as its own repo (it is already curated):
+  cd Amatera-VLC-Stealer-Analysis
+  git init; git add .; git status     <-- READ the list before committing
+  git commit -m "Amatera/VLC stealer analysis (offline, no samples)"
+  (create repo on github.com, then: git remote add origin <url>; git push -u origin main)
+Your protective .gitignore is already in place - verify with
+"git check-ignore -v pool_decoded.bin" style tests before first push.
+
+ALTERNATIVE: continue the existing exe-bytes repo (mbyalk99/exe-bytes).
+If so, commit selectively by path (docs first), and FIRST add the protective
+.gitignore rules from this folder to exe-bytes\.gitignore. Never "git add .".
+
+NEVER UPLOAD (live malware - GitHub ToS + AV/self-spread risk):
+  * exe-bytes\analysis\emu\pool_decoded.bin ........ LIVE stealer PE (707 KB)
+  * exe-bytes\analysis\emu\abe_bundle_infected.zip . ENCRYPTED bundle holding
+    live libvlc.dll + pool_decoded.bin + w83THiByz.exe (packaged Dec 17 for
+    the ABE demo). Password-encrypted does NOT make it safe to publish.
+  * Any rebuild from *_exe_bytes.txt dumps (recon4.bin, libvlc_rebuilt.dll...)
+  * exe-bytes\analysis\emu\pool123.txt\pool_decoded_exe_bytes.txt - header-
+    NEUTRALISED dump, still one rebuild away from live. Keep local only.
+    (The tracked emu\pool_decoded_bytes.txt has the same caveat - it is
+    already in exe-bytes history; do not add more such dumps.)
+
+NEVER UPLOAD (personal / sensitive):
+  * SOC-Report-2026-12-16.md (username, hostname, email, LAN IPs, hunt logs)
+  * sysmon-net-baseline.txt (1,168 lines of your DNS/browser history)
+  * Any *.pcapng, DNS-client snapshots, Defender MPLog extracts from %TEMP%
+
+KEEP LOCAL (tooling state / bulk / copyrighted):
+  * Ghidra project: "reverse engineering malware.gpr/.rep/.lock*" (~15 MB db)
+  * emu\recon4_full.asm\ (10.8 MB disassembly) + recon4_full.asm.gz - regenerate
+  * emu\census.json (2 MB), file_map.json (3.6 MB), activity_map.json,
+    action_inventory.json, loader_functions.md, payload_functions.md -
+    generated; scripts to regenerate them are documented in section 3.
+  * analysis\reference_*.txt full vendor articles (licence) - index only here.
+  * genuine VLC binaries - re-download from videolan.org + hash-verify.
+  * analysis\blobs\*_plain.bin / config_*.bin decrypted config bytes.
+  * __pycache__, Photos code, .lock files.
+
+SAFE TO UPLOAD (already in this folder): README.md, references.txt, TUTORIAL.txt, docs\,
+detection\ (YARA+hash lists), evidence\ (JSON/txt anchors - scan first,
+section 6), tools\ (ps1/py/logs, with the decode_from_file.py path fix).
+
+--------------------------------------------------------------------------------
+6. HOW TO REPRODUCE THE KEY RESULTS (offline only)
+--------------------------------------------------------------------------------
+  a) Verify what you have: Get-FileHash on any file; compare to detection\.
+  b) YARA:            yara -r detection\vlc_stealer.yar <files-or-dir>
+  c) Pool decode:     python tools\emu-key-scripts\pool_decoder.py --help
+                      (needs the assembled 0xaca00 pool image locally)
+  d) Hash crack:      python tools\emu-key-scripts\crack_hash.py
+  e) Config transform:python tools\emu-key-scripts\transform_offline.py
+                      (adjust /tmp paths to your local blob copies)
+  f) Ghidra strings:  open a LOCAL pool_decoded.bin in CodeBrowser, add
+                      tools\ghidra-scripts to Script Manager, run
+                      DecodeStringCalls.py; or decode_from_file.py <path>.
+  g) Sysmon triage:   .\tools\sysmon-watch.ps1 ; .\tools\net-baseline.ps1
+                      (keep your baseline txt beside the script, LOCAL).
+  h) NEVER: restore_local_inputs.py / hexdump_rebuild.py produce live PEs -
+     isolated VM, hash-verify output, delete from Recycle Bin afterwards
+     (permanent delete, as done 2026-12-16), never share the folder.
+
+--------------------------------------------------------------------------------
+7. PRE-UPLOAD CHECKLIST (run every time, takes 2 minutes)
+--------------------------------------------------------------------------------
+  [ ] git status --short shows ONLY intended paths (no *.bin/*.zip/*.exe)
+  [ ] grep the staged tree for: mbyal | outlook.com | MBMBMB | 192.168.
+      (decode_from_file.py was fixed; re-grep after ANY new copy)
+  [ ] No SOC report, no sysmon-net-baseline.txt, no pcaps staged
+  [ ] .gitignore still present and unmodified
+  [ ] Skim references.txt section 5 IOCs - [F] domains are defanged leads only
+  [ ] Repo description set to "defensive analysis; samples not included"
+
+--------------------------------------------------------------------------------
+8. PRECEDENCE WHEN DOCUMENTS DISAGREE
+--------------------------------------------------------------------------------
+  1. Machine-readable evidence (evidence\ JSONs, traces) > prose.
+  2. FACTS.md Confirmed/Disproven sections > older report prose -
+     EXCEPT where the Dec-17 Ghidra log postdates FACTS (references.txt sec. 6).
+  3. Dec-17 capability log > Dec-15 CAPABILITY_REPORT > Dec-13 REPORT.md.
+  4. SOC hunt governs HOST scope only; it says nothing about sample behaviour.
+  5. When in doubt, cite the grade ([S]/[E]/[F]/[U]) and the anchor, not
+     the loudest document. The consolidation audit itself warns: its
+     162 remaining units mean some emu\ claims were never adjudicated.
+================================================================================
+End of tutorial. Companion: README.md. Stay safe: analyse offline, upload docs only.

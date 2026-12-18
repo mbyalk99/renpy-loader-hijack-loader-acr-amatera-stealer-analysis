@@ -1,0 +1,270 @@
+# Amatera-class Rust Stealer Hidden Inside a Fake VLC 3.0.21
+
+**A defensive malware-analysis report — compiled 2026-12-18 from the full document set in the workspace (Dec 13–18, 2026).**
+
+> ⚠️ **Safety first — read this before touching any file.**
+> This report describes *live* malware. Nothing in the original research was ever executed as a process: every dynamic result comes from offline emulation (Unicorn) with the network black-holed, or from static reading (disassembly, decompilation, cryptography). Reproduced binaries (`pool_decoded.bin`, a rebuilt loader) and an encrypted bundle (`abe_bundle_infected.zip`) exist **only in the original local workspace, untracked** — they are deliberately **not** in this folder, and they must never be uploaded to GitHub or run on a real machine. Details in [`TUTORIAL.txt`](TUTORIAL.txt).
+>
+> **How to read the confidence labels:** `[S]` static artifact · `[E]` emulator/observed-in-trace · `[F]` synthetic or primed input in a capture (never a real IOC) · `[U]` unknown. "Confirmed" always means *present in the analyzed artifacts*, not "seen on a victim".
+
+---
+
+## TL;DR
+
+A cracked-game lure (`FM 27.1.1`) drops a trojanized **VLC 3.0.21** bundle into `%TEMP%`. The genuine, signed `vlc.exe` happily loads a fake **`libvlc.dll`** (3 MB, unsigned, Rust) that forwards 314 exports to the renamed genuine library so VLC keeps working — while its real job is to unpack, decode and **manually map a 707 KB Rust infostealer into the VLC process**. The stealer (disguised as Realtek `RtkAudioService.exe`, build `4.6.7-alpha1` — see §2 metadata) steals browser passwords/cookies, Firefox key databases, web-messenger sessions (Discord/Telegram Web via wholesale browser storage), Cursor tokens, Steam data, crypto seed phrases (full BIP39 wordlist embedded) and screenshots, zips them in memory, and uploads over raw AFD sockets after resolving its C2 by **DNS-over-HTTPS to public resolvers**.
+
+| Headline numbers |
+|---|
+| Capability catalogue: **42 confirmed / 4 partial / 2 unknown / 1 confirmed-none** (49 entries) + 15-entry "not evidenced" register |
+| Broader checklist: **67 evidenced / 29 partial / 73 not evidenced / 1 unknown** (170 items) |
+| Decoded payload strings: **361** call sites · Loader fragment getters: **537 / 602** decoded |
+| Persistence: **none found** — no Run keys, services, tasks, WMI or Startup writes in any artifact |
+| Live C2 URL/port: **unknown** — only a static domain seed recovered (see IOCs) |
+
+---
+
+## 1. The attack chain at a glance
+
+```text
+[Stage 0]  football-manager-27-...-elamigos.zip  (~900 MB lure, incident account)
+              │
+[Stage 1]  Ren'Py Setup.exe → malicious script.rpyc in libwin.rpa   [listing only]
+              ├─ hidden .ega → Base64 → rolling XOR → JSON config
+              ├─ BIOS anti-VM check · MAC-address beacon
+              ├─ unpack VLC bundle → %TEMP%\tmp-<5 digits>-<12 chars>\
+              ├─ strip Mark-of-the-Web (:Zone.Identifier ZoneId=0)
+              └─ launch w83THiByz.exe detached via forfiles.exe
+              │
+[Stage 2]  vlc.exe (genuine, signed) loads libvlc.dll (UNsigned proxy, 3,031,040 B)
+              ├─ 317 exports: 314 forwarded → libvlcdatutosi.dll (genuine, renamed)
+              ├─ DllMain trigger 0x100542ee · once-latch 0x102e2178
+              ├─ environment + activation gates · lazy fragment strings
+              ├─ custom export resolver 0x10088bcd · Heaven's Gate syscalls
+              ├─ .rdata PAGE_READONLY → PAGE_READWRITE (+0xa7000)
+              ├─ AES-256-GCM config → varint deserializer → 0xC0-byte work items
+              ├─ 48 chunks (0xaca00 B) → 5-stage decode → 707,072-byte PE32
+              └─ manual-mapped into vlc.exe @ ~0x4032e160
+              │
+[Stage 3]  Rust stealer disguised as RtkAudioService.exe (Realtek)
+              ├─ anti-VM / anti-debug / parity decoy maze
+              ├─ harvest: Chromium · Firefox · Cursor · Steam · BIP39 · files · screenshots
+              ├─ in-memory ZIP staging → raw AFD sockets
+              ├─ DoH (8.8.8.8 / 1.1.1.1 …) → Schannel TLS → C2 check-in
+              └─ launchers: process · conhost --headless · rundll32 · PowerShell · msiexec
+```
+
+**Family:** medium-confidence **ACR / Amatera + MawaStealer cluster**; the payload is a **Rust** build carrying version string `4.6.7-alpha1`. The loader report also calls it "Vidar-generation". No code-level family signature proves the name — treat attribution as assessed, not proven.
+
+### The four bundle files — only one is malicious
+
+| File | Size | SHA-256 | Signed? | Verdict |
+|---|---|---|---|---|
+| `libvlc.dll` (trojan) | 3,031,040 | `5073d174…fa7af` | **No** | Rust loader/stealer proxy |
+| `w83THiByz.exe` = genuine `vlc.exe` | 969,608 | `4cc729b5…925b2` | Yes (VideoLAN) | Clean host |
+| `libvlcdatutosi.dll` = genuine `libvlc.dll` | 185,224 | `4fe0bcff…2a10c` | Yes | Clean, renamed (forward target) |
+| `libvlccore.dll` | 2,680,200 | `d55b5194…33107` | Yes | Clean |
+
+Full hashes: [`detection/hashes-loader-and-payloads.txt`](detection/hashes-loader-and-payloads.txt), [`detection/hashes-genuine-vlc-3.0.21.txt`](detection/hashes-genuine-vlc-3.0.21.txt).
+
+---
+
+## 2. Behaviour by stage
+
+### Stage 1 — Ren'Py dropper *(documented from a supplied listing, not from a binary)*
+
+Source: `script_rpyc.py` listing (kept here as [`docs/script_rpyc_listing.py.txt`](docs/script_rpyc_listing.py.txt) — note the `.txt`: the listing is malformed and must never be run).
+
+- Decodes a hidden dotfile (`.ega`): Base64 → rolling XOR with key `81034149cd6f48c8821340204f92766e` → JSON config (`file_nm`, `pasw`, …).
+- **Anti-VM:** reads `HKLM\HARDWARE\DESCRIPTION\System\BIOS` (`SystemManufacturer`, `SystemProductName`), exits silently on hypervisor strings (`snd_bx` flag / `ignore.txt` bypass).
+- **Beacon:** HTTP GET to `emac-node10.inapi.click` carrying the host MAC (`uuid.getnode()`).
+- Unpacks the Stage-2 archive **in memory**, writes the four VLC files to `%TEMP%\tmp-<5 digits>-<12 chars>\`, randomizes DLL extensions and renames them back, writes `:Zone.Identifier = ZoneId=0` on every file (kills the Mark-of-the-Web warning).
+- Launches detached via `forfiles.exe … "cmd /c call @path"` with `DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP` — the parent-child tree is severed, so closing `Setup.exe` doesn't kill it. `.bat/.cmd` payloads get an HMAC time-slot password gate; execution branches cover `.exe/.lnk/.bat/.cmd/.msi/.ps1`.
+
+> **Evidence boundary:** the raw `libwin.rpa`, `.ega`, encrypted Stage-2 archive and beacon traffic were never committed. Stage-1 capabilities are listing-tier — real logic, but not cross-checked against binaries (`FACTS.md` keeps them under *Reported-not-verified*). **Screenshot provenance:** the Ren'Py “decompilation screenshots” described in the loader report (`LOADER_REPORT_2026-12-13.md`, “Second loader” section) are **downloaded public images** (Malwarebytes-style reporting on the Ren'Py loader family) — not the analyst's/host's own screenshots, not taken from this sample, and no image files exist in the workspace. The whole second-dropper (MSBuild/EtherHiding) narrative resting on them stays *reported-not-verified*. This is unrelated to the payload's own proven screenshot-*capture* capability (§3).
+
+### Stage 2 — the VLC side-loading loader (`libvlc.dll`, image base `0x10000000`)
+
+**Why VLC still works:** the trojan has 317 exports — **314 forwarded** to `libvlcdatutosi.libvlc_*`, plus exactly 3 real ones: `DllMain`, the hooked `libvlc_new` (the trigger), and `libvlc_audio_output_device_list_release`. (Older prose says "317 forwarding" — that phrasing is retracted; see §7.) It even embeds genuine-looking VLC 3.0.21 version metadata. Only the missing Authenticode signature gives it away.
+
+**Trigger & gates:** PE entry `0x100965a0` (`DLL_PROCESS_ATTACH`) → `0x10096430` → trigger wrapper **`0x100542ee`**, guarded by once-latch `0x102e2178` (runs once per process, synchronously on the thread calling `libvlc_new`). Environment gate `0x10015e4a` checks host = `vlc.exe`, working directory and username (assembled from fragments). Activation gates at `0x1005a735 / 0x1005a979 / 0x1005abe0` select activation and check the `VirtualProtect` / `LoadLibraryA` resolution slots. In the final emulated run the gates passed *naturally* — the disclosed harness forcing was elsewhere (`[GATE-A]` plaintext injection, `[RESOLVE-FIX]` stubs) `[E]`.
+
+**Strings & API resolution:** ~336 lazy "getter" functions decode fragments from `.rdata` (537/602 sites decoded offline; the rest need runtime pointer arguments). APIs are resolved by a **custom export resolver `0x10088bcd`** instead of the normal loader, plus **Heaven's Gate** direct syscalls: `push 0x33/retf` into 64-bit mode, door pointer via `fs:[0xC0] → 0x7FFE0300`, SSN routing `(len(name)*7 + 0x11) & 0xff`. ntdll stub shape is validated first (`0x100163f2`), so an inline hook is detected. The loader also flips its own `.rdata` writable (`NtProtectVirtualMemory`, `+0xa7000`, `PAGE_READONLY → PAGE_READWRITE`) `[E]`. (Payload-side counterpart, Dec-17 annotations: gate stubs at `0x46e72a`/`0x46e771` read `TEB32+0x30`/`+0xC0`, verified against the `wow64cpu.dll` range before use — a `WOW32Reserved`-redirection check.)
+
+**Config:** AES-256-GCM (`0x10080d20`, key `d94a2ad2…66a68`, layout `nonce‖tag‖ciphertext`). Four blobs (5,300 / 458 / 380 / 84 B) all authenticate; after use the config is **re-encrypted with a fresh nonce**. A custom varint/type-stream deserializer (`0x10081ee5`, ~21.7 KB extent, 4 callers, generic vector allocator `0x100846f5` at ~250 sites) turns blob A (the environment/anti-VM matrix: module watchlist, `C:\Zooec4` marker, PCI/firmware/timing/debug checks) into `0xC0`-byte work-item templates. A clean run yields **8 deserializer calls → 2 work items** (the old "24 items" figure was an append-mode dump artifact — retracted). Dec-16 deep-dive: token boundaries validate by exact end-alignment on all 4 blobs (A 1,863 fields/49×`0x3f`, B 39, C 158/6, D 143/4); type `0x3f` is an **interned-identifier registry** (8-byte `{identifier,length}` dictionary linear-searched/inserted before its handler `0x100823c4`, rolling-hash fold `×0xc541c061`) — mechanism identified, tag *semantics* still unknown, and no string/path/domain/process name exists in any plaintext `[S]`.
+
+**Payload unpack & injection:** 48 chunks at `0x100ae888` (total `0xaca00` B) decode through a 5-stage pipeline (§4) into the 707,072-byte PE32. Decoding is **bound to the genuine `libvlcdatutosi.dll`** — swap that DLL and the payload turns to garbage. The result is **manual-mapped** into `vlc.exe` (recorded at `0x4032e160`; the exact base is heap-layout dependent, `0x40330fe0` in calibrated runs) — `NtAllocateVirtualMemory → write → protect → execute`, no payload file ever touches disk.
+
+### Stage 3 — the Rust stealer (707,072 B PE32, link base `0x400000`, disguised as `RtkAudioService.exe`)
+
+The body is hostile to naive tooling: **header wiped** (`TimeDateStamp=0`, no Rich header, no imports/exports/TLS/debug/IAT — APIs resolved at runtime), decoy entry point `0xce4e261d` far outside the image, Realtek version info + decoy audio log strings in `.data`. Native calls go through its own Hell's Gate wrappers (`0x451xxx`: **all 56 SSN slots named** Dec-16 — 49 by per-helper hash oracle + 7 by full init-chain inversion against a real ntdll stub table: `NtClose`, `NtDeviceIoControlFile`, `NtCreateSection`, `NtGetContextThread`, `NtCancelSynchronousIoFile`, `NtWriteVirtualMemory` (0 callers), `NtQueryInformationToken`; one slot identity is disputed by the Dec-17 log, see §6) and a native slot table at `0x4cf000` (11 identities resolved, e.g. `CreateProcessW`, `CreatePipe`, `WriteFile`, `CreateThread`).
+
+#### Payload metadata — the Realtek disguise (`RtkAudioService.exe`) and build `4.6.7-alpha1`
+
+There are **two different disguises** in this chain — don't confuse them: the *loader* (`libvlc.dll`) borrows genuine **VLC 3.0.21** metadata, while the *payload body* carries a complete **Realtek** identity in its `.rsrc` (the only data directories present are Resource `0xd0000/0x840` and BaseReloc — everything else wiped) `[S]` (`pe_parse.json`, `ep_resolution.md`):
+
+| VERSIONINFO field (UTF-16, `.rsrc`) | Value | File offset |
+|---|---|---|
+| `CompanyName` | `Realtek Semiconductor Corp.` | `0xa6f50` |
+| `FileDescription` | `Realtek HD Audio Manager` | `0xa6fb0` |
+| `FileVersion` / `ProductVersion` | `10.0.22631.4993` | `0xa7004` / `0xa71d8` |
+| `InternalName` / `OriginalFilename` | `RtkAudioService.exe` | `0xa7044` / `0xa7120` |
+| `ProductName` | `Realtek High Definition Audio Driver` | `0xa7168` |
+| `LegalCopyright` | `Realtek Semiconductor Corp.. All rights reserved.` *(double dot as stored)* | `0xa7092` |
+| `Translation` | `040904B0` (en-US) | `0xa721e` |
+| Manifest | `Realtek.Audio.RtkAudioService`, `asInvoker`, "Realtek HD Audio Background Service", Win7–Win11 supportedOS GUIDs | `0xa6b49` / `0xa6bb3` |
+
+Header facts an analyst can verify without any strings: PE32 **EXE** (not DLL), i386, GUI subsystem, `ImageBase 0x400000`, `SizeOfImage 0xd7000`, 5 sections (`.text 0x1000`, `.rdata 0x6f000`, `.data 0x8f000`, `.rsrc 0xd0000`, `.reloc 0xd1000`), `DllCharacteristics 0x8140` (ASLR+NX+terminal-server-aware), checksum `0xb536d`, 1 MB heap/stack reserve, no overlay, decoy EP `0xce4e261d` at file offset `0xe8` `[S]`.
+
+Around that identity sit **plaintext decoys planted for string-dumpers**: `.data` audio-service logs (`Initializing audio subsystem...` @file `0x8e01c`, `Default device: Speakers (Realtek)` @`0x8e07d`, `Sample rate: 48000 Hz` @`0x8e0a0`, `Audio engine started successfully`, `Spatial audio: Windows Sonic`) and a large XOR-`0x20`/plaintext Realtek audio vocabulary in `.rdata` (VA `0x488200–0x489a00`: `Realtek HD Audio Manager`, `Audio driver version 6.0.9492.1`, `Microphone Array Processing`, …). **None of that is capability** — e.g. `Microphone Array Processing` is decoy vocabulary, not microphone capture. Detection value is inverted: a `RtkAudioService.exe` version block in a manually-mapped, import-less PE inside `vlc.exe` is itself the tell (YARA: `Stealer_body_RtkAudioService_embedded`).
+
+**Build string `4.6.7-alpha1`** is the operator/build version embedded in the payload's telemetry serializers (`0x436980`, `0x456f00–0x457f00`; field tokens `hi`, `lu`, `WORKGROUP`, arch labels `x64`/`x32` @`0x456bc6/0x456c01`) `[S]`:
+
+| Call site | Helper | Blob VA | Seed | String |
+|---|---|---|---|---|
+| `0x436baa` | `0x4391cc` | `0x485edc` | `0xe4a3694f` | `4.6.7-alpha1` |
+| `0x456d8e` | `0x457a95` | `0x48bb40` | `0xe4a3694f` | `4.6.7-alpha1` |
+| `0x45778d` | `0x457a95` | `0x48c100` | `0xe4a3694f` | `4.6.7-alpha1` |
+
+It is **telemetry-only**: no comparison, gate or feature branch on it was found (FACTS P-13) — quote it as "build string present", never as a version check. For attribution it matters: `4.6.7-alpha1` distinguishes this **Rust** build from the C++ Amatera 4.0.2 / 4.3.3-alpha1 builds in vendor research (and the same string was reported in an external fake-GTA-VI campaign — corroborating cluster context, not proof of the same build; hashes differ per build).
+
+## 3. What it steals (capabilities)
+
+| Area | What the artifacts show | Status |
+|---|---|---|
+| **Chromium** | `Login Data` (+ For Account), `Web Data`, `History`, `Cookies`/`Network\Cookies` + `-wal/-shm/-journal`, `Local State` (`encrypted_key` packaged **still encrypted** as `localstate.key` — no on-host App-Bound decryption), profiles, extension IndexedDB/Local Storage/Sync data copied wholesale | Confirmed `[S]` |
+| **Firefox** | `logins.json`, `key4.db`, `key3.db`, `cert9.db`, `cookies.sqlite`, `places.sqlite`, `formhistory.sqlite`, `profiles.ini`; `prefs.js` → extension UUIDs → `moz-extension+++…\idb` staged whole. **Headless Firefox launch** (`-headless -no`, Dec-17 Ghidra) reads locked DBs — see §6 | Confirmed `[S]` |
+| **Messaging / web sessions — Discord, Telegram Web, WhatsApp Web** | **Session theft via the browser, `[~]` partial:** Chromium `Local Storage\leveldb\` + `IndexedDB\chrome-extension_*` + `Sync Extension Settings`/`Ext` and `Cookies`/`Network\Cookies` are copied **wholesale** (`\Local Storage\leveldb\` @`0x417aa1`, `\IndexedDB\chrome-extension_` @`0x417941`; Dec-17: `FUN_004103c5` `leveldb\` staging, called from Chromium orchestrator `FUN_004101d8`), and Firefox `moz-extension+++…\idb` is staged whole — so a logged-in **Discord web** token/session in LevelDB/IndexedDB/cookies, and likewise Telegram Web / WhatsApp Web sessions, are captured if present (checklist 4.04/4.06 `[~]`, 1.03 session theft `[x]`). **Boundary (verified):** there is *no* desktop-messenger capability — no `Discord`/`Telegram`/`tdata`/`%APPDATA%\Discord` string or path, no dedicated token parser, no Signal/WhatsApp-desktop targeting in the 361-string inventory, the Dec-17 sweeps, or the negative scan (`N-discord-telegram`). Correct wording: *"web-messenger sessions stolen generically with browser storage; desktop apps not targeted."* | Partial `[S]` |
+| **Autofill / payment / password-manager surface** | `Web Data` + Firefox `formhistory.sqlite` collected `[x]` (autofill/form data, checklist 1.05/1.11) — stored cards/payment data inside `Web Data` are therefore taken **wholesale** `[~]` (1.10/2.10/2.11: no card/payment parser or decryption evidenced; Chromium card data needs the browser's own key handling, see `localstate.key` note above). Built-in browser password stores `[x]`; dedicated password managers (KeePass/1Password/Bitwarden/LastPass) **not** targeted `[~]` 3.01. OAuth/API-key material: Cursor tokens `[x]` (3.10/3.14), otherwise only opportunistically via collected env/config files — no API-key-specific parser `[~]` 3.11/7.04 | Confirmed collection / partial exploitation `[S]` |
+| **Cursor / VS Code** | Hand-rolled SQLite b-tree reader walks `state.vscdb` `ItemTable`; `accessToken`/`refreshToken` → `tokens.txt` | Confirmed `[S]` |
+| **Steam** | `InstallPath` registry → `loginusers.vdf`, `local.vdf`, `config` → `o/41/tokens.txt` | Confirmed `[S]` |
+| **Crypto seeds** | Complete **BIP39** English wordlist (2,048 words, XOR `0xA7`) embedded; 11-bit word indices assemble 12–24-word mnemonics (dictionary+count validation, **no checksum step**); buckets `g/extension/seeds`, `seeds_unverified`, `passwords` | Confirmed `[S]` |
+| **File grabber** | NT directory walker (`0x411794`) + exclusion list (99 documented; 43 tokens recovered Dec-17 — §6). Everything not excluded is fair game | Partial `[S]` |
+| **Screenshots** | Full GDI capture (`BitBlt` `SRCCOPY\|CAPTUREBLT`, fallback `SRCCOPY`) → BMP (`GetDIBits`) or JPEG (GDI+, encoder CLSID `557cf401-…`) → `g/screen/screen.bmp/.jpg` in ZIP. Trigger/task-ID unresolved | Confirmed mechanism `[S]` |
+| **Host identity** | `MachineGuid` (+ `FallbackGUID`), CPU/OS registry paths, `Domain`, env vars, OS-version ladder (Win7→Server 2025), 16-char victim-ID generator (FNV-1a over `COMPUTERNAME/USERDOMAIN/USERNAME/USERPROFILE`, Dec-17) | Confirmed `[S]` |
+| **Staging** | In-memory ZIP builder (`0x454d50` add / `0x4550b8` finalize) — nothing written to disk | Confirmed `[S]` |
+| **Launchers** | Dispatcher `0x4209a0`: `'1'` process executor · `'2'` `conhost.exe --headless` · `'3'` `SysWOW64\rundll32.exe <dll>,#1` · `'4'` PowerShell `-File`/`-Command` (`-NoProfile -NonInteractive -ExecutionPolicy Bypass`, base64→`[scriptblock]::Create`) · `'5'` unhandled · `'6'` `msiexec /i <msi> /qn /norestart`. Plus a create-suspended **`SysWOW64\dllhost.exe` + APC injector** (`0x420630`: anonymous RWX section → map into child `PAGE_EXECUTE_READ` → `NtQueueApcThread` → `NtResumeThread`). **Trigger/blob source (Dec-16):** reached via `0x4487a3 → 0x44ac11 → 0x421516 → 0x420630` (caller `0x421c4a`); the caller caches `typekit.net` (`[0x4c48f0]`), parses a host, then calls flattened VM `0x466476`, whose returned `(buffer,size)` becomes the injected blob — i.e. the payload is **produced at runtime by the network layer, consistent with a C2-delivered final stage** (VM arg: port `443` if arg3==2 else `80`; first dispatch hands off to connection-init `0x40ad36`/AFD-create; content unproven) | Confirmed `[S]` |
+| **Networking** | **Raw AFD sockets** (`\Device\Afd\Endpoint` via `NtCreateFile`, **no `ws2_32`**) → DoH to literal public resolvers → Schannel TLS (`sspicli`/`bcryptprimitives`, "Microsoft Unified Security Protocol Provider"; full local SSPI table `0x4706f0–0x470760`: AcquireCredentialsHandleA/InitializeSecurityContextA/FreeCredentialsHandle/DeleteSecurityContext/FreeContextBuffer/DecryptMessage/EncryptMessage/QueryContextAttributesA, once-lock `0x4ab2dc`) → bare `GET /` check-in (no User-Agent) → chunked/`Content-Length` upload rings. **Dual channels:** A = bulk ZIP exfil (socket `[0x4c4c90]`, 0x400-entry ring `0x4c4cf0`); B = task/control spine (socket `[0x4caa44]`, 8-slot ring `0x4caa54`, thread `0x44d218`) — domain→channel attribution adjacency only (llm/SSPI → task path → B), unproven | Mechanism confirmed `[S]/[E]` |
+| **Anti-analysis** | PCI enum, firmware tables, `NtQuery*`, thread-hide, Dr-register checks (incl. self-thread `Dr3/Dr7` + VEH at `0x42046f`), `sgdt` GDT probe (`0x436981`), timing trio, `C:\Zooec4` marker, SSN-stub integrity, case-variant module probing, **clean-image entropy sampling** (hash%5 picks one of `ntdll/kernel32/user32/segoeui.ttf/notepad.exe` under `\??\C:\Windows\`, reads `0x40` B, hashes into session-key state — read-only, *not* hollowing), parity-gated decoy maze (`int 0x29` fast-fails), anti-tamper return-address poisoning (Dec-17) | Confirmed `[S]/[E]` |
+
+**Other partial/generic surface (checklist `[~]` items — collected wholesale, not parsed per-target):** download history inside collected `History` (1.08), browser sync-extension settings only (1.16), network config via `Tcpip\Parameters` + `iphlpapi`/`dnsapi` module strings with no evidenced `GetAdaptersInfo` (5.11), system language via `NtQueryInstallUILanguage`/`NtQueryDefaultLocale` with values passed onward but no exfil proven (5.13), running-process *names* (`csrss/services/smss`, Dec-17 `lsass.exe` compare in `FUN_0043fa5c`) with no evidenced enumeration call (5.18), documents/config/dev files via the recursive grabber with no Desktop/Downloads/Documents *path* logic in the 361-string inventory (6.01/6.05/6.07 — Dec-17 sweep did recover a `\Documents` string; targeting unproven), and 64-bit *environment* support via Heaven's Gate while every committed PE is still PE32 (8.02). Rule of thumb for all of these: **collection confirmed, dedicated exploitation not proven** — say so explicitly. **Checklist negatives worth stating plainly (Dec-16, 73 items):** no Bookmarks file (1.07), no Chromium *Sessions* database (1.14 — sessions come via cookies/LevelDB), no GPU query (5.08), no installed-software/AV-product enumeration (5.09/5.10), no local-IP API (5.12), no email/FTP/SSH/VPN/RDP/Git/cloud-sync/container/enterprise credential targeting (3.03–3.07, 6.08–6.12, 7.02–7.11), browser profiles are read-only (11.19), no browser-*process* access (11.04, files only), no AMSI/ETW/firewall bypass proven (9.06/9.12). All negatives are bounded by decode coverage (361 accessor strings + Dec-16 mega-sweep over 176 helper sites; runtime-assembled/config-delivered strings could still hide targets).
+
+**Explicitly NOT evidenced in this variant** (evidence-bounded negatives — absence in artifacts, not proof forever): *desktop* Discord/Telegram/Signal/WhatsApp token parsers *(web sessions are captured generically — see table above; no `%APPDATA%\Discord`, `tdata`, or messenger path/string exists)*, named wallet apps *(no wallet parser/extension ID; BIP39 seed phrases + wholesale extension storage are the wallet capability)*, on-host Chromium **App-Bound decryption**, clipboard theft, keylogging, webcam/mic, UAC bypass *(manifest is `asInvoker`; `NtOpenProcessToken` stub has no caller and `NtAdjustPrivilegesToken` is absent — note `NtQueryInformationToken` **is** resolved with 5 read-only call sites (TokenUser/TokenStatistics), correcting the ticklist's stale "not resolved")*, reverse shell, ransomware, LSASS/SAM dumping *(the `lsass.exe` string is a process-name compare, no dump API)*, process hollowing, network-share discovery, persistence of any kind, and a 64-bit browser module *(zero PE32+ headers; external reports describe one in other builds)*. Full per-claim table: [`docs/CAPABILITY_REPORT.md`](docs/CAPABILITY_REPORT.md) §8 and [`evidence/capability_negative_scan.json`](evidence/capability_negative_scan.json).
+
+**Inbound tasking — honest verdict:** the dispatcher (`0x40d800`, modes 0–8 by *call-site* byte) and launchers exist, and a 32-opcode VM table was decoded statically — but the observed response channel (`r.]<base64>)0(`) is a **wipe-only extractor**: decoded bytes are zeroed and freed without ever reaching code. No server-controlled field reaches the task dispatcher in this build; VM handler identities/grammar are runtime-populated and remain **unknown**. The payload *can* run commands; proof that a server can task it is **not** established.
+
+---
+
+## 4. How the obfuscation was bypassed
+
+Every layer was defeated **offline** — rebuilt from hex dumps, emulated in Unicorn with stubbed APIs, or reimplemented in Python and byte-verified. No execution, no live network.
+
+| # | Layer hiding the payload | How it was beaten |
+|---|---|---|
+| 0 | Samples shipped only as hex dumps | Rebuilt byte-exact with `hexdump_rebuild.py`; every SHA-256 verified against recorded hashes before touching anything |
+| 1 | Fragment string getters (state machines turning a magic into a pointer) | **Static decode, no execution:** signature `89 C8 B9 <imm32> 31 F6` finds 420 getters; per-site operand extraction (nearest `lea ecx` anchor + `mov [scratch],imm` magic) + pure getter emulation. **537/602 sites** resolved — validated by the pointer landing in `.rdata` |
+| 2 | Custom API resolver; only `LoadLibraryA` hidden by hash | Resolver at `0x10088bcd` classified by tag word (name-compare / hash / ordinal). Hash cracked: CRC-style, init `0xf38e2509`, poly `0xde31b805`, test `h(name)^K == 0xffffffff`. Brute-forcing K against a 1,285-name dictionary gives **exactly one hit: `LoadLibraryA`** (`K = 0xd1ada724`) |
+| 3 | AES-256-GCM config (a previous attempt used an AES-128 half-key and failed) | Full 32-byte key recovered from runtime buffers (`0x102e17a0/b0`); AES-NI expansion located; **`cryptography` AESGCM decrypt tag-verifies all 4 blobs**. Key: `d94a2ad215e42d7562c0b62faca8aae0025abd71887a0dd8630a15180cc66a68` |
+| 4 | Second config layer: 91-chunk rolling-hash gate + per-byte transform (`0x100834da`) | Hash gate constants transcribed (`u32[91]` ends/starts/expected at `0x100ab308/750/478`) — all 91 verified offline. Transform **reimplemented in Python from disassembly and verified 5,300/5,300 bytes** against emulation (`transform_offline.py`) |
+| 5 | Payload pool: 48 shuffled chunks + 5-stage decode, **bound to the genuine DLL** | (1) `out[i]=ror8((raw[i]+0x60)*0xf3,5)` → (2) rolling-hash gate seeds `0x93b5f134/0x67af4957` computed over pool **and** genuine `libvlcdatutosi.dll` descriptors (anti-replacement) → (3) 8-byte-counter keystream PRNG (`A=0x65132393 B=0x6eca096b C=0x6f936943 D=0xd28f49bc E=0x8367dc5b F=0x2f88e121`) → (4) 3-round byte transform `(6,0xf8790903)(4,0x504f37e9)(3,0x9a1b1beb)`. Gates: size `0xaca00`, `MZ/PE` valid, entropy **7.9997 → 6.1028**, byte-identical to the natural-path Unicorn ground truth. Script: [`tools/emu-key-scripts/pool_decoder.py`](tools/emu-key-scripts/pool_decoder.py) |
+| 6 | Anti-emulation walls (environment matrix must pass; decoy maze fires first) | Unicorn harnesses `emu21→emu38` with **disclosed** forcing (`[GATE-A]`, `[RESOLVE-FIX]`, `[PARITY-PATCH]`, primed domains `[F]`) — every shortcut labelled in the artifacts. Dec-15 `c2sim7` proved the maze fires *before* runtime init (heap dump: slot table `0x4cf000+Δ`, `0x4c4834..40`, `0x4cafcc` all zero; trap byte re-plants itself after patching). Dec-17 emu38 proved the payload *poisons its own return addresses* (multiple checkpoints; patching one reveals the next; stub-layer audited clean) — campaign stopped, handed to live-debugging notes |
+| 7 | Payload lazy strings (8 decoder variants, PRNG-seeded) | Dec-17 Ghidra pass transcribed the whole family: `prng = FUN_00402393(seed ^ 0x4b85ecb3)`, transforms `(dw+prng)^seed`, `bswap(dw+seed)`, `(dw^prng)-seed`, … — then decoded blobs **straight from file bytes** (`tools/ghidra-scripts/decode_from_file.py`), cross-checked exact against the Unicorn-emulated 361-string inventory. Plus single-byte-XOR tables (`0x5A` schema, `0x4D` App-Bound pairs, `0xA7` BIP39, `0x20` Realtek decoys) |
+| 8 | Hell's Gate SSN slots (`eax=[ssn]^[mask]; jmp [door]`) | Each monomorphised hash copy used as its own Unicorn oracle; stub bytes validated (`0xB8…`). **All 56 slots named Dec-16** (49 oracle + 7 init-chain inversion vs a real ntdll, method validated by exact 49/49 reproduction). ⚠️ One identity conflicts: Dec-17 log calls `0x451210`=`NtDeviceIoControlFile` (slot `0x4a815c`); Dec-16 inversion calls it `NtClose` (slot `0x4a807c`, 201 callers) with `0x451772`=`NtDeviceIoControlFile` — treat `0x451210` as **disputed**, favour Dec-16 method, see §6 |
+| 9 | C2 traffic (TLS + DoH, per-run keys) | Request plaintext captured at the SSPI boundary in emulation: 175-byte DoH `POST /dns-query`, 64-byte `GET /`. **Caveat:** domains in those captures were *primed input* `[F]` — mechanism confirmed, live endpoint not. Per-run keys derive from volatile `KUSER_SHARED_DATA [0x7ffe0330]` and regenerate every run, so traffic crypto can't be reproduced statically |
+
+**Reproduce it yourself (safely):** restore hash-verified local copies from the hex dumps in the original `exe-bytes` repo (`restore_local_inputs.py` — writes *live binaries*, isolated VM only), then run the pure-offline decoders in [`tools/`](tools/). Step-by-step in [`TUTORIAL.txt`](TUTORIAL.txt).
+
+---
+
+## 5. IOCs
+
+Defanged where they are domains. Grades matter: `[F]` values must **never** be treated as live infrastructure.
+
+### Files
+
+| Indicator | Value |
+|---|---|
+| Trojan `libvlc.dll` SHA-256 | `5073d174752669b60a5b01d5653ab2736eaf1a66776d399c74448399ac5fa7af` (MD5 `05a098ef80d3cf66e3b49b9d5b4540b7`) |
+| Decoded stealer PE32 SHA-256 | `df9a5f17615a39dedfc4d596f7ac18e5ee100c94d71d8391e1e20c9ed9204992` (707,072 B) |
+| Genuine `vlc.exe` / `libvlc.dll` / `libvlccore.dll` SHA-256 | `4cc729b5…925b2` · `4fe0bcff…2a10c` · `d55b5194…33107` (full values in `detection/`) |
+
+### Network
+
+| Indicator | Provenance | Grade |
+|---|---|---|
+| `llm[.]irongatepfs[.]cc` | Decoded string `[blob 0x489c00; call 0x448f43; seed 0xec6bdaf7]`, stored `[0x4ca958]`, used in SSPI bootstrap (`0x448f1c/4b`) | `[S]` seed — no URL/port known |
+| `audit[.]zenlinkrtu[.]cc`, `typekit[.]net` | Decoded statically in the endpoint table (`0x4c4b30–58`, Dec-14 slices); Dec-16 wiring: audit = default active host `[0x4c4b20]` (thunk `0x434498` ← `0x449246`, unless caller host validates), typekit = host-parser fallback (`0x433c7a` ← `0x448f81`) + injector-VM argument — but the *captured* `Host`/QNAME values were primed input (`PRIME_DOMAIN` control) | `[S]` decoded strings, roles `[~]`; `[F]` in captures — **not** confirmed live endpoints, channel attribution unproven |
+| `emac-node10[.]inapi[.]click` | Stage-1 MAC beacon (incident account / listing) | Reported, not in binaries |
+| `8.8.8.8`, `8.8.4.4` (`Host: dns.google`) · `1.1.1.1`, `1.0.0.1` (`Host: cloudflare-dns.com`) | Direct-IP `POST /dns-query` (`application/dns-message`), no User-Agent, from a non-browser process | `[E]` mechanism |
+| Bare check-in `GET /` + `Host` + `Connection: close`, no User-Agent | Captured 64 B at SSPI boundary | `[E]` format / `[F]` Host value |
+
+Machine-readable provenance for every string: [`evidence/payload_iocs.json`](evidence/payload_iocs.json).
+
+### Host / artefact markers
+
+- Bundle beside the host: unsigned `libvlc.dll` + `libvlcdatutosi.dll` next to signed `vlc.exe` (317 exports, RVA `0x2d95a0`); loader triggers `0x100542ee`, latch `0x102e2178`, `.rdata` unlock `+0xa7000`.
+- Drop dir `%TEMP%\tmp-<5 digits>-<12 chars>\`; files carry `:Zone.Identifier` with `ZoneId=0`.
+- Marker probe `C:\Zooec4` / `ZOOEC4`; staging names `tokens.txt`, `\uuid.txt`, `localstate.key`, `g/screen/screen.bmp|jpg`, `g/extension/{seeds,seeds_unverified,passwords}`, `o/41/tokens.txt`.
+- Keys: config AES-256-GCM `d94a2ad2…66a68`; Stage-1 rolling-XOR `81034149cd6f48c8821340204f92766e`.
+- Resolver constants (YARA anchors): init `0xf38e2509`, poly `0xde31b805`, `K=0xd1ada724`, pool mixers `0x65132393…0x2f88e121`, decoy EP `0xce4e261d`.
+- Defender names: **`Trojan:Win32/Kepavll!rfn`** — detected by targeted on-demand scan of the rebuilt loader on the analysis host (2026-12-16 SOC hunt); `Trojan:Win64/AcrStealer.BB!MTB` appears only in the incident account and was **not** found in that host's Defender log.
+
+### NOT IOCs (common traps)
+
+Per-run session keys (`0x4ca924…`, seeded from `[0x7ffe0330]`), decoy PRNG seed (`9c8c1aec…` @ `0x403c0860`), manual-map base (heap-dependent), capture port `4096` (harness artifact), and the `0x20` Realtek decoy vocabulary (`Microphone Array Processing`, `RECOVER`, …) are **volatile or decoy** — do not hunt on them.
+
+### Detection (summary — details in [`docs/DEFENSE.md`](docs/DEFENSE.md))
+
+- **D1** VLC-family process → public DoH resolvers on 443 · **D2** unsigned `libvlc.dll` beside `libvlcdatutosi.dll` · **D3** raw `\Device\Afd\Endpoint` creation by a non-browser (EDR) · **D4** bare `GET /`, no User-Agent (needs TLS breakup).
+- YARA: 4 rules in [`detection/vlc_stealer.yar`](detection/vlc_stealer.yar) (loader resolver constants, pool keystream mixers, embedded-body disguise/EP, config-blob keys) — validated against the trojan, clean on genuine VLC 3.0.21.
+
+**If you find a match:** isolate the host, preserve memory/EDR telemetry, rebuild rather than clean, and rotate browser/Microsoft/Google/Steam/Discord/Cursor/API/wallet credentials **from a clean device**.
+
+---
+
+## 6. What changed on Dec 17 (Ghidra session) — read the older reports with these corrections
+
+The Dec-17 static-decompilation pass (`docs/CAPABILITY_LOG_2026-12-17_GHIDRA.md`, the newest document) **strengthens and partly overturns** the Dec 13–15 synthesis. It has not yet been merged back into `CAPABILITY_REPORT.md`/`FACTS.md`:
+
+| Older claim | Dec-17 evidence | Watch out |
+|---|---|---|
+| "`--headless` is not a browser; no headless Chrome/Edge" | Firefox **is** launched headless (`" -headless -no"`, `FUN_004301d6`) to read locked profile DBs. Chrome/Edge headless still unevidenced | Say "headless Firefox", not "no headless browser" |
+| Chromium profiles stop at `Profile 18`; "no vendor string in image" | Sweep v2/v3 (decoder-aware, zero-terminated) recovers `Profile 19`, `Profile 20`, and `opera.exe` as an embedded vendor string | Bound is now "up to 20"; earlier FACTS entries are stale |
+| "ABE bypass not evidenced" | ABE **pattern machinery exists** (`FUN_0042a95f` builds the 20-byte Remus/Lumma signature, mask `0xEFF87`); algorithm reproduced on *fake* data (`abe_scan_demo_log.txt`). Dec-17 WOW64 notes additionally annotate runtime-built 24-byte x64 trampolines (RW/RX section-mapped; `NtRead/WriteVirtualMemory`, `NtAllocateVirtualMemory`, `NtMapViewOfSection`, `NtSetIoCompletion`) — but no stored template/gadget in the image (fields written individually at runtime; the same day's log argues the transition itself lives in WOW64 system code). Browser-side execution still unproven either way | "Pattern + trampoline scaffolding present, execution unproven" — neither old claim |
+| Ticklist: "no splitmix64 match" | splitmix64 constants (`0x7f4a7c15`, `0x9e3779b9`) **are** present — decoder "anti-tamper churn" is splitmix64-style key mixing | Mechanism is analogous to Gen Digital's description |
+| "`MachineGuid` value read? unknown" | `FUN_0040f9dc` builds path **and** value name (+ `FallbackGUID`), reads via native syscalls | Answered: yes |
+| `0x451210` identity | ⚠️ **CONFLICT:** Dec-16 init-chain inversion (46M-instruction micro-emulation vs real ntdll, 49/49 exact reproduction) names all 56 slots incl. `0x451210`=`NtClose` (`0x4a807c`, 201 callers) and `0x451772`=`NtDeviceIoControlFile`; Dec-17 log instead names `0x451210`=`NtDeviceIoControlFile` (`0x4a815c` — a different slot). `ssn_map.json` itself is internally stale (header says 56/56, conclusion field still says 9/11) | Cite as disputed; favour Dec-16 method pending re-adjudication |
+| 99-token exclusion list confirmed | Only **43 tokens** recovered (`0x411e00–0x413800`); next region empty | 99 = documented count, recovery incomplete |
+| (new) | Victim-ID generator, Chromium launch flags feeding the BIP39 pipeline (`FUN_004163b9` type-4 → `FUN_00415843`), OS-name ladder, `lsass.exe` process-name compare (no dumping APIs) | Dec-17 only — see the log |
+| (new) emu38 patch campaign | Multiple return-address poisonings (`FUN_0044d59c` RET→stack; second site `FUN_0040f9dc` epilogue @`0x40fce4` RET→`0x18`); `OFFRAILS` guard added; stub audit clean (0 unknown stubs/argc faults) → harness exonerated, campaign stopped as whack-a-mole | Dec-17 (`emu38_lastcall.py` = emu38 +80 lines) |
+| (new) Geofencing? | **No Ukraine/keyboard geofence** in this build (`GetKeyboardLayout` inventory-only, `evidenced:false`; no `ukraine`/`keyboard` strings — that check belongs to the C++ 4.0.2 build). Locale *is* queried: `FUN_00425148` calls `NtQueryInstallUILanguage` + `NtQueryDefaultLocale`, no country comparison in-function | Dec-17 |
+| (new) Dec-17 string recoveries | Whole-code sweep (75 helpers, 196 strings): HTTP vocabulary beyond the old set (`PUT/TRACE/OPTIONS/CONNECT`, `User-Agent`, `keep-alive`, `gzip`, `no-cache`), `win32u.dll`/`sspicli.dll` resolution, `MachineUserConfigStore`, `leveldb\`, `\Documents`, `.cmd`/`.dll` tokens — plus the `lsass.exe` matcher (`FUN_0043fa5c`) and `Tcpip\Parameters`+`Domain` builder (`FUN_0040f793`) | Dec-17; inventory-tier until adjudicated |
+
+## 7. Corrections & retracted claims (so you don't repeat them)
+
+317 exports **forwarding** → 317 total, **314 forwarded + 3 real** · payload EP `0xce8e261d` (typo in two docs) → **`0xce4e261d`** · "24 work items" → **2** (append-mode artifact) · IAT "94 slots" → **91 in the map** · YARA "2 rules" → **4** · `LOCK` is Chrome's profile lock *file*, not a mutex · "strings assembled lazily in workers" → **retracted** (workers are big-int kernels) · DllMain-detach "activation edge" → benign Rust TLS cleanup · sensitive-API count 556 → **560**. The audit trail lives in [`docs/FACTS.md`](docs/FACTS.md) (*Disproven / retracted*) and [`docs/CONSOLIDATION_STATUS.md`](docs/CONSOLIDATION_STATUS.md).
+
+**Host-scope correction (SOC hunt, 2026-12-16):** the "unrecoverable host, wipe it" advice in the early incident account applies to the **VM execution environment**. On the physical analysis host there was **no execution evidence** (no Prefetch/BAM entries for the chain); the danger there was a byte-identical rebuilt loader sitting unscanned for 57 minutes (Defender coverage gap, since deleted). Don't conflate the two scopes — see `TUTORIAL.txt` §2 for why the SOC report itself is not in this folder.
+
+## 8. Unknowns & open conflicts
+
+Live C2 URL/port/path and campaign ID · domain primary/fallback/exfil roles (wiring mapped Dec-16, channel attribution unproven) · VM record grammar & handler identities · whether inbound tasking exists server-side · upload request capture & volume · screenshot task trigger · remaining `0x4cf000` slot identities beyond the 11 resolved (the `0x451xxx` SSN slots, by contrast, are fully named Dec-16) · `0x3f` tag *semantics* (interned-dictionary mechanism identified Dec-16) · injected-blob content from VM `0x466476` · 64-bit browser module (absent here, claimed externally) · family name · **CONFLICTS:** (1) `0x451210` identity NtClose-vs-NtDeviceIoControlFile (§6); (2) CLM-0573/0582/0624/0873 — narrowed Dec-16 (stub-level tracing finds exactly one `NtCreateThreadEx` caller at `0x43b2ab`) but the 11-argument push-count search still disputes the shape; cite with that caveat. The consolidation audit (`FACTS.md`/`claim_ledger.json`) stopped at Batch 49 with **162 of 393 units still todo** — Dec-16/17 documents are not yet adjudicated into FACTS, which is why this README tracks them separately.
+
+## 9. Document map & chronology
+
+| Date (internal) | Document (this folder `docs/`) | Role |
+|---|---|---|
+| 2026-12-13 | `FULL_TECHNICAL_REPORT.md` (exe-bytes `README.md` Parts I–IV) + `LOADER_REPORT_2026-12-13.md` | First full synthesis; incident account (Part I) vs artifact-verified parts |
+| 2026-12-14 | *(Part V in FULL_TECHNICAL_REPORT)*, P1/P2 status files in original `emu/` | 361-string expansion, C2 capture, dispatch mapping |
+| 2026-12-15 | `CAPABILITY_REPORT.md`, `MALWARE_BEHAVIOR_REPORT.md`, `DEFENSE.md` | Capability catalogue (49), behaviour inventory, detections D1–D4 |
+| 2026-12-16 | `AMATERA_CAPABILITY_TICKLIST.md`, `AMATERA_COVERAGE_CHECKLIST.txt`, `AMATERA_TRIAGE_LOG.txt` | Vendor cross-check; screenshot **resolved**; UAC **ruled out**; all-56 SSN naming; dllhost trigger/blob chain; domain wiring; `0x3f` interned dictionary; checklist re-audited 67/29/73/1 |
+| 2026-12-16 | `FACTS.md` + `CONSOLIDATION_STATUS.md` | Claim-by-claim audit (900+ ledger entries) — **incomplete, 162 units remain** |
+| 2026-12-17 | `CAPABILITY_LOG_2026-12-17_GHIDRA.md` + `AMATERA_COVERAGE_GHIDRA_ADDENDUM.md` | Newest: Ghidra decompilation corrections (§6 above) |
+
+Filesystem mtimes in the original workspace are unreliable (a Dec-16 clone stamped everything at once) — trust the internal dates.
+
+## 10. Handling & reproducibility
+
+1. **Never execute** any sample-derived file. Work in an isolated VM, network black-holed; treat hex dumps and `pool_decoded.bin` rebuilds as live malware.
+2. Restore local inputs hash-verified (`tools/emu-key-scripts/restore_local_inputs.py`, isolated VM only) or rebuild from the hex dumps kept in the original `exe-bytes` repo — **neither the dumps' rebuilds nor any PE belongs on GitHub**.
+3. Pure-offline verifications you *can* run anywhere: `pool_decoder.py`, `transform_offline.py`, `crack_hash.py`, `step3_hash_validate.py`, YARA against genuine VLC files.
+4. Evidence grades (`[S]/[E]/[F]/[U]`) are preserved per claim throughout the linked docs. Full file-by-file guide — including exactly what to upload and what to keep local — in [`TUTORIAL.txt`](TUTORIAL.txt).

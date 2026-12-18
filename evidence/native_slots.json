@@ -1,0 +1,341 @@
+{
+ "date": "2026-12-14",
+ "method": "Black-box replay of 0x407f70 from a validated snapshot: name pointer in ecx, length 0x100 in edx, stack args (d1,d2,d3,seed,count). Candidate corpus = 2685 export names (ntdll corpus + kernel32 list + identifier literals from emu37 + explicit SSPI names). A struct resolves when the replayed hash equals its dword0.",
+ "validation": {
+  "original_name": "DbgUiWaitStateChange",
+  "live_hash": "0xb11926f1",
+  "replay_hash": "0xb11926f1",
+  "valid": true
+ },
+ "properties": {
+  "pe_metadata_independent": true,
+  "evidence": "Perturbing the synthetic PE ordinal base and AddressOfFunctions[50] produced the identical hash; the differential probe isolates no metadata input."
+ },
+ "slots": [
+  {
+   "slot": "0x4cf008",
+   "api": "CreateProcessW",
+   "struct_va": "0x47a8b0",
+   "seed": "0xbaac76a6",
+   "count": 3,
+   "dword0": "0x709d67cb"
+  },
+  {
+   "slot": "0x4cf00c",
+   "api": "WideCharToMultiByte",
+   "struct_va": "0x48e840",
+   "seed": "0x2bd18de2",
+   "count": 3,
+   "dword0": "0x4d346ac7"
+  },
+  {
+   "slot": "0x4cf010",
+   "api": "MultiByteToWideChar",
+   "struct_va": "0x48e830",
+   "seed": "0xf5d98a12",
+   "count": 3,
+   "dword0": "0x93b79505"
+  },
+  {
+   "slot": "0x4cf014",
+   "api": "GetOEMCP",
+   "struct_va": "0x48e850",
+   "seed": "0x54f93f67",
+   "count": 5,
+   "dword0": "0xa2103761"
+  },
+  {
+   "slot": "0x4cf018",
+   "api": "CreatePipe",
+   "struct_va": "0x48e860",
+   "seed": "0x23184638",
+   "count": 3,
+   "dword0": "0x186fb5d2"
+  },
+  {
+   "slot": "0x4cf01c",
+   "api": "SetHandleInformation",
+   "struct_va": "0x48e870",
+   "seed": "0x843c8fa5",
+   "count": 1,
+   "dword0": "0x45e0ed1f"
+  },
+  {
+   "slot": "0x4cf020",
+   "api": "WriteFile",
+   "struct_va": "0x48e880",
+   "seed": "0x368ed521",
+   "count": 4,
+   "dword0": "0xfdf9cd18"
+  },
+  {
+   "slot": "0x4cf030",
+   "api": "CreateThread",
+   "struct_va": "0x4876b0",
+   "seed": "0xc0aa7c7b",
+   "count": 3,
+   "dword0": "0xab03bc43"
+  },
+  {
+   "slot": "0x4cf034",
+   "api": "GetTickCount",
+   "struct_va": "0x489a20",
+   "seed": "0x7b9db62e",
+   "count": 3,
+   "dword0": "0x82bb4656"
+  },
+  {
+   "slot": "0x4cf038",
+   "api": "GetExitCodeProcess",
+   "struct_va": "0x479a00",
+   "seed": "0xd14fe77b",
+   "count": 0,
+   "dword0": "0x543d5c9f"
+  },
+  {
+   "slot": "0x4cf03c",
+   "api": "GetEnvironmentVariableA",
+   "struct_va": "0x48e8b0",
+   "seed": "0x29c682af",
+   "count": 1,
+   "dword0": "0xaa6a841c"
+  },
+  {
+   "slot": "SSPI call 0x4490c9",
+   "api": "AcquireCredentialsHandleA",
+   "struct_va": "0x4706f0",
+   "seed": "0x83bb9680",
+   "count": 5,
+   "dword0": "0x3d345ff8"
+  }
+ ],
+ "notes": [
+  "All twelve structs resolved to exactly one candidate name each.",
+  "This replaces the earlier structural-only slot map in browser_theft_findings.md.",
+  "0x4cf004 is a status word, not a pointer; 0x4cf024/28/2c/48/4c/50 are cached strings."
+ ],
+ "sspi_window_0x449000_0x449600": [
+  {
+   "site": "0x4490c9",
+   "api": "AcquireCredentialsHandleA",
+   "struct_va": "0x4706f0",
+   "seed": "0x83bb9680",
+   "count": 5
+  },
+  {
+   "site": "0x44920d",
+   "api": "FreeCredentialsHandle",
+   "struct_va": "0x470710",
+   "seed": "0xfe7d1d64",
+   "count": 1
+  },
+  {
+   "site": "0x4493b2",
+   "api": "GetTickCount",
+   "struct_va": "0x489a20",
+   "seed": "0x7b9db62e",
+   "count": 3
+  },
+  {
+   "site": "0x4493e1",
+   "api": "GetACP",
+   "struct_va": "0x489a30",
+   "seed": "0x264c5365",
+   "count": 4
+  },
+  {
+   "site": "0x449573",
+   "api": "GetTickCount",
+   "struct_va": "0x489a20",
+   "seed": "0x7b9db62e",
+   "count": 3
+  },
+  {
+   "site": "0x4495a2",
+   "api": "GetACP",
+   "struct_va": "0x489a30",
+   "seed": "0x264c5365",
+   "count": 4
+  }
+ ],
+ "network_cluster_0x43a000_0x44e000": [
+  {
+   "site": "0x43a37f/0x44c06d",
+   "api": "LdrLoadDll",
+   "struct_va": "0x46f060",
+   "seed": "0x7c9ee686",
+   "count": 4
+  },
+  {
+   "site": "0x43c9ad",
+   "api": "ReleaseSemaphore",
+   "struct_va": "0x487610",
+   "seed": "0x247f258e",
+   "count": 1
+  },
+  {
+   "site": "0x43ca3d/0x44d1c3",
+   "api": "RtlCreateUserThread",
+   "struct_va": "0x487620",
+   "seed": "0x396e8792",
+   "count": 0
+  },
+  {
+   "site": "0x43dca1",
+   "api": "CreateFileA",
+   "struct_va": "0x487690",
+   "seed": "0x499b1262",
+   "count": 1
+  },
+  {
+   "site": "0x44c6d8/0x44c745",
+   "api": "LocalFree",
+   "struct_va": "0x4711c0",
+   "seed": "0xa45920ec",
+   "count": 5
+  }
+ ],
+ "c2_thread_entry": {
+  "api": "RtlCreateUserThread",
+  "call_site": "0x44d1fc",
+  "start_routine": "0x44d218",
+  "parameter": "0",
+  "handle_out": "0x4caa48",
+  "suspended": "0",
+  "role": "channel-B send loop: waits on [0x4caa44] via 0x451401, drains ring 0x4caa54, sends via 0x44d42d"
+ },
+ "unresolved_network_structs": [
+  {
+   "struct_va": "0x4873f0",
+   "seed": "0xc511c6de",
+   "count": 4,
+   "site": "0x43a45f"
+  },
+  {
+   "struct_va": "0x4875f0",
+   "seed": "0x179f095f",
+   "count": 2,
+   "site": "0x43c8b6"
+  },
+  {
+   "struct_va": "0x487600",
+   "seed": "0xa5b81296",
+   "count": 5,
+   "site": "0x43c93a"
+  }
+ ],
+ "global_sweep_additional": [
+  {
+   "site": "0x40b0f7",
+   "api": "DeleteSecurityContext",
+   "struct_va": "0x470720",
+   "seed": "0xcad904e9",
+   "count": 0
+  },
+  {
+   "site": "0x40b126",
+   "api": "FreeContextBuffer",
+   "struct_va": "0x470730",
+   "seed": "0x817020e4",
+   "count": 0
+  },
+  {
+   "site": "0x413874",
+   "api": "GetCurrentThreadId",
+   "struct_va": "0x4719c0",
+   "seed": "0xea764bb5",
+   "count": 0
+  }
+ ],
+ "global_sweep_unresolved": [
+  {
+   "struct_va": "0x46f020",
+   "site": "0x40110b"
+  },
+  {
+   "struct_va": "0x471a30",
+   "site": "0x413a10"
+  },
+  {
+   "struct_va": "0x471b40",
+   "site": "0x41418d"
+  },
+  {
+   "struct_va": "0x471b70",
+   "site": "0x41433a/0x414432"
+  },
+  {
+   "struct_va": "0x4799f0",
+   "site": "0x42090b"
+  }
+ ],
+ "tls_layer_0x40ae00_0x40b400": [
+  {
+   "struct_va": "0x4706f0",
+   "api": "AcquireCredentialsHandleA",
+   "count": 5,
+   "seed": "0x83bb9680"
+  },
+  {
+   "struct_va": "0x470700",
+   "api": "InitializeSecurityContextA",
+   "count": 3,
+   "seed": "0x228b3d73",
+   "site": "0x40b084"
+  },
+  {
+   "struct_va": "0x470710",
+   "api": "FreeCredentialsHandle",
+   "count": "?",
+   "seed": "0xfe7d1d64"
+  },
+  {
+   "struct_va": "0x470720",
+   "api": "DeleteSecurityContext",
+   "count": 0,
+   "seed": "0xcad904e9"
+  },
+  {
+   "struct_va": "0x470730",
+   "api": "FreeContextBuffer",
+   "count": "?",
+   "seed": "0x817020e4"
+  },
+  {
+   "struct_va": "0x470740",
+   "api": "DecryptMessage",
+   "count": 5,
+   "seed": "0x42098ce9"
+  },
+  {
+   "struct_va": "0x470750",
+   "api": "EncryptMessage",
+   "count": 1,
+   "seed": "0x97c754e"
+  },
+  {
+   "struct_va": "0x470760",
+   "api": "QueryContextAttributesA",
+   "count": 3,
+   "seed": "0x16270c67"
+  }
+ ],
+ "tls_wrapper_callers": {
+  "wrapper_entry": "0x40aed4 (TLS block 0x40ae54 flows via internal jumps)",
+  "callers_of_0x40aed4": [
+   "0x40d4b3",
+   "0x40e964"
+  ],
+  "callers_of_0x40ae54": [
+   "0x40ae13",
+   "0x40d7c0",
+   "0x40d7d8",
+   "0x40ecfd",
+   "0x40ed15",
+   "0x434626",
+   "0x43464e",
+   "0x434e1e",
+   "0x436750"
+  ]
+ }
+}

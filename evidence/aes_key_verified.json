@@ -1,0 +1,48 @@
+{
+ "algorithm": "AES-256-GCM",
+ "key_hex": "d94a2ad215e42d7562c0b62faca8aae0025abd71887a0dd8630a15180cc66a68",
+ "key_location": "libvlc .data 0x102e17a0 (16B) || 0x102e17b0 (16B); runtime-written; init latch byte 0x102e17c4",
+ "key_expansion": "libvlc 0x10080d20 init path (0x10080d55): expand_buf 0x1008356b on each half + AES-NI rounds 0x100836e5/0x10083967 (NOT-obfuscated AES-256 schedule)",
+ "blob_layout": "nonce(12) || tag(16) || ciphertext; arg2(edx)=blob, arg3=tag ptr (blob+12), stack arg1=ct ptr (blob+28), stack arg2=ct len",
+ "call_site": "libvlc 0x10080d20 (GCM entry; hook captured 8 calls = 4 unique blobs)",
+ "prior_failure_note": "prior session decrypted with AES-128 using only the FIRST 16 bytes of the key buffer (d94a...) - wrong key size AND wrong half; tag verification now passes for all 4 blobs",
+ "verification": "cryptography 50.0.2 AESGCM(key).decrypt(nonce, ct+tag, None) - GCM tag authenticated for all four blobs",
+ "blobs": [
+  {
+   "letter": "A",
+   "ct_len": 5300,
+   "nonce_hex": "3d8b02f9ef0967bbf235957d",
+   "tag_hex": "fb943f2b2e5eddd410562baab46f1185",
+   "ct_sha256": "ed6424e4aa12c4b1a3b1aabae5d7710b3f6dc47957ebb69983600e07bc661a65",
+   "plain_sha256": "e8f9ca0db0303f1c300d4a6c4d2ece710623a2b95c643c4791afc8e0a02d254d",
+   "plain_note": "still high-entropy - config is an inner serialized structure (see config_crypto.md); pt of blob A == config_before.bin (pre-re-encryption state of the 5300B config)"
+  },
+  {
+   "letter": "B",
+   "ct_len": 84,
+   "nonce_hex": "e94e98a5bf5fbc125f8316df",
+   "tag_hex": "dd4dcb11962bf858d354cd41fd1419ba",
+   "ct_sha256": "82bc8d4c09e0d92e1fb9d5aa326b4b3515e4b6c003645f1d1718496d7fab46b6",
+   "plain_sha256": "a4f5a95577f0e54baee2d697f24ec8bb4846e37b9b4a392ff9428716e71c4f10",
+   "plain_note": "still high-entropy - config is an inner serialized structure (see config_crypto.md); pt of blob A == config_before.bin (pre-re-encryption state of the 5300B config)"
+  },
+  {
+   "letter": "C",
+   "ct_len": 458,
+   "nonce_hex": "fecf4293d839bcd67b50fa5c",
+   "tag_hex": "4e98ff9c70832ac80d5af4ae8d665102",
+   "ct_sha256": "ae175f4e28868d9774ad85516a446b2525609633fd61c7b559143f6d4e08c5bb",
+   "plain_sha256": "1abcb7eae8f0c9019fa5823b959da88dd41527f8406130d804827ed2d502e3f8",
+   "plain_note": "still high-entropy - config is an inner serialized structure (see config_crypto.md); pt of blob A == config_before.bin (pre-re-encryption state of the 5300B config)"
+  },
+  {
+   "letter": "D",
+   "ct_len": 380,
+   "nonce_hex": "0c9da86e61c2c4f004e6db1c",
+   "tag_hex": "b98aa7ae07e4fd540581c693b6086dc3",
+   "ct_sha256": "e45b9ec5096f88da423bedab84d2d6569e50f512e6d134ab8b62bbda7abed335",
+   "plain_sha256": "331923a528e9ad3bab2b6443293195d81d8ab9f5138a0e8c8b64e320c4042780",
+   "plain_note": "still high-entropy - config is an inner serialized structure (see config_crypto.md); pt of blob A == config_before.bin (pre-re-encryption state of the 5300B config)"
+  }
+ ]
+}

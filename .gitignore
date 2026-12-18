@@ -1,0 +1,33 @@
+# --- NEVER commit live malware or rebuilds (see TUTORIAL.txt) ---
+*.exe
+*.dll
+*.bin
+*.zip
+*.7z
+*.rar
+pool_decoded*
+recon4*
+abe_bundle*
+*_exe_bytes.txt
+
+# --- Ghidra / disassembly bulk (regenerable, multi-MB) ---
+*.gpr
+*.rep/
+*.lock
+*.lock~
+recon4_full.asm/
+*.asm
+*.asm.gz
+
+# --- captures & personal data ---
+*.pcap
+*.pcapng
+sysmon-net-baseline.txt
+SOC-Report*.md
+*threat-hunt*
+
+# --- python / OS noise ---
+__pycache__/
+*.pyc
+Thumbs.db
+Desktop.ini
