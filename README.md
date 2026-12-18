@@ -166,3 +166,7 @@ Hashes, domains, detection rules (YARA/Sigma-style) and byte-level proof:
 | `tools/` | Sysmon scripts, Ghidra decoders, offline verification scripts |
 
 Full chain, capabilities and safe reproduction steps: [`references.txt`](references.txt) → [`TUTORIAL.txt`](TUTORIAL.txt).
+
+
+----
+Tools used: python/unicorn/capstone + AI assisted disassembly
