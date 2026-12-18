@@ -14,5 +14,3 @@ candidates: ['0x5003a2b1']
 instances: ['0x50077812']
 instance 0x50077812 entry tag = b'v20'
   -> v20 master key-ish value: 0xdeadbeefcafebabe
-
-NOTE: reconstruction of the documented algorithm on fake data, not the malware's own code path.
